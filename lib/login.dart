@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'inicial.dart';
+import 'iniciosesion.dart';
 
 class RegistroPage extends StatefulWidget {
   const RegistroPage({super.key});
@@ -117,7 +119,16 @@ class _RegistroPageState extends State<RegistroPage> {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    // Navegación hacia el archivo inicial.dart
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            const DashboardScreen(), // <-- Asegúrate que este sea el nombre de la clase en inicial.dart
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF00897B),
                     shape: RoundedRectangleBorder(
@@ -136,7 +147,14 @@ class _RegistroPageState extends State<RegistroPage> {
                 children: [
                   const Text('¿Ya tienes una cuenta? '),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const IniciarSesionPage(),
+                        ),
+                      );
+                    },
                     child: const Text(
                       'Iniciar Sesión',
                       style: TextStyle(
