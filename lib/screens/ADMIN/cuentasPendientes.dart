@@ -83,10 +83,31 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
     ).then((_) => _cargarCuentas());
   }
 
+  // Crear trabajador nuevo: el administrador crea la ficha y la cuenta.
+  void _abrirFormularioNuevo() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            const _FormularioCompletarCuenta(cuenta: {'modo_nuevo': true}),
+      ),
+    ).then((_) => _cargarCuentas());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _abrirFormularioNuevo,
+        backgroundColor: const Color(0xFF001E42),
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.person_add_alt_1_outlined),
+        label: const Text(
+          'Crear trabajador nuevo',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
       appBar: AppBar(
         backgroundColor: const Color(0xFF001E42),
         iconTheme: const IconThemeData(color: Colors.white),
@@ -141,7 +162,11 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              _cuentas.any((c) => c['requiere_codigo'] == true)
+                              _cuentas.isEmpty
+                                  ? 'Para crear la cuenta de un trabajador usa «Crear trabajador nuevo»: completa su ficha, su correo institucional y su contraseña inicial (los 6 primeros dígitos de su RUT), y luego avísale que ya puede ingresar.'
+                                  : _cuentas.any(
+                                      (c) => c['requiere_codigo'] == true,
+                                    )
                                   ? 'Solicitudes de cuenta enviadas por los trabajadores. Pide al trabajador su código de 6 dígitos, ingrésalo junto a sus datos y crea la cuenta; si no reconoces la solicitud, elimínala. Las solicitudes vencen a los 3 días.'
                                   : 'Estas cuentas fueron creadas por los trabajadores pero aún no tienen datos personales completos. Completa su información para que puedan usar el sistema.',
                               style: const TextStyle(
@@ -353,8 +378,11 @@ class _FormularioCompletarCuentaState
   final _sueldoCtrl = TextEditingController();
   final _discapacidadCtrl = TextEditingController();
   final _codigoCtrl = TextEditingController();
+  final _correoCtrl = TextEditingController();
 
   bool get _requiereCodigo => widget.cuenta['requiere_codigo'] == true;
+  // Modo 'Crear trabajador nuevo': aun no existe cuenta, se pide el correo.
+  bool get _esNuevo => widget.cuenta['modo_nuevo'] == true;
 
   String? _salud;
   String? _afp;
@@ -379,6 +407,7 @@ class _FormularioCompletarCuentaState
     _sueldoCtrl.dispose();
     _discapacidadCtrl.dispose();
     _codigoCtrl.dispose();
+    _correoCtrl.dispose();
     super.dispose();
   }
 
@@ -531,6 +560,22 @@ class _FormularioCompletarCuentaState
       return;
     }
 
+    if (_esNuevo) {
+      final limpio = _rutCtrl.text
+          .replaceAll('.', '')
+          .replaceAll('-', '')
+          .toUpperCase();
+      // Sin el digito verificador (ultimo caracter) deben quedar al menos 6.
+      if (limpio.length < 7) {
+        setState(() {
+          _exito = false;
+          _mensaje =
+              'El RUT tiene menos de 6 dígitos y no se puede generar la contraseña inicial';
+        });
+        return;
+      }
+    }
+
     setState(() {
       _guardando = true;
       _mensaje = '';
@@ -538,7 +583,10 @@ class _FormularioCompletarCuentaState
     try {
       final token = await SessionService.obtenerToken();
       final body = {
-        'cuenta_id': widget.cuenta['cuenta_id'],
+        if (_esNuevo)
+          'correo_institucional': _correoCtrl.text.trim()
+        else
+          'cuenta_id': widget.cuenta['cuenta_id'],
         if (_requiereCodigo) 'codigo': _codigoCtrl.text.trim(),
         'rut': _rutCtrl.text.trim().toUpperCase(),
         'primer_nombre': _primerNombreCtrl.text.trim(),
@@ -561,7 +609,11 @@ class _FormularioCompletarCuentaState
       };
 
       final response = await http.post(
-        Uri.parse('$_apiUrlPend/admin/completar-cuenta'),
+        Uri.parse(
+          _esNuevo
+              ? '$_apiUrlPend/admin/crear-trabajador'
+              : '$_apiUrlPend/admin/completar-cuenta',
+        ),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
@@ -572,13 +624,68 @@ class _FormularioCompletarCuentaState
       setState(() {
         _exito = data['success'] == true;
         _mensaje = _exito
-            ? (_requiereCodigo
+            ? (_esNuevo
+                  ? 'Trabajador creado correctamente'
+                  : _requiereCodigo
                   ? 'Cuenta creada y habilitada correctamente'
                   : 'Datos completados correctamente')
             : data['mensaje'] ?? 'Error';
       });
 
-      if (_exito) {
+      if (_exito && _esNuevo) {
+        // El administrador debe avisarle al trabajador sus datos de ingreso.
+        if (mounted) {
+          await showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (ctx) => AlertDialog(
+              title: const Text('Trabajador creado'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Avisa al trabajador que ya puede ingresar con estos datos:',
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Correo institucional',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                  ),
+                  SelectableText(
+                    '${data['correo'] ?? _correoCtrl.text.trim()}',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Contraseña inicial',
+                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                  ),
+                  SelectableText(
+                    '${data['contrasena_inicial'] ?? ''}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                      letterSpacing: 3,
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                ElevatedButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF001E42),
+                    foregroundColor: Colors.white,
+                  ),
+                  child: const Text('Entendido'),
+                ),
+              ],
+            ),
+          );
+        }
+        if (mounted) Navigator.pop(context);
+      } else if (_exito) {
         await Future.delayed(const Duration(seconds: 1));
         if (mounted) Navigator.pop(context);
       }
@@ -600,7 +707,9 @@ class _FormularioCompletarCuentaState
         backgroundColor: const Color(0xFF001E42),
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
-          'Completar: ${widget.cuenta['correo'] ?? ''}',
+          _esNuevo
+              ? 'Crear trabajador nuevo'
+              : 'Completar: ${widget.cuenta['correo'] ?? ''}',
           style: const TextStyle(
             color: Colors.white,
             fontWeight: FontWeight.bold,
@@ -619,37 +728,87 @@ class _FormularioCompletarCuentaState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Banner correo
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    margin: const EdgeInsets.only(bottom: 24),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFBFDBFE)),
+                  // Banner correo / campo correo (modo nuevo)
+                  if (_esNuevo) ...[
+                    _Campo(
+                      label: 'Correo institucional *',
+                      hint: 'usuario@accaconcagua.cl',
+                      controller: _correoCtrl,
+                      keyboardType: TextInputType.emailAddress,
+                      validator: (v) {
+                        final t = (v ?? '').trim();
+                        if (t.isEmpty) return 'El correo es obligatorio';
+                        if (t.length > 100) return 'Máximo 100 caracteres';
+                        if (!RegExp(
+                          r'^[a-zA-Z0-9.\-]+@accaconcagua\.cl$',
+                        ).hasMatch(t))
+                          return 'Debe ser un correo @accaconcagua.cl';
+                        return null;
+                      },
                     ),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          Icons.email_outlined,
-                          color: Color(0xFF2563EB),
-                          size: 18,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            'Completando datos para: ${widget.cuenta['correo']}',
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: Color(0xFF1E3A8A),
-                              fontWeight: FontWeight.w600,
+                    const SizedBox(height: 12),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      margin: const EdgeInsets.only(bottom: 24),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                      ),
+                      child: const Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.lock_outline,
+                            color: Color(0xFF2563EB),
+                            size: 18,
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'La contraseña inicial serán los 6 primeros dígitos del RUT, sin puntos ni guion (por ejemplo, 18.679.609-8 → 186796). Al terminar se te mostrará para que se la informes al trabajador.',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: Color(0xFF1E3A8A),
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+                  ] else
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      margin: const EdgeInsets.only(bottom: 24),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEFF6FF),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.email_outlined,
+                            color: Color(0xFF2563EB),
+                            size: 18,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              'Completando datos para: ${widget.cuenta['correo']}',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: Color(0xFF1E3A8A),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
 
                   if (_requiereCodigo) ...[
                     Container(
@@ -1162,7 +1321,9 @@ class _FormularioCompletarCuentaState
                       label: Text(
                         _guardando
                             ? 'Guardando...'
-                            : (_requiereCodigo
+                            : (_esNuevo
+                                  ? 'Crear trabajador'
+                                  : _requiereCodigo
                                   ? 'Crear cuenta'
                                   : 'Completar Datos'),
                         style: const TextStyle(

@@ -80,6 +80,121 @@ class _DescargaLiquidacionState extends State<DescargaLiquidacion> {
     }
   }
 
+  // ── Filtro por mes y año ──
+  static const List<String> _nombresMes = [
+    'Enero',
+    'Febrero',
+    'Marzo',
+    'Abril',
+    'Mayo',
+    'Junio',
+    'Julio',
+    'Agosto',
+    'Septiembre',
+    'Octubre',
+    'Noviembre',
+    'Diciembre',
+  ];
+  int _filtroMes = 0; // 0 = todos los meses
+  int _filtroAnio = 0; // 0 = todos los años
+
+  // Devuelve [mes, año] a partir de un texto como "MM/AAAA" o "DD/MM/AAAA".
+  List<int?> _mesAnio(dynamic texto) {
+    final partes = (texto ?? '').toString().split('/');
+    if (partes.length <= 1) return [null, null];
+    return [int.tryParse(partes[0]), int.tryParse(partes[1])];
+  }
+
+  List<dynamic> _filtradas() {
+    return _liquidaciones.where((s) {
+      final ma = _mesAnio(s['periodo']);
+      if (_filtroMes != 0 && ma[0] != _filtroMes) return false;
+      if (_filtroAnio != 0 && ma[1] != _filtroAnio) return false;
+      return true;
+    }).toList();
+  }
+
+  // Años que aparecen en los datos (mas el año actual), del mas nuevo al mas antiguo.
+  List<int> _aniosFiltro() {
+    final anios = <int>{DateTime.now().year};
+    for (final s in _liquidaciones) {
+      final y = _mesAnio(s['periodo'])[1];
+      if (y != null) anios.add(y);
+    }
+    return anios.toList()..sort((a, b) => b.compareTo(a));
+  }
+
+  Widget _construirFiltro(int cantidad) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        const Text(
+          'Filtrar por:',
+          style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
+        ),
+        SizedBox(
+          width: 150,
+          child: DropdownButtonFormField<int>(
+            value: _filtroMes,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: 'Mes',
+              isDense: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            items: [
+              const DropdownMenuItem(value: 0, child: Text('Todos')),
+              for (int i = 0; i < 12; i++)
+                DropdownMenuItem(value: i + 1, child: Text(_nombresMes[i])),
+            ],
+            onChanged: (v) => setState(() => _filtroMes = v ?? 0),
+          ),
+        ),
+        SizedBox(
+          width: 120,
+          child: DropdownButtonFormField<int>(
+            value: _filtroAnio,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: 'Año',
+              isDense: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            items: [
+              const DropdownMenuItem(value: 0, child: Text('Todos')),
+              for (final y in _aniosFiltro())
+                DropdownMenuItem(value: y, child: Text('$y')),
+            ],
+            onChanged: (v) => setState(() => _filtroAnio = v ?? 0),
+          ),
+        ),
+        if (_filtroMes != 0 || _filtroAnio != 0)
+          IconButton(
+            tooltip: 'Quitar filtro',
+            icon: const Icon(
+              Icons.filter_alt_off_outlined,
+              size: 20,
+              color: Colors.red,
+            ),
+            onPressed: () => setState(() {
+              _filtroMes = 0;
+              _filtroAnio = 0;
+            }),
+          ),
+        Text(
+          '$cantidad documento${cantidad == 1 ? '' : 's'}',
+          style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+        ),
+      ],
+    );
+  }
+
   // ── Mostrar SnackBar helper ───────────────────────────────
   void _mostrarSnackBar(String mensaje, Color color, IconData icono) {
     if (!mounted) return;
@@ -252,6 +367,7 @@ class _DescargaLiquidacionState extends State<DescargaLiquidacion> {
                 final double maxWidthContenido = esEscritorio
                     ? 900
                     : (esTablet ? 720 : double.infinity);
+                final filtradas = _filtradas();
 
                 return SingleChildScrollView(
                   padding: EdgeInsets.symmetric(
@@ -348,14 +464,6 @@ class _DescargaLiquidacionState extends State<DescargaLiquidacion> {
                                     color: Color(0xFF1E293B),
                                   ),
                                 ),
-                                const Spacer(),
-                                Text(
-                                  '${_liquidaciones.length} documento${_liquidaciones.length == 1 ? '' : 's'}',
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    color: Color(0xFF64748B),
-                                  ),
-                                ),
                               ],
                             ),
                             const SizedBox(height: 4),
@@ -366,6 +474,8 @@ class _DescargaLiquidacionState extends State<DescargaLiquidacion> {
                                 color: Color(0xFF94A3B8),
                               ),
                             ),
+                            const SizedBox(height: 12),
+                            _construirFiltro(filtradas.length),
                             const SizedBox(height: 16),
 
                             // Encabezado columnas
@@ -470,13 +580,35 @@ class _DescargaLiquidacionState extends State<DescargaLiquidacion> {
                               ),
                             ),
 
+                          // Hay liquidaciones, pero ninguna del período filtrado
+                          if (_liquidaciones.isNotEmpty && filtradas.isEmpty)
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(24),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                ),
+                              ),
+                              child: const Text(
+                                'No hay liquidaciones para el período seleccionado.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Color(0xFF64748B),
+                                ),
+                              ),
+                            ),
+
                           // Lista de liquidaciones
                           ListView.builder(
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
-                            itemCount: _liquidaciones.length,
+                            itemCount: filtradas.length,
                             itemBuilder: (context, index) {
-                              final liq = _liquidaciones[index];
+                              final liq = filtradas[index];
                               final bool esDescargando =
                                   _descargandoId == liq['id'];
                               final bool esPrevisualizando =

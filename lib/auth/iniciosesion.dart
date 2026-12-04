@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'session_service.dart';
 import 'registro.dart';
+import 'cambiarContrasena.dart';
 import '../screens/fichaUsuario.dart';
 
 // Pantallas ADMIN
@@ -47,7 +48,7 @@ class SessionGuard extends StatefulWidget {
 }
 
 class _SessionGuardState extends State<SessionGuard> {
-  // 13 minutos de inactividad → advertencia
+  // 15 minutos de inactividad → advertencia
   // 2 minutos más → cierre automático
   static const int _minutosInactividad = 15;
   static const int _minutosAdvertencia = 3;
@@ -73,6 +74,7 @@ class _SessionGuardState extends State<SessionGuard> {
   }
 
   void _resetTimer() {
+    //////////Cancela los temporizadores y arranca uno nuevo de 15 minutos
     _timerInactividad?.cancel();
     _timerAdvertencia?.cancel();
     _timerContador?.cancel();
@@ -85,16 +87,19 @@ class _SessionGuardState extends State<SessionGuard> {
     }
 
     _timerInactividad = Timer(
+      /////////////Mostrar advertencia paso 3
       Duration(minutes: _minutosInactividad),
       _mostrarAdvertencia,
     );
   }
 
   void _mostrarAdvertencia() {
+    // inicio del paso 4
     if (!mounted || _mostrandoAdvertencia) return;
     _mostrandoAdvertencia = true;
     _segundosRestantes = _minutosAdvertencia * 60;
 
+    ///Si no se interactúa, un temporizador descuenta 1 segundo cada vez paso 5 y 6
     _timerContador = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) {
         t.cancel();
@@ -118,7 +123,7 @@ class _SessionGuardState extends State<SessionGuard> {
             if (!mounted) {
               t.cancel();
               return;
-            }
+            } //Al llegar a 00:00 se cierra el aviso y se llama a _cerrarSesionAutomatico() paso 7 y 8
             if (_segundosRestantes <= 0) {
               t.cancel();
               Navigator.of(ctx).pop();
@@ -243,6 +248,7 @@ class _SessionGuardState extends State<SessionGuard> {
     await SessionService.cerrarSesion();
     if (!mounted) return;
     Navigator.pushAndRemoveUntil(
+      // Redirige al inicio de sesión y borra las pantallas anteriores del historial paso 12
       context,
       MaterialPageRoute(builder: (_) => const IniciarSesionPage()),
       (route) => false,
@@ -250,7 +256,7 @@ class _SessionGuardState extends State<SessionGuard> {
   }
 
   Future<void> _cerrarSesionManual(BuildContext ctx) async {
-    await SessionService.cerrarSesion();
+    await SessionService.cerrarSesion(); // elimina el token y los datos guardados en el navegador paso 9 a 11
     if (!mounted) return;
     Navigator.pushAndRemoveUntil(
       context,
@@ -261,6 +267,7 @@ class _SessionGuardState extends State<SessionGuard> {
 
   @override
   Widget build(BuildContext context) {
+    /////Cada clic, movimiento del puntero o scroll reinicia el temporizador paso 1
     return Listener(
       onPointerDown: (_) => _resetTimer(),
       onPointerMove: (_) => _resetTimer(),
@@ -1216,6 +1223,7 @@ class AdminDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SessionGuard(
+      //////junta los tres paneles de admin - jefe - usuario
       child: AuthGuard(
         rolRequerido: 'admin',
         child: Scaffold(
@@ -1478,7 +1486,9 @@ class AdminDashboard extends StatelessWidget {
     SessionService.cerrarSesion();
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (_) => const IniciarSesionPage()),
+      MaterialPageRoute(
+        builder: (_) => const IniciarSesionPage(),
+      ), //Se muestra el formulario de inicio de sesión paso 13
       (route) => false,
     );
   }
@@ -2328,6 +2338,31 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
     }
   }
 
+  // Abre el panel segun el rol (admin / usuario / jefe).
+  void _abrirDashboard(
+    String rol,
+    String nombreCompleto,
+    String cargo, {
+    bool limpiarHistorial = false,
+  }) {
+    final Widget destino;
+    if (rol == 'admin') {
+      destino = AdminDashboard(nombreCompleto: nombreCompleto, cargo: cargo);
+    } else if (rol == 'usuario') {
+      destino = UsuarioDashboard(nombreCompleto: nombreCompleto, cargo: cargo);
+    } else if (rol == 'jefe') {
+      destino = JefeDashboard(nombreCompleto: nombreCompleto, cargo: cargo);
+    } else {
+      return;
+    }
+    final ruta = MaterialPageRoute(builder: (_) => destino);
+    if (limpiarHistorial) {
+      Navigator.pushAndRemoveUntil(context, ruta, (route) => false);
+    } else {
+      Navigator.pushReplacement(context, ruta);
+    }
+  }
+
   Future<void> _iniciarSesion() async {
     final correo = _correoController.text.trim();
     final contrasena = _contrasenaController.text.trim();
@@ -2365,6 +2400,38 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
         final token = data['access_token'] ?? '';
         final personaId = data['persona_id'] ?? 0;
 
+        // Cuenta con contrasena inicial: primero debe cambiarla. La sesion
+        // se guarda solo despues de cambiarla (si cierra la pagina, no entra).
+        if (data['debe_cambiar_contrasena'] == true) {
+          if (!mounted) return;
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => CambiarContrasenaPage(
+                correo: correo,
+                token: token,
+                onCambiada: () async {
+                  await SessionService.guardarSesion(
+                    token: token,
+                    rol: rol,
+                    nombreCompleto: nombreCompleto,
+                    cargo: cargo,
+                    personaId: personaId,
+                  );
+                  if (!mounted) return;
+                  _abrirDashboard(
+                    rol,
+                    nombreCompleto,
+                    cargo,
+                    limpiarHistorial: true,
+                  );
+                },
+              ),
+            ),
+          );
+          return;
+        }
+
         await SessionService.guardarSesion(
           token: token,
           rol: rol,
@@ -2375,33 +2442,7 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
 
         if (!mounted) return;
 
-        if (rol == 'admin') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  AdminDashboard(nombreCompleto: nombreCompleto, cargo: cargo),
-            ),
-          );
-        } else if (rol == 'usuario') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (_) => UsuarioDashboard(
-                nombreCompleto: nombreCompleto,
-                cargo: cargo,
-              ),
-            ),
-          );
-        } else if (rol == 'jefe') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  JefeDashboard(nombreCompleto: nombreCompleto, cargo: cargo),
-            ),
-          );
-        }
+        _abrirDashboard(rol, nombreCompleto, cargo);
       } else {
         setState(() {
           _error = data['mensaje'] ?? 'Credenciales incorrectas.';
@@ -2983,27 +3024,6 @@ class _PanelFormularioLogin extends StatelessWidget {
                     ],
                   ),
           ),
-        ),
-        const SizedBox(height: 24),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text(
-              '¿No tienes una cuenta? ',
-              style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5),
-            ),
-            InkWell(
-              onTap: onIrARegistro,
-              child: const Text(
-                'Regístrate aquí',
-                style: TextStyle(
-                  color: Color(0xFF0F9F8F),
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13.5,
-                ),
-              ),
-            ),
-          ],
         ),
       ],
     );
