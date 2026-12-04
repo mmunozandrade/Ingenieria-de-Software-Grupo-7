@@ -18,7 +18,6 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
   List<Map<String, dynamic>> _historial = [];
   bool _cargando = true;
   String _error = '';
-  int? _anioFiltro;
 
   @override
   void initState() {
@@ -33,12 +32,8 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
     });
     try {
       final token = await SessionService.obtenerToken();
-      final params = <String, String>{};
-      if (_anioFiltro != null) params['anio'] = _anioFiltro.toString();
-
-      final uri = Uri.parse(
-        '$_apiUrlHist/mis-solicitudes-vacaciones',
-      ).replace(queryParameters: params.isNotEmpty ? params : null);
+      // Se carga todo el historial; el filtro por mes y año se aplica en pantalla.
+      final uri = Uri.parse('$_apiUrlHist/mis-solicitudes-vacaciones');
 
       final response = await http.get(
         uri,
@@ -139,8 +134,124 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
     }
   }
 
+  // ── Filtro por mes y año ──
+  static const List<String> _nombresMes = [
+    'Enero',
+    'Febrero',
+    'Marzo',
+    'Abril',
+    'Mayo',
+    'Junio',
+    'Julio',
+    'Agosto',
+    'Septiembre',
+    'Octubre',
+    'Noviembre',
+    'Diciembre',
+  ];
+  int _filtroMes = 0; // 0 = todos los meses
+  int _filtroAnio = 0; // 0 = todos los años
+
+  // Devuelve [mes, año] a partir de un texto como "MM/AAAA" o "DD/MM/AAAA".
+  List<int?> _mesAnio(dynamic texto) {
+    final partes = (texto ?? '').toString().split('/');
+    if (partes.length <= 2) return [null, null];
+    return [int.tryParse(partes[1]), int.tryParse(partes[2])];
+  }
+
+  List<dynamic> _filtradas() {
+    return _historial.where((s) {
+      final ma = _mesAnio(s['fecha_inicio']);
+      if (_filtroMes != 0 && ma[0] != _filtroMes) return false;
+      if (_filtroAnio != 0 && ma[1] != _filtroAnio) return false;
+      return true;
+    }).toList();
+  }
+
+  // Años que aparecen en los datos (mas el año actual), del mas nuevo al mas antiguo.
+  List<int> _aniosFiltro() {
+    final anios = <int>{DateTime.now().year};
+    for (final s in _historial) {
+      final y = _mesAnio(s['fecha_inicio'])[1];
+      if (y != null) anios.add(y);
+    }
+    return anios.toList()..sort((a, b) => b.compareTo(a));
+  }
+
+  Widget _construirFiltro(int cantidad) {
+    return Wrap(
+      spacing: 12,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        const Text(
+          'Filtrar por:',
+          style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
+        ),
+        SizedBox(
+          width: 150,
+          child: DropdownButtonFormField<int>(
+            value: _filtroMes,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: 'Mes',
+              isDense: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            items: [
+              const DropdownMenuItem(value: 0, child: Text('Todos')),
+              for (int i = 0; i < 12; i++)
+                DropdownMenuItem(value: i + 1, child: Text(_nombresMes[i])),
+            ],
+            onChanged: (v) => setState(() => _filtroMes = v ?? 0),
+          ),
+        ),
+        SizedBox(
+          width: 120,
+          child: DropdownButtonFormField<int>(
+            value: _filtroAnio,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: 'Año',
+              isDense: true,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            items: [
+              const DropdownMenuItem(value: 0, child: Text('Todos')),
+              for (final y in _aniosFiltro())
+                DropdownMenuItem(value: y, child: Text('$y')),
+            ],
+            onChanged: (v) => setState(() => _filtroAnio = v ?? 0),
+          ),
+        ),
+        if (_filtroMes != 0 || _filtroAnio != 0)
+          IconButton(
+            tooltip: 'Quitar filtro',
+            icon: const Icon(
+              Icons.filter_alt_off_outlined,
+              size: 20,
+              color: Colors.red,
+            ),
+            onPressed: () => setState(() {
+              _filtroMes = 0;
+              _filtroAnio = 0;
+            }),
+          ),
+        Text(
+          '$cantidad solicitud${cantidad == 1 ? '' : 'es'}',
+          style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final filtradas = _filtradas();
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -171,82 +282,15 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
               constraints: BoxConstraints(maxWidth: maxWidthContenido),
               child: Column(
                 children: [
-                  // Filtro por anio
+                  // Filtro por mes y año
                   Container(
+                    width: double.infinity,
                     color: Colors.white,
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
                       vertical: 14,
                     ),
-                    child: Row(
-                      children: [
-                        const Text(
-                          'Filtrar por año:',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Color(0xFF475569),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        SizedBox(
-                          width: 110,
-                          child: TextField(
-                            keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              hintText: 'Ej: 2026',
-                              contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 8,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFCBD5E1),
-                                ),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                  color: Color(0xFFCBD5E1),
-                                ),
-                              ),
-                            ),
-                            onChanged: (v) {
-                              final anio = int.tryParse(v);
-                              if (anio != null && v.length == 4) {
-                                setState(() => _anioFiltro = anio);
-                                _cargarHistorial();
-                              } else if (v.isEmpty) {
-                                setState(() => _anioFiltro = null);
-                                _cargarHistorial();
-                              }
-                            },
-                          ),
-                        ),
-                        if (_anioFiltro != null) ...[
-                          const SizedBox(width: 8),
-                          IconButton(
-                            icon: const Icon(
-                              Icons.clear,
-                              size: 18,
-                              color: Colors.red,
-                            ),
-                            onPressed: () {
-                              setState(() => _anioFiltro = null);
-                              _cargarHistorial();
-                            },
-                          ),
-                        ],
-                        const Spacer(),
-                        Text(
-                          '${_historial.length} solicitud${_historial.length == 1 ? '' : 'es'}',
-                          style: const TextStyle(
-                            fontSize: 13,
-                            color: Color(0xFF64748B),
-                          ),
-                        ),
-                      ],
-                    ),
+                    child: _construirFiltro(filtradas.length),
                   ),
 
                   // Lista
@@ -285,11 +329,21 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
                               ],
                             ),
                           )
+                        : filtradas.isEmpty
+                        ? const Center(
+                            child: Text(
+                              'No hay solicitudes para el período seleccionado.',
+                              style: TextStyle(
+                                fontSize: 15,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          )
                         : ListView.builder(
                             padding: const EdgeInsets.all(16),
-                            itemCount: _historial.length,
+                            itemCount: filtradas.length,
                             itemBuilder: (context, index) {
-                              final s = _historial[index];
+                              final s = filtradas[index];
                               final estado = s['estado'] ?? 'Pendiente';
                               final id = s['id_solicitud'] as int;
 

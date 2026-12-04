@@ -113,10 +113,111 @@ class _SolicitarHorasExtrasScreenState
     }
   }
 
+  // ── Filtro por mes y año (sobre el campo 'periodo' con formato MM/AAAA) ──
+  static const List<String> _nombresMes = [
+    'Enero',
+    'Febrero',
+    'Marzo',
+    'Abril',
+    'Mayo',
+    'Junio',
+    'Julio',
+    'Agosto',
+    'Septiembre',
+    'Octubre',
+    'Noviembre',
+    'Diciembre',
+  ];
+  int _filtroMes = 0; // 0 = todos los meses
+  int _filtroAnio = 0; // 0 = todos los años
+
+  List<dynamic> _solicitudesFiltradas() {
+    return _misSolicitudes.where((s) {
+      final partes = (s['periodo'] ?? '').toString().split('/');
+      final mes = partes.length == 2 ? int.tryParse(partes[0]) : null;
+      final anio = partes.length == 2 ? int.tryParse(partes[1]) : null;
+      if (_filtroMes != 0 && mes != _filtroMes) return false;
+      if (_filtroAnio != 0 && anio != _filtroAnio) return false;
+      return true;
+    }).toList();
+  }
+
+  // Años que aparecen en el historial (mas el año actual), del mas nuevo al mas antiguo.
+  List<int> _aniosFiltro() {
+    final anios = <int>{DateTime.now().year};
+    for (final s in _misSolicitudes) {
+      final partes = (s['periodo'] ?? '').toString().split('/');
+      if (partes.length == 2) {
+        final y = int.tryParse(partes[1]);
+        if (y != null) anios.add(y);
+      }
+    }
+    return anios.toList()..sort((a, b) => b.compareTo(a));
+  }
+
+  Widget _construirFiltro() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: DropdownButtonFormField<int>(
+              value: _filtroMes,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: 'Mes',
+                isDense: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              items: [
+                const DropdownMenuItem(value: 0, child: Text('Todos')),
+                for (int i = 0; i < 12; i++)
+                  DropdownMenuItem(value: i + 1, child: Text(_nombresMes[i])),
+              ],
+              onChanged: (v) => setState(() => _filtroMes = v ?? 0),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: DropdownButtonFormField<int>(
+              value: _filtroAnio,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: 'Año',
+                isDense: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              items: [
+                const DropdownMenuItem(value: 0, child: Text('Todos')),
+                for (final y in _aniosFiltro())
+                  DropdownMenuItem(value: y, child: Text('$y')),
+              ],
+              onChanged: (v) => setState(() => _filtroAnio = v ?? 0),
+            ),
+          ),
+          if (_filtroMes != 0 || _filtroAnio != 0)
+            IconButton(
+              tooltip: 'Quitar filtro',
+              icon: const Icon(Icons.filter_alt_off_outlined, size: 20),
+              onPressed: () => setState(() {
+                _filtroMes = 0;
+                _filtroAnio = 0;
+              }),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final anioActual = DateTime.now().year;
     final anios = List<int>.generate(3, (i) => anioActual - i);
+    final filtradas = _solicitudesFiltradas();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -367,6 +468,8 @@ class _SolicitarHorasExtrasScreenState
                         ),
                       ),
                       const SizedBox(height: 14),
+                      if (!_cargandoHistorial && _misSolicitudes.isNotEmpty)
+                        _construirFiltro(),
                       if (_cargandoHistorial)
                         const Center(
                           child: Padding(
@@ -382,8 +485,16 @@ class _SolicitarHorasExtrasScreenState
                             fontSize: 13,
                           ),
                         )
+                      else if (filtradas.isEmpty)
+                        const Text(
+                          'No hay solicitudes para el período seleccionado.',
+                          style: TextStyle(
+                            color: Color(0xFF94A3B8),
+                            fontSize: 13,
+                          ),
+                        )
                       else
-                        ..._misSolicitudes.map(
+                        ...filtradas.map(
                           (s) => Container(
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.all(12),
