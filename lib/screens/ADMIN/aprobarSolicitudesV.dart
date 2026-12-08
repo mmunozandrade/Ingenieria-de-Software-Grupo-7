@@ -1,6 +1,6 @@
 import 'dart:convert';
 // ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
@@ -126,6 +126,7 @@ class _AprobarSolicitudesVState extends State<AprobarSolicitudesV> {
       );
 
       final data = jsonDecode(response.body);
+      if (!mounted) return;
       if (data['success'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -141,6 +142,7 @@ class _AprobarSolicitudesVState extends State<AprobarSolicitudesV> {
         // Si aprobada, descargar PDF automaticamente
         if (decision == 'Aprobada' && data['pdf_disponible'] == true) {
           await _descargarPDF(id, s['nombre'] ?? 'trabajador');
+          if (!mounted) return;
         }
 
         _cargarSolicitudes();
@@ -153,6 +155,7 @@ class _AprobarSolicitudesVState extends State<AprobarSolicitudesV> {
         );
       }
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('No se pudo conectar al servidor'),
@@ -176,12 +179,11 @@ class _AprobarSolicitudesVState extends State<AprobarSolicitudesV> {
         'application/pdf',
       );
       if (response.statusCode == 200 && esPdf) {
-        final blob = html.Blob([response.bodyBytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        final anchor = html.AnchorElement(href: url)
-          ..setAttribute('download', 'recibo_vacaciones_$idSolicitud.pdf')
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(
+          response.bodyBytes,
+          'recibo_vacaciones_$idSolicitud.pdf',
+          tipo: 'application/pdf',
+        );
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(

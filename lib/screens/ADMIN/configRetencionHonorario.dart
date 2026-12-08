@@ -157,7 +157,7 @@ class _ConfigRetencionHonorarioScreenState
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(

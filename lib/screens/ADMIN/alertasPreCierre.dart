@@ -179,7 +179,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesSeleccionado,
+                                  initialValue: _mesSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     border: OutlineInputBorder(
@@ -205,7 +205,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioSeleccionado,
+                                  initialValue: _anioSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     border: OutlineInputBorder(
@@ -331,7 +331,9 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: _colorTipo(a['tipo']).withOpacity(0.4),
+                                color: _colorTipo(
+                                  a['tipo'],
+                                ).withValues(alpha: 0.4),
                               ),
                             ),
                             child: Row(
@@ -367,7 +369,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                                             decoration: BoxDecoration(
                                               color: _colorTipo(
                                                 a['tipo'],
-                                              ).withOpacity(0.1),
+                                              ).withValues(alpha: 0.1),
                                               borderRadius:
                                                   BorderRadius.circular(20),
                                             ),

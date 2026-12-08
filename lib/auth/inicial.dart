@@ -302,7 +302,7 @@ class DashboardScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.02),
+            color: Colors.black.withValues(alpha: 0.02),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -404,7 +404,6 @@ class _FeatureCard extends StatelessWidget {
   final String description;
 
   const _FeatureCard({
-    super.key,
     required this.icon,
     required this.iconColor,
     required this.iconBgColor,
@@ -422,7 +421,7 @@ class _FeatureCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 15,
             offset: const Offset(0, 4),
           ),

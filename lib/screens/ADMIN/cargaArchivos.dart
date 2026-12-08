@@ -3,13 +3,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../../auth/inicial.dart';
 import '../../auth/session_service.dart';
-import 'registroBonos.dart';
-import '../USUARIO/solicitudVacaciones.dart';
-import 'asignacionRoles.dart';
-import 'calculoHextra.dart';
-import '../USUARIO/descargaLiquidacion.dart';
 
 const String _apiUrl = 'http://127.0.0.1:8000';
 
@@ -598,9 +592,9 @@ class _ContadorChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Column(
         children: [
@@ -614,7 +608,7 @@ class _ContadorChip extends StatelessWidget {
           ),
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: color.withOpacity(0.8)),
+            style: TextStyle(fontSize: 12, color: color.withValues(alpha: 0.8)),
           ),
         ],
       ),

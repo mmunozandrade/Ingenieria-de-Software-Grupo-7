@@ -476,7 +476,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                             radius: 18,
                                             backgroundColor: const Color(
                                               0xFF001E42,
-                                            ).withOpacity(0.1),
+                                            ).withValues(alpha: 0.1),
                                             child: Text(
                                               (e['nombres'] ?? '?')[0]
                                                   .toUpperCase(),

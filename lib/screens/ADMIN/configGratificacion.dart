@@ -416,7 +416,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                               children: [
                                 Expanded(
                                   child: DropdownButtonFormField<int>(
-                                    value: _mesImm,
+                                    initialValue: _mesImm,
                                     decoration: InputDecoration(
                                       labelText: 'Mes',
                                       isDense: true,
@@ -441,7 +441,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: DropdownButtonFormField<int>(
-                                    value: _anioImm,
+                                    initialValue: _anioImm,
                                     decoration: InputDecoration(
                                       labelText: 'Año',
                                       isDense: true,

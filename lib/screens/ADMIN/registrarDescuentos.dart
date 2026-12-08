@@ -96,8 +96,9 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
     if (partes.length != 2) return null;
     final horas = int.tryParse(partes[0]);
     final minutos = int.tryParse(partes[1]);
-    if (horas == null || minutos == null || minutos < 0 || minutos > 59)
+    if (horas == null || minutos == null || minutos < 0 || minutos > 59) {
       return null;
+    }
     return horas + (minutos / 60);
   }
 
@@ -109,8 +110,9 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
         jornada == null ||
         jornada <= 0 ||
         factor == null ||
-        factor <= 0)
+        factor <= 0) {
       return null;
+    }
     final valorDia = sueldo / 30;
     final sueldoSemanal = valorDia * 7;
     final valorHora = sueldoSemanal / jornada;
@@ -395,11 +397,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
         _cargarHistorial();
       }
     } catch (e, st) {
-      // TEMPORAL: se imprime el error real para diagnosticar.
-      // eslint-disable-next-line
-      // ignore: avoid_print
-      print('ERROR REAL en _registrarDescuento: $e');
-      print('STACKTRACE: $st');
+      debugPrint('Error en _registrarDescuento: $e\n$st');
+      if (!mounted) return;
       setState(() {
         _exito = false;
         _mensaje = 'No se pudo conectar al servidor';
@@ -592,7 +591,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: seleccionado
-                                        ? _colorTipo(t).withOpacity(0.1)
+                                        ? _colorTipo(t).withValues(alpha: 0.1)
                                         : Colors.white,
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
@@ -911,7 +910,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                 children: [
                                   Expanded(
                                     child: DropdownButtonFormField<int>(
-                                      value: _mesRetraso,
+                                      initialValue: _mesRetraso,
                                       isDense: true,
                                       decoration: InputDecoration(
                                         border: OutlineInputBorder(
@@ -938,7 +937,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   const SizedBox(width: 10),
                                   Expanded(
                                     child: DropdownButtonFormField<int>(
-                                      value: _anioRetraso,
+                                      initialValue: _anioRetraso,
                                       isDense: true,
                                       decoration: InputDecoration(
                                         border: OutlineInputBorder(
@@ -997,7 +996,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                     color: _subtipoPrestamo == 'Interno'
                                         ? const Color(
                                             0xFF001E42,
-                                          ).withOpacity(0.08)
+                                          ).withValues(alpha: 0.08)
                                         : Colors.white,
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
@@ -1033,7 +1032,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                         _subtipoPrestamo == 'CajaCompensacion'
                                         ? const Color(
                                             0xFF001E42,
-                                          ).withOpacity(0.08)
+                                          ).withValues(alpha: 0.08)
                                         : Colors.white,
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
@@ -1175,7 +1174,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesInicioPrestamo,
+                                  initialValue: _mesInicioPrestamo,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     border: OutlineInputBorder(
@@ -1201,7 +1200,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioInicioPrestamo,
+                                  initialValue: _anioInicioPrestamo,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     border: OutlineInputBorder(
@@ -1365,7 +1364,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                             decoration: BoxDecoration(
                               color: _colorTipo(
                                 d['tipo_descuento'],
-                              ).withOpacity(0.1),
+                              ).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(

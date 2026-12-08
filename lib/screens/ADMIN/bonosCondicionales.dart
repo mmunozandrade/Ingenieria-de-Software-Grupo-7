@@ -22,7 +22,7 @@ class _BonosCondicionalesScreenState extends State<BonosCondicionalesScreen> {
   final _montoController = TextEditingController();
   final _porcentajeController = TextEditingController();
   String _tipoMonto = 'fijo';
-  String _clasificacion = 'Imponible';
+  final String _clasificacion = 'Imponible';
   bool _enviandoRegla = false;
   String _mensajeRegla = '';
   bool _exitoRegla = false;
@@ -591,7 +591,7 @@ class _BonosCondicionalesScreenState extends State<BonosCondicionalesScreen> {
                               Switch(
                                 value: r['activo'] == true,
                                 onChanged: (_) => _cambiarEstadoRegla(r),
-                                activeColor: const Color(0xFF059669),
+                                activeThumbColor: const Color(0xFF059669),
                               ),
                             ],
                           ),
@@ -706,7 +706,7 @@ class _BonosCondicionalesScreenState extends State<BonosCondicionalesScreen> {
                           ),
                           const SizedBox(height: 6),
                           DropdownButtonFormField<int>(
-                            value: _reglaSeleccionadaId,
+                            initialValue: _reglaSeleccionadaId,
                             decoration: InputDecoration(
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -741,7 +741,7 @@ class _BonosCondicionalesScreenState extends State<BonosCondicionalesScreen> {
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesSeleccionado,
+                                  initialValue: _mesSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     border: OutlineInputBorder(
@@ -767,7 +767,7 @@ class _BonosCondicionalesScreenState extends State<BonosCondicionalesScreen> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioSeleccionado,
+                                  initialValue: _anioSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     border: OutlineInputBorder(

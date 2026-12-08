@@ -1,6 +1,6 @@
 import 'dart:convert';
 // ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
@@ -72,12 +72,11 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
         'application/pdf',
       );
       if (response.statusCode == 200 && esPdf) {
-        final blob = html.Blob([response.bodyBytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        final anchor = html.AnchorElement(href: url)
-          ..setAttribute('download', 'recibo_vacaciones_$idSolicitud.pdf')
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(
+          response.bodyBytes,
+          'recibo_vacaciones_$idSolicitud.pdf',
+          tipo: 'application/pdf',
+        );
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -191,7 +190,7 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
         SizedBox(
           width: 150,
           child: DropdownButtonFormField<int>(
-            value: _filtroMes,
+            initialValue: _filtroMes,
             isExpanded: true,
             decoration: InputDecoration(
               labelText: 'Mes',
@@ -211,7 +210,7 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
         SizedBox(
           width: 120,
           child: DropdownButtonFormField<int>(
-            value: _filtroAnio,
+            initialValue: _filtroAnio,
             isExpanded: true,
             decoration: InputDecoration(
               labelText: 'Año',
@@ -358,7 +357,9 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withOpacity(0.03),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.03,
+                                      ),
                                       blurRadius: 6,
                                       offset: const Offset(0, 2),
                                     ),

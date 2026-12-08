@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
@@ -136,12 +136,7 @@ class _InformeRemuneracionesScreenState
         final nombreArchivo =
             'informe_remuneraciones_${rut}_${periodo.replaceAll('/', '-')}.$extension';
 
-        final blob = html.Blob([response.bodyBytes], contentType);
-        final blobUrl = html.Url.createObjectUrlFromBlob(blob);
-        final anchor = html.AnchorElement(href: blobUrl)
-          ..setAttribute('download', nombreArchivo)
-          ..click();
-        html.Url.revokeObjectUrl(blobUrl);
+        descargarArchivo(response.bodyBytes, nombreArchivo, tipo: contentType);
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -332,7 +327,7 @@ class _InformeRemuneracionesScreenState
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesSeleccionado,
+                                  initialValue: _mesSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     border: OutlineInputBorder(
@@ -358,7 +353,7 @@ class _InformeRemuneracionesScreenState
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioSeleccionado,
+                                  initialValue: _anioSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     border: OutlineInputBorder(

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:async';
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -118,15 +118,11 @@ class _LiquidacionHonorarioScreenState
         headers: {'Authorization': 'Bearer $token'},
       );
       if (response.statusCode == 200) {
-        final blob = html.Blob([response.bodyBytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        final anchor = html.AnchorElement(href: url)
-          ..setAttribute(
-            'download',
-            'boleta_honorarios_${_resultado!['rut']}_${_resultado!['periodo'].toString().replaceAll('/', '-')}.pdf',
-          )
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(
+          response.bodyBytes,
+          'boleta_honorarios_${_resultado!['rut']}_${_resultado!['periodo'].toString().replaceAll('/', '-')}.pdf',
+          tipo: 'application/pdf',
+        );
       }
     } catch (_) {
       // silencioso: si falla la descarga, simplemente no pasa nada visible
@@ -425,7 +421,7 @@ class _LiquidacionHonorarioScreenState
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesSeleccionado,
+                                  initialValue: _mesSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     border: OutlineInputBorder(
@@ -451,7 +447,7 @@ class _LiquidacionHonorarioScreenState
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioSeleccionado,
+                                  initialValue: _anioSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     border: OutlineInputBorder(

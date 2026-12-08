@@ -345,7 +345,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -368,7 +368,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(

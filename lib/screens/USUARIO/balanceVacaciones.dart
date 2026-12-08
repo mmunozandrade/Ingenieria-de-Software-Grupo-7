@@ -308,7 +308,8 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
         }),
       );
       final data = jsonDecode(response.body);
-      Navigator.pop(ctx);
+      if (ctx.mounted) Navigator.pop(ctx);
+      if (!mounted) return;
       if (data['success'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -328,7 +329,8 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
         );
       }
     } catch (_) {
-      Navigator.pop(ctx);
+      if (ctx.mounted) Navigator.pop(ctx);
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('No se pudo conectar al servidor'),

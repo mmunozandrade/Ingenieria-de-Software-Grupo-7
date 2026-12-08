@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
@@ -237,12 +237,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
       );
       if (response.statusCode == 200 &&
           response.headers['content-type']?.contains('json') != true) {
-        final blob = html.Blob([response.bodyBytes]);
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        html.AnchorElement(href: url)
-          ..setAttribute('download', 'finiquito_$documentoId.pdf')
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(response.bodyBytes, 'finiquito_$documentoId.pdf');
       }
     } catch (_) {
       // si la descarga automatica falla, el PDF sigue disponible
@@ -277,6 +272,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
         if (data['documento_id'] != null) {
           await _descargarPdfFiniquito(data['documento_id'], token);
         }
+        if (!mounted) return;
         Navigator.pop(context);
       } else {
         setState(
@@ -297,8 +293,9 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
     for (int i = 0; i < soloDigitos.length; i++) {
       final posicionDesdeDerecha = soloDigitos.length - i;
       buffer.write(soloDigitos[i]);
-      if (posicionDesdeDerecha > 1 && posicionDesdeDerecha % 3 == 1)
+      if (posicionDesdeDerecha > 1 && posicionDesdeDerecha % 3 == 1) {
         buffer.write('.');
+      }
     }
     return buffer.toString();
   }
@@ -467,7 +464,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                       ),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<String>(
-                        value: _causalSeleccionada,
+                        initialValue: _causalSeleccionada,
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
@@ -510,33 +507,34 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                   fontSize: 13,
                                 ),
                               ),
-                              RadioListTile<bool>(
-                                dense: true,
-                                contentPadding: EdgeInsets.zero,
-                                title: const Text(
-                                  'Sí, se avisó con 30 días de anticipación',
-                                  style: TextStyle(fontSize: 13),
-                                ),
-                                value: true,
+                              RadioGroup<bool>(
                                 groupValue: _avisoPrevioDado,
                                 onChanged: (v) => setState(() {
                                   _avisoPrevioDado = v!;
                                   _desglose = null;
                                 }),
-                              ),
-                              RadioListTile<bool>(
-                                dense: true,
-                                contentPadding: EdgeInsets.zero,
-                                title: const Text(
-                                  'No, se despidió sin aviso previo',
-                                  style: TextStyle(fontSize: 13),
+                                child: Column(
+                                  children: [
+                                    RadioListTile<bool>(
+                                      dense: true,
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text(
+                                        'Sí, se avisó con 30 días de anticipación',
+                                        style: TextStyle(fontSize: 13),
+                                      ),
+                                      value: true,
+                                    ),
+                                    RadioListTile<bool>(
+                                      dense: true,
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text(
+                                        'No, se despidió sin aviso previo',
+                                        style: TextStyle(fontSize: 13),
+                                      ),
+                                      value: false,
+                                    ),
+                                  ],
                                 ),
-                                value: false,
-                                groupValue: _avisoPrevioDado,
-                                onChanged: (v) => setState(() {
-                                  _avisoPrevioDado = v!;
-                                  _desglose = null;
-                                }),
                               ),
                             ],
                           ),

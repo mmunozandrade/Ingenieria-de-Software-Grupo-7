@@ -365,37 +365,35 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: RadioListTile<String>(
-                                    dense: true,
-                                    contentPadding: EdgeInsets.zero,
-                                    title: const Text(
-                                      'Proporcional (Art. 50)',
-                                      style: TextStyle(fontSize: 13),
+                            RadioGroup<String>(
+                              groupValue: _modalidad,
+                              onChanged: (v) => setState(() => _modalidad = v!),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: RadioListTile<String>(
+                                      dense: true,
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text(
+                                        'Proporcional (Art. 50)',
+                                        style: TextStyle(fontSize: 13),
+                                      ),
+                                      value: 'Proporcional',
                                     ),
-                                    value: 'Proporcional',
-                                    groupValue: _modalidad,
-                                    onChanged: (v) =>
-                                        setState(() => _modalidad = v!),
                                   ),
-                                ),
-                                Expanded(
-                                  child: RadioListTile<String>(
-                                    dense: true,
-                                    contentPadding: EdgeInsets.zero,
-                                    title: const Text(
-                                      'Anual (Art. 47)',
-                                      style: TextStyle(fontSize: 13),
+                                  Expanded(
+                                    child: RadioListTile<String>(
+                                      dense: true,
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text(
+                                        'Anual (Art. 47)',
+                                        style: TextStyle(fontSize: 13),
+                                      ),
+                                      value: 'Anual',
                                     ),
-                                    value: 'Anual',
-                                    groupValue: _modalidad,
-                                    onChanged: (v) =>
-                                        setState(() => _modalidad = v!),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                             const SizedBox(height: 12),
                             Row(
@@ -587,7 +585,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -614,7 +612,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(
@@ -770,7 +768,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: DropdownButtonFormField<int>(
-                                value: _mesImm,
+                                initialValue: _mesImm,
                                 decoration: InputDecoration(
                                   isDense: true,
                                   border: OutlineInputBorder(
@@ -794,7 +792,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: DropdownButtonFormField<int>(
-                                value: _anioImm,
+                                initialValue: _anioImm,
                                 decoration: InputDecoration(
                                   isDense: true,
                                   border: OutlineInputBorder(

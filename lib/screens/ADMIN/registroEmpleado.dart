@@ -127,12 +127,13 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
     }
     final resto = suma % 11;
     String dvEsperado;
-    if (resto == 0)
+    if (resto == 0) {
       dvEsperado = '0';
-    else if (resto == 1)
+    } else if (resto == 1) {
       dvEsperado = 'K';
-    else
+    } else {
       dvEsperado = (11 - resto).toString();
+    }
     return dv == dvEsperado;
   }
 
@@ -331,14 +332,17 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                     controller: _rutCtrl,
                     enabled: !_esEdicion,
                     validator: (v) {
-                      if (v == null || v.isEmpty)
+                      if (v == null || v.isEmpty) {
                         return 'El RUT es obligatorio';
+                      }
                       if (!RegExp(
                         r'^\d{1,2}\.\d{3}\.\d{3}-[\dkK]$',
-                      ).hasMatch(v))
+                      ).hasMatch(v)) {
                         return 'Formato invalido. Use xx.xxx.xxx-x';
-                      if (!_validarRut(v))
+                      }
+                      if (!_validarRut(v)) {
                         return 'El digito verificador no es valido';
+                      }
                       return null;
                     },
                   ),
@@ -353,12 +357,14 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           controller: _primerNombreCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return 'Obligatorio';
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             if (!RegExp(
                               r"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+$",
-                            ).hasMatch(v))
+                            ).hasMatch(v)) {
                               return 'Solo letras';
+                            }
                             return null;
                           },
                         ),
@@ -371,12 +377,14 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           controller: _segundoNombreCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return null;
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             if (!RegExp(
                               r"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+$",
-                            ).hasMatch(v))
+                            ).hasMatch(v)) {
                               return 'Solo letras';
+                            }
                             return null;
                           },
                         ),
@@ -394,12 +402,14 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           controller: _apPaternoCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return 'Obligatorio';
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             if (!RegExp(
                               r"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ-]+$",
-                            ).hasMatch(v))
+                            ).hasMatch(v)) {
                               return 'Solo letras y guion';
+                            }
                             return null;
                           },
                         ),
@@ -412,12 +422,14 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           controller: _apMaternoCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return 'Obligatorio';
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             if (!RegExp(
                               r"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ-]+$",
-                            ).hasMatch(v))
+                            ).hasMatch(v)) {
                               return 'Solo letras y guion';
+                            }
                             return null;
                           },
                         ),
@@ -443,10 +455,12 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                     validator: (v) {
                       if (v == null || v.isEmpty) return 'Obligatorio';
                       if (v.length > 100) return 'Maximo 100 caracteres';
-                      if (!v.endsWith('@accaconcagua.cl'))
+                      if (!v.endsWith('@accaconcagua.cl')) {
                         return 'Debe ser @accaconcagua.cl';
-                      if (!RegExp(r'^[\w.]+@accaconcagua\.cl$').hasMatch(v))
+                      }
+                      if (!RegExp(r'^[\w.]+@accaconcagua\.cl$').hasMatch(v)) {
                         return 'Formato invalido';
+                      }
                       return null;
                     },
                   ),
@@ -460,10 +474,12 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                     validator: (v) {
                       if (v == null || v.isEmpty) return 'Obligatorio';
                       final digits = v.replaceAll(RegExp(r'\D'), '');
-                      if (digits.length != 11)
+                      if (digits.length != 11) {
                         return 'Debe tener 11 digitos incluyendo codigo pais (56)';
-                      if (!digits.startsWith('569'))
+                      }
+                      if (!digits.startsWith('569')) {
                         return 'Debe comenzar con +56 9';
+                      }
                       return null;
                     },
                   ),
@@ -573,8 +589,9 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                       if (v == null || v.isEmpty) return 'Obligatorio';
                       final n = int.tryParse(v);
                       if (n == null) return 'Debe ser un numero entero';
-                      if (n < _salarioMinimoClp)
+                      if (n < _salarioMinimoClp) {
                         return 'No puede ser inferior al salario minimo (\$$_salarioMinimoClp)';
+                      }
                       if (v.length > 9) return 'Maximo 9 digitos';
                       return null;
                     },
@@ -614,6 +631,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           child: child!,
                         ),
                       );
+                      if (!context.mounted) return;
                       if (f != null) {
                         final edad =
                             hoy.year -
@@ -731,7 +749,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
 
                   // Dropdown rol — lista cerrada, sin entrada manual
                   DropdownButtonFormField<String>(
-                    value: _rol,
+                    initialValue: _rol,
                     validator: (v) =>
                         v == null ? 'Debes seleccionar un rol' : null,
                     decoration: InputDecoration(
@@ -1008,7 +1026,7 @@ class _Dropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
-      value: value,
+      initialValue: value,
       validator: validator,
       onChanged: onChanged,
       decoration: InputDecoration(

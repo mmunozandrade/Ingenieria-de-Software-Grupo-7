@@ -89,10 +89,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({
-          'estado': estado,
-          if (observacion != null) 'observacion': observacion,
-        }),
+        body: jsonEncode({'estado': estado, 'observacion': ?observacion}),
       );
       final data = jsonDecode(response.body);
       if (!mounted) return;
@@ -185,7 +182,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
               SizedBox(
                 width: 180,
                 child: DropdownButtonFormField<String?>(
-                  value: _filtroEstado,
+                  initialValue: _filtroEstado,
                   isDense: true,
                   decoration: const InputDecoration(
                     labelText: 'Estado',
@@ -215,7 +212,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
               SizedBox(
                 width: 130,
                 child: DropdownButtonFormField<int?>(
-                  value: _filtroMes,
+                  initialValue: _filtroMes,
                   isDense: true,
                   decoration: const InputDecoration(
                     labelText: 'Mes',
@@ -239,7 +236,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
               SizedBox(
                 width: 130,
                 child: DropdownButtonFormField<int?>(
-                  value: _filtroAnio,
+                  initialValue: _filtroAnio,
                   isDense: true,
                   decoration: const InputDecoration(
                     labelText: 'Año',

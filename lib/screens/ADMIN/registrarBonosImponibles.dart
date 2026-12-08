@@ -389,7 +389,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                               ),
                               decoration: BoxDecoration(
                                 color: seleccionado
-                                    ? _colorTipo(t).withOpacity(0.1)
+                                    ? _colorTipo(t).withValues(alpha: 0.1)
                                     : Colors.white,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(
@@ -471,7 +471,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -494,7 +494,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(
@@ -638,7 +638,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                             decoration: BoxDecoration(
                               color: _colorTipo(
                                 b['tipo_bono'],
-                              ).withOpacity(0.1),
+                              ).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(

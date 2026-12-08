@@ -243,7 +243,8 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
         body: jsonEncode({'estado': estado, 'observacion': observacion}),
       );
       final data = jsonDecode(response.body);
-      Navigator.pop(ctx);
+      if (ctx.mounted) Navigator.pop(ctx);
+      if (!mounted) return;
 
       if (data['success'] == true) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -268,7 +269,8 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
         );
       }
     } catch (_) {
-      Navigator.pop(ctx);
+      if (ctx.mounted) Navigator.pop(ctx);
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('No se pudo conectar al servidor'),

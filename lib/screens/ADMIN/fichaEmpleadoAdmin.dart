@@ -1,6 +1,5 @@
 import 'dart:convert';
-import 'dart:typed_data';
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -18,8 +17,6 @@ const List<String> _afpListAdmin = [
   'AFP Modelo',
   'AFP Uno',
 ];
-
-const List<String> _rolesDisponibles = ['usuario', 'jefe'];
 
 const List<String> _tiposContrato = [
   'Indefinido',
@@ -258,12 +255,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
   }
 
   void _descargarBytes(Uint8List bytes, String nombreArchivo) {
-    final blob = html.Blob([bytes]);
-    final url = html.Url.createObjectUrlFromBlob(blob);
-    html.AnchorElement(href: url)
-      ..setAttribute('download', nombreArchivo)
-      ..click();
-    html.Url.revokeObjectUrl(url);
+    descargarArchivo(bytes, nombreArchivo);
   }
 
   Future<void> _descargarDocumento(
@@ -377,12 +369,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
     _tipoContratoEdicion = _tiposContrato.contains(contrato) ? contrato : null;
     if (e['fecha_ingreso'] != null) {
       final p = (e['fecha_ingreso'] as String).split('/');
-      if (p.length == 3)
+      if (p.length == 3) {
         _fechaIngresoEdicion = DateTime(
           int.parse(p[2]),
           int.parse(p[1]),
           int.parse(p[0]),
         );
+      }
     }
     if (e['fecha_nacimiento'] != null) {
       _fechaNacimientoEdicion = DateTime.tryParse(e['fecha_nacimiento']);
@@ -407,8 +400,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
     int edad = hoy.year - _fechaNacimientoEdicion!.year;
     if (hoy.month < _fechaNacimientoEdicion!.month ||
         (hoy.month == _fechaNacimientoEdicion!.month &&
-            hoy.day < _fechaNacimientoEdicion!.day))
+            hoy.day < _fechaNacimientoEdicion!.day)) {
       edad--;
+    }
     return edad;
   }
 
@@ -474,10 +468,8 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
     try {
       final bytes = await _obtenerPdfCertificado();
       if (bytes == null) return;
-      final blob = html.Blob([bytes], 'application/pdf');
-      final url = html.Url.createObjectUrlFromBlob(blob);
       try {
-        html.window.open(url, '_blank');
+        abrirEnNuevaPestana(bytes, liberarDespues: const Duration(minutes: 1));
       } catch (_) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -490,10 +482,6 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
           );
         }
       }
-      Future.delayed(
-        const Duration(minutes: 1),
-        () => html.Url.revokeObjectUrl(url),
-      );
     } finally {
       if (mounted) setState(() => _abriendoCertificado = false);
     }
@@ -719,7 +707,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
       allowedExtensions: ['pdf'],
       withData: true,
     );
-    if (resultado == null) return;
+    if (resultado == null || !mounted) return;
     final archivo = resultado.files.single;
     if ((archivo.size) > 5 * 1024 * 1024) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -1261,14 +1249,17 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 label: 'Primer nombre *',
                                 controller: _primerNombreCtrl,
                                 validator: (v) {
-                                  if (v == null || v.isEmpty)
+                                  if (v == null || v.isEmpty) {
                                     return 'Obligatorio';
-                                  if (v.length < 2 || v.length > 30)
+                                  }
+                                  if (v.length < 2 || v.length > 30) {
                                     return 'Entre 2 y 30 caracteres';
+                                  }
                                   if (!RegExp(
                                     r"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+$",
-                                  ).hasMatch(v))
+                                  ).hasMatch(v)) {
                                     return 'Solo letras';
+                                  }
                                   return null;
                                 },
                               ),
@@ -1290,10 +1281,12 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 label: 'Apellido paterno *',
                                 controller: _apPaternoCtrl,
                                 validator: (v) {
-                                  if (v == null || v.isEmpty)
+                                  if (v == null || v.isEmpty) {
                                     return 'Obligatorio';
-                                  if (v.length < 2 || v.length > 30)
+                                  }
+                                  if (v.length < 2 || v.length > 30) {
                                     return 'Entre 2 y 30 caracteres';
+                                  }
                                   return null;
                                 },
                               ),
@@ -1304,10 +1297,12 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 label: 'Apellido materno *',
                                 controller: _apMaternoCtrl,
                                 validator: (v) {
-                                  if (v == null || v.isEmpty)
+                                  if (v == null || v.isEmpty) {
                                     return 'Obligatorio';
-                                  if (v.length < 2 || v.length > 30)
+                                  }
+                                  if (v.length < 2 || v.length > 30) {
                                     return 'Entre 2 y 30 caracteres';
+                                  }
                                   return null;
                                 },
                               ),
@@ -1356,7 +1351,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
 
                         // Salud
                         DropdownButtonFormField<String>(
-                          value: _saludEdicion,
+                          initialValue: _saludEdicion,
                           decoration: _dropDeco('Institución de salud'),
                           items: _institucionesSalud
                               .map(
@@ -1370,7 +1365,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
 
                         // Tipo contrato
                         DropdownButtonFormField<String>(
-                          value: _tipoContratoEdicion,
+                          initialValue: _tipoContratoEdicion,
                           decoration: _dropDeco('Tipo de contrato'),
                           items: _tiposContrato
                               .map(
@@ -1404,8 +1399,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 child: child!,
                               ),
                             );
-                            if (f != null)
+                            if (f != null) {
                               setState(() => _fechaIngresoEdicion = f);
+                            }
                           },
                         ),
                         const SizedBox(height: 12),
@@ -1436,8 +1432,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 child: child!,
                               ),
                             );
-                            if (f != null)
+                            if (f != null) {
                               setState(() => _fechaNacimientoEdicion = f);
+                            }
                           },
                         ),
                         if (_fechaNacimientoEdicion != null) ...[
@@ -1891,7 +1888,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                       const SizedBox(height: 14),
                       DropdownButtonFormField<String>(
                         isExpanded: true,
-                        value:
+                        initialValue:
                             _turnosDisponibles.any(
                               (t) => t['turno'] == _turnoSeleccionado,
                             )
@@ -2071,8 +2068,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 child: child!,
                               ),
                             );
-                            if (f != null)
+                            if (f != null) {
                               setState(() => _fechaVencimientoNueva = f);
+                            }
                           },
                         ),
                         const SizedBox(height: 14),
@@ -2252,8 +2250,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 child: child!,
                               ),
                             );
-                            if (f != null)
+                            if (f != null) {
                               setState(() => _fechaCertificado = f);
+                            }
                           },
                         ),
                         const SizedBox(height: 6),
@@ -2412,7 +2411,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                       ),
                       const Divider(height: 20),
                       DropdownButtonFormField<String>(
-                        value: _afpSeleccionada,
+                        initialValue: _afpSeleccionada,
                         decoration: InputDecoration(
                           labelText: 'AFP *',
                           filled: true,
@@ -2590,7 +2589,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                       ),
                       const SizedBox(height: 16),
                       DropdownButtonFormField<String>(
-                        value: _rolSeleccionado,
+                        initialValue: _rolSeleccionado,
                         decoration: InputDecoration(
                           labelText: 'Rol del trabajador *',
                           filled: true,
@@ -2714,7 +2713,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                   child: ListView.separated(
                                     shrinkWrap: true,
                                     itemCount: _todosLosTrabajadores.length,
-                                    separatorBuilder: (_, __) =>
+                                    separatorBuilder: (_, _) =>
                                         const Divider(height: 1),
                                     itemBuilder: (ctx, i) {
                                       final t = _todosLosTrabajadores[i];

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
@@ -153,15 +153,10 @@ class _InformeConsolidadoCostosScreenState
       if (response.statusCode == 200 &&
           response.headers['content-type']?.contains('json') != true) {
         final ext = formato == 'excel' ? 'xlsx' : 'pdf';
-        final blob = html.Blob([response.bodyBytes]);
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        html.AnchorElement(href: url)
-          ..setAttribute(
-            'download',
-            'informe_consolidado_costos_${_periodo.replaceAll('/', '-')}.$ext',
-          )
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(
+          response.bodyBytes,
+          'informe_consolidado_costos_${_periodo.replaceAll('/', '-')}.$ext',
+        );
       } else {
         final data = jsonDecode(response.body);
         if (!mounted) return;
@@ -192,8 +187,9 @@ class _InformeConsolidadoCostosScreenState
     for (int i = 0; i < soloDigitos.length; i++) {
       final posicionDesdeDerecha = soloDigitos.length - i;
       buffer.write(soloDigitos[i]);
-      if (posicionDesdeDerecha > 1 && posicionDesdeDerecha % 3 == 1)
+      if (posicionDesdeDerecha > 1 && posicionDesdeDerecha % 3 == 1) {
         buffer.write('.');
+      }
     }
     return buffer.toString();
   }

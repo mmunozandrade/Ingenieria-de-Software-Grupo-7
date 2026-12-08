@@ -162,7 +162,7 @@ class _SolicitarHorasExtrasScreenState
         children: [
           Expanded(
             child: DropdownButtonFormField<int>(
-              value: _filtroMes,
+              initialValue: _filtroMes,
               isExpanded: true,
               decoration: InputDecoration(
                 labelText: 'Mes',
@@ -182,7 +182,7 @@ class _SolicitarHorasExtrasScreenState
           const SizedBox(width: 12),
           Expanded(
             child: DropdownButtonFormField<int>(
-              value: _filtroAnio,
+              initialValue: _filtroAnio,
               isExpanded: true,
               decoration: InputDecoration(
                 labelText: 'Año',
@@ -303,7 +303,7 @@ class _SolicitarHorasExtrasScreenState
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -326,7 +326,7 @@ class _SolicitarHorasExtrasScreenState
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(
@@ -544,7 +544,7 @@ class _SolicitarHorasExtrasScreenState
                                   decoration: BoxDecoration(
                                     color: _colorEstado(
                                       s['estado'],
-                                    ).withOpacity(0.12),
+                                    ).withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(

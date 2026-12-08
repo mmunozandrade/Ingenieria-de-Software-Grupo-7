@@ -178,7 +178,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
         children: [
           Expanded(
             child: DropdownButtonFormField<int>(
-              value: _filtroMes,
+              initialValue: _filtroMes,
               isExpanded: true,
               decoration: InputDecoration(
                 labelText: 'Mes',
@@ -198,7 +198,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: DropdownButtonFormField<int>(
-              value: _filtroAnio,
+              initialValue: _filtroAnio,
               isExpanded: true,
               decoration: InputDecoration(
                 labelText: 'Año',
@@ -472,7 +472,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                                   decoration: BoxDecoration(
                                     color: _colorEstado(
                                       a['estado'],
-                                    ).withOpacity(0.12),
+                                    ).withValues(alpha: 0.12),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(

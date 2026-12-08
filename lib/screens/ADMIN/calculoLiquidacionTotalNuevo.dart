@@ -466,7 +466,7 @@ class _CalculoLiquidacionTotalNuevoScreenState
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -489,7 +489,7 @@ class _CalculoLiquidacionTotalNuevoScreenState
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(
@@ -773,7 +773,7 @@ class SeccionDescuento extends StatefulWidget {
 }
 
 class _SeccionDescuentoState extends State<SeccionDescuento> {
-  Set<String> _tiposSeleccionados = {};
+  final Set<String> _tiposSeleccionados = {};
   bool _enviando = false;
   String _mensaje = '';
   bool _exito = false;
@@ -942,8 +942,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
       _yaRegistrado = descuentos
           .map(
             (d) =>
-                '${d['tipo']} · \$${formatearMiles(d['monto'])} CLP · ${d['fecha']}'
-                    as String,
+                '${d['tipo']} · \$${formatearMiles(d['monto'])} CLP · ${d['fecha']}',
           )
           .toList();
     });
@@ -1391,7 +1390,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                   children: [
                     Expanded(
                       child: DropdownButtonFormField<int>(
-                        value: _mesRetraso,
+                        initialValue: _mesRetraso,
                         isDense: true,
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
@@ -1413,7 +1412,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: DropdownButtonFormField<int>(
-                        value: _anioRetraso,
+                        initialValue: _anioRetraso,
                         isDense: true,
                         decoration: InputDecoration(
                           border: OutlineInputBorder(
@@ -1471,7 +1470,9 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           decoration: BoxDecoration(
                             color: _subtipoPrestamo == 'Interno'
-                                ? const Color(0xFF001E42).withOpacity(0.08)
+                                ? const Color(
+                                    0xFF001E42,
+                                  ).withValues(alpha: 0.08)
                                 : Colors.white,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
@@ -1502,7 +1503,9 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           decoration: BoxDecoration(
                             color: _subtipoPrestamo == 'CajaCompensacion'
-                                ? const Color(0xFF001E42).withOpacity(0.08)
+                                ? const Color(
+                                    0xFF001E42,
+                                  ).withValues(alpha: 0.08)
                                 : Colors.white,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
@@ -1595,7 +1598,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<int>(
-                          value: _mesInicioPrestamo,
+                          initialValue: _mesInicioPrestamo,
                           decoration: InputDecoration(
                             labelText: 'Mes inicio',
                             border: OutlineInputBorder(
@@ -1618,7 +1621,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: DropdownButtonFormField<int>(
-                          value: _anioInicioPrestamo,
+                          initialValue: _anioInicioPrestamo,
                           decoration: InputDecoration(
                             labelText: 'Año',
                             border: OutlineInputBorder(
@@ -1735,10 +1738,7 @@ class _SeccionBonoImponibleState extends State<SeccionBonoImponible> {
     final bonos = (resumen['bonos_imponibles'] as List?) ?? [];
     setState(() {
       _yaRegistrado = bonos
-          .map(
-            (b) =>
-                '${b['tipo']} · \$${formatearMiles(b['monto'])} CLP' as String,
-          )
+          .map((b) => '${b['tipo']} · \$${formatearMiles(b['monto'])} CLP')
           .toList();
     });
   }
@@ -1939,8 +1939,7 @@ class _SeccionLicenciaMedicaState extends State<SeccionLicenciaMedica> {
       _yaRegistrado = licencias
           .map(
             (l) =>
-                '${l['tipo']} · ${l['inicio']} - ${l['fin']} · \$${formatearMiles(l['monto'])} CLP'
-                    as String,
+                '${l['tipo']} · ${l['inicio']} - ${l['fin']} · \$${formatearMiles(l['monto'])} CLP',
           )
           .toList();
     });
@@ -2381,11 +2380,7 @@ class _SeccionMovilizacionState extends State<SeccionMovilizacion> {
     final items = (resumen['movilizacion_colacion'] as List?) ?? [];
     setState(() {
       _yaRegistrado = items
-          .map(
-            (i) =>
-                '${i['concepto']} · \$${formatearMiles(i['monto'])} CLP'
-                    as String,
-          )
+          .map((i) => '${i['concepto']} · \$${formatearMiles(i['monto'])} CLP')
           .toList();
     });
   }
@@ -2534,7 +2529,7 @@ class SeccionBonoExcepcional extends StatefulWidget {
 class _SeccionBonoExcepcionalState extends State<SeccionBonoExcepcional> {
   final _conceptoCtrl = TextEditingController();
   final _montoCtrl = TextEditingController();
-  String _clasificacion = 'Imponible';
+  final String _clasificacion = 'Imponible';
   bool _enviando = false;
   String _mensaje = '';
   bool _exito = false;
@@ -2557,8 +2552,7 @@ class _SeccionBonoExcepcionalState extends State<SeccionBonoExcepcional> {
       _yaRegistrado = bonos
           .map(
             (b) =>
-                '${b['concepto']} (${b['clasificacion']}) · \$${formatearMiles(b['monto'])} CLP'
-                    as String,
+                '${b['concepto']} (${b['clasificacion']}) · \$${formatearMiles(b['monto'])} CLP',
           )
           .toList();
     });
@@ -3714,13 +3708,14 @@ class _SeccionValorUFState extends State<SeccionValorUF> {
 
   @override
   Widget build(BuildContext context) {
-    if (_cargandoExistente)
+    if (_cargandoExistente) {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(20),
           child: CircularProgressIndicator(),
         ),
       );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -4913,8 +4908,9 @@ class _SeccionGratificacionState extends State<SeccionGratificacion> {
     });
     var url =
         '$_apiUrl/admin/calculo-gratificacion?persona_id=${widget.personaId}&periodo=${Uri.encodeComponent(widget.periodo)}';
-    if (_modalidad == 'Anual')
+    if (_modalidad == 'Anual') {
       url += '&utilidad_liquida_anual=${_utilidadCtrl.text.trim()}';
+    }
     try {
       final token = await SessionService.obtenerToken();
       final response = await http.get(
@@ -4939,8 +4935,9 @@ class _SeccionGratificacionState extends State<SeccionGratificacion> {
 
   @override
   Widget build(BuildContext context) {
-    if (_cargandoConfig)
+    if (_cargandoConfig) {
       return const Center(child: CircularProgressIndicator());
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

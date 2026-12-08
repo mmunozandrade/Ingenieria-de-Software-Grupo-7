@@ -436,7 +436,7 @@ class _PanelMarcaRegistro extends StatelessWidget {
                           'Moderno centro de salud que brinda a las provincias de Los Andes y San Felipe acceso a más de 18 especialidades médicas, con un equipo de más de 45 especialistas altamente calificados.',
                           textAlign: TextAlign.justify,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.75),
+                            color: Colors.white.withValues(alpha: 0.75),
                             fontSize: 15,
                             height: 1.5,
                           ),
@@ -485,7 +485,7 @@ class _AroDecorativoRegistro extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: Colors.white.withOpacity(opacidad),
+          color: Colors.white.withValues(alpha: opacidad),
           width: grosor,
         ),
       ),

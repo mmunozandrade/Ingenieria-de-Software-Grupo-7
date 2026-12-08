@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 // ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 
 const String _apiUrl = 'http://127.0.0.1:8000';
 
@@ -64,12 +64,10 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
       if (response.statusCode == 200 &&
           response.headers['content-type']?.contains('application/pdf') ==
               true) {
-        final blob = html.Blob([response.bodyBytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        html.window.open(url, 'comprobante_compensacion_$compensacionId');
-        Future.delayed(const Duration(seconds: 5), () {
-          html.Url.revokeObjectUrl(url);
-        });
+        abrirEnNuevaPestana(
+          response.bodyBytes,
+          destino: 'comprobante_compensacion_$compensacionId',
+        );
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -102,16 +100,11 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
       );
 
       if (response.statusCode == 200) {
-        final bytes = response.bodyBytes;
-        final blob = html.Blob([bytes], 'application/pdf');
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        final anchor = html.AnchorElement(href: url)
-          ..setAttribute(
-            'download',
-            'comprobante_compensacion_$compensacionId.pdf',
-          )
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(
+          response.bodyBytes,
+          'comprobante_compensacion_$compensacionId.pdf',
+          tipo: 'application/pdf',
+        );
       } else {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -355,7 +348,7 @@ class _TarjetaResumen extends StatelessWidget {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

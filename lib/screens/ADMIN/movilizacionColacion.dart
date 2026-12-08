@@ -100,9 +100,6 @@ class _MovilizacionColacionScreenState
 
   @override
   Widget build(BuildContext context) {
-    final anioActual = DateTime.now().year;
-    final anios = List<int>.generate(11, (i) => anioActual - i);
-
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -285,7 +282,7 @@ class _MovilizacionColacionScreenState
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesConfirmacion,
+                                  initialValue: _mesConfirmacion,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     isDense: true,
@@ -315,7 +312,7 @@ class _MovilizacionColacionScreenState
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioConfirmacion,
+                                  initialValue: _anioConfirmacion,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     isDense: true,

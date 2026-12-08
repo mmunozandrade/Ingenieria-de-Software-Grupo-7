@@ -519,7 +519,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
         children: [
           Expanded(
             child: DropdownButtonFormField<int>(
-              value: _mesSeleccionado,
+              initialValue: _mesSeleccionado,
               decoration: const InputDecoration(labelText: 'Mes'),
               items: List.generate(
                 12,
@@ -537,7 +537,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: DropdownButtonFormField<int>(
-              value: _anioSeleccionado,
+              initialValue: _anioSeleccionado,
               decoration: const InputDecoration(labelText: 'Año'),
               items: anios
                   .map((a) => DropdownMenuItem(value: a, child: Text('$a')))
@@ -713,7 +713,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
-            value: _estadoFormulario,
+            initialValue: _estadoFormulario,
             decoration: const InputDecoration(labelText: 'Estado del día'),
             items: _estadosAsistencia
                 .map(

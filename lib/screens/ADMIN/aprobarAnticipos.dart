@@ -90,10 +90,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
         },
-        body: jsonEncode({
-          'estado': estado,
-          if (observacion != null) 'observacion': observacion,
-        }),
+        body: jsonEncode({'estado': estado, 'observacion': ?observacion}),
       );
       final data = jsonDecode(response.body);
       if (!mounted) return;
@@ -156,8 +153,9 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
     for (int i = 0; i < soloDigitos.length; i++) {
       final posicionDesdeDerecha = soloDigitos.length - i;
       buffer.write(soloDigitos[i]);
-      if (posicionDesdeDerecha > 1 && posicionDesdeDerecha % 3 == 1)
+      if (posicionDesdeDerecha > 1 && posicionDesdeDerecha % 3 == 1) {
         buffer.write('.');
+      }
     }
     return buffer.toString();
   }

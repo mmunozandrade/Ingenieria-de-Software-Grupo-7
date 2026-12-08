@@ -7,18 +7,13 @@ import 'package:http/http.dart' as http;
 import 'session_service.dart';
 import 'registro.dart';
 import 'cambiarContrasena.dart';
-import '../screens/fichaUsuario.dart';
+import '../screens/Fichausuario.dart';
 
 // Pantallas ADMIN
-import '../screens/ADMIN/asignacionRoles.dart';
-import '../screens/ADMIN/calculoHextra.dart';
-import '../screens/ADMIN/registroBonos.dart';
-import '../screens/ADMIN/registroEmpleado.dart';
 import '../screens/ADMIN/parametrosSistema.dart';
 import '../screens/ADMIN/liquidaciones.dart';
 import '../screens/ADMIN/gestionPersonal.dart';
 import '../screens/ADMIN/conceptosYBonos.dart';
-import '../screens/ADMIN/calculoLiquidacionTotal.dart';
 import '../screens/USUARIO/miDesgloseLiquidacion.dart';
 // Pantalla JEFE
 import '../screens/JEFE/panelResumenJefe.dart';
@@ -29,7 +24,6 @@ import '../screens/USUARIO/solicitudVacaciones.dart';
 import '../screens/USUARIO/vacacionesProgresivas.dart';
 import '../screens/USUARIO/historialVacaciones.dart';
 import '../screens/USUARIO/balanceVacaciones.dart';
-import '../screens/USUARIO/MisCompensaciones.dart';
 import '../screens/USUARIO/solicitarAnticipo.dart';
 import '../screens/USUARIO/solicitarHorasExtras.dart';
 import '../screens/USUARIO/misDocumentos.dart';
@@ -546,7 +540,6 @@ class NotificacionesContratos extends StatefulWidget {
 class _NotificacionesContratosState extends State<NotificacionesContratos> {
   int _count = 0;
   List<dynamic> _alertas = [];
-  bool _cargando = false;
 
   @override
   void initState() {
@@ -555,7 +548,6 @@ class _NotificacionesContratosState extends State<NotificacionesContratos> {
   }
 
   Future<void> _cargarAlertas() async {
-    setState(() => _cargando = true);
     try {
       final token = await SessionService.obtenerToken();
       final response = await http.get(
@@ -566,15 +558,14 @@ class _NotificacionesContratosState extends State<NotificacionesContratos> {
         },
       );
       final data = jsonDecode(response.body);
-      if (data['success'] == true) {
+      if (data['success'] == true && mounted) {
         setState(() {
           _alertas = data['alertas'] ?? [];
           _count = _alertas.length;
         });
       }
     } catch (_) {
-    } finally {
-      setState(() => _cargando = false);
+      // Si falla, el contador de alertas queda como estaba.
     }
   }
 
@@ -720,7 +711,6 @@ class _PanelAlertasContratosState extends State<_PanelAlertasContratos> {
   Widget build(BuildContext context) {
     final alertas = _alertas;
     final cargando = _cargando;
-    final onRefresh = _cargarAlertas;
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -906,7 +896,6 @@ class _NotificacionesVacacionesProgresivasState
     extends State<NotificacionesVacacionesProgresivas> {
   int _count = 0;
   List<dynamic> _alertas = [];
-  bool _cargando = false;
 
   @override
   void initState() {
@@ -915,7 +904,6 @@ class _NotificacionesVacacionesProgresivasState
   }
 
   Future<void> _cargarAlertas() async {
-    setState(() => _cargando = true);
     try {
       final token = await SessionService.obtenerToken();
       final response = await http.get(
@@ -926,15 +914,14 @@ class _NotificacionesVacacionesProgresivasState
         },
       );
       final data = jsonDecode(response.body);
-      if (data['success'] == true) {
+      if (data['success'] == true && mounted) {
         setState(() {
           _alertas = data['alertas'] ?? [];
           _count = _alertas.length;
         });
       }
     } catch (_) {
-    } finally {
-      setState(() => _cargando = false);
+      // Si falla, el contador de alertas queda como estaba.
     }
   }
 
@@ -1422,7 +1409,7 @@ class AdminDashboard extends StatelessWidget {
             border: Border.all(color: const Color(0xFFE2E8F0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -1435,7 +1422,7 @@ class AdminDashboard extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.10),
+                  color: color.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 26),
@@ -1806,7 +1793,7 @@ class UsuarioDashboard extends StatelessWidget {
             border: Border.all(color: const Color(0xFFE2E8F0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -1819,7 +1806,7 @@ class UsuarioDashboard extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.10),
+                  color: color.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 26),
@@ -2216,7 +2203,7 @@ class JefeDashboard extends StatelessWidget {
             border: Border.all(color: const Color(0xFFE2E8F0)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.03),
+                color: Colors.black.withValues(alpha: 0.03),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -2229,7 +2216,7 @@ class JefeDashboard extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.10),
+                  color: color.withValues(alpha: 0.10),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 26),
@@ -2641,7 +2628,7 @@ class _PanelMarcaLogin extends StatelessWidget {
                           'Moderno centro de salud que brinda a la provincia de Los Andes acceso a más de 18 especialidades médicas, con un equipo de más de 45 especialistas altamente calificados.',
                           textAlign: TextAlign.justify,
                           style: TextStyle(
-                            color: Colors.white.withOpacity(0.75),
+                            color: Colors.white.withValues(alpha: 0.75),
                             fontSize: 15,
                             height: 1.5,
                           ),
@@ -2690,7 +2677,7 @@ class _AroDecorativo extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: Colors.white.withOpacity(opacidad),
+          color: Colors.white.withValues(alpha: opacidad),
           width: grosor,
         ),
       ),

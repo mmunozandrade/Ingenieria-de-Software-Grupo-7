@@ -210,7 +210,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
                               valor: '$_totalMeses meses',
                               nota: cumpleTotal
                                   ? 'Cumple 120 meses mínimos requeridos (Art. 68)'
-                                  : 'Requiere 120 meses en total (faltan ${_mesesFaltantes} meses)',
+                                  : 'Requiere 120 meses en total (faltan $_mesesFaltantes meses)',
                               notaPositiva: cumpleTotal,
                             ),
 

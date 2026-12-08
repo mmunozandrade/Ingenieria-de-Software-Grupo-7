@@ -29,7 +29,6 @@ class _SisAportesEmpleadorScreenState extends State<SisAportesEmpleadorScreen> {
   };
 
   bool _cargando = true;
-  String _mensaje = '';
 
   @override
   void initState() {

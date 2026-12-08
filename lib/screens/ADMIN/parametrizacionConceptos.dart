@@ -351,7 +351,7 @@ class _ParametrizacionConceptosScreenState
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<String>(
-                                  value: _tipo,
+                                  initialValue: _tipo,
                                   decoration: InputDecoration(
                                     labelText: 'Tipo',
                                     border: OutlineInputBorder(
@@ -375,7 +375,7 @@ class _ParametrizacionConceptosScreenState
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<String>(
-                                  value: _clasificacion,
+                                  initialValue: _clasificacion,
                                   decoration: InputDecoration(
                                     labelText: 'Clasificación',
                                     border: OutlineInputBorder(
@@ -612,7 +612,7 @@ class _ParametrizacionConceptosScreenState
                                             c['activo'] == true
                                         ? null
                                         : (_) => _cambiarEstado(c),
-                                    activeColor: const Color(0xFF059669),
+                                    activeThumbColor: const Color(0xFF059669),
                                   ),
                                   IconButton(
                                     icon: const Icon(

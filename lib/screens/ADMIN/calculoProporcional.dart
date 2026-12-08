@@ -347,7 +347,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: seleccionado
-                                        ? _colorMotivo(m).withOpacity(0.1)
+                                        ? _colorMotivo(m).withValues(alpha: 0.1)
                                         : Colors.white,
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
@@ -422,7 +422,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -445,7 +445,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(
@@ -621,7 +621,9 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                               vertical: 5,
                             ),
                             decoration: BoxDecoration(
-                              color: _colorMotivo(c['motivo']).withOpacity(0.1),
+                              color: _colorMotivo(
+                                c['motivo'],
+                              ).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(

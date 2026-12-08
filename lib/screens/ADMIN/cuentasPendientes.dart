@@ -226,7 +226,9 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                     ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.black.withOpacity(0.03),
+                                        color: Colors.black.withValues(
+                                          alpha: 0.03,
+                                        ),
                                         blurRadius: 6,
                                         offset: const Offset(0, 2),
                                       ),
@@ -425,12 +427,13 @@ class _FormularioCompletarCuentaState
     }
     final resto = suma % 11;
     String dvEsperado;
-    if (resto == 0)
+    if (resto == 0) {
       dvEsperado = '0';
-    else if (resto == 1)
+    } else if (resto == 1) {
       dvEsperado = 'K';
-    else
+    } else {
       dvEsperado = (11 - resto).toString();
+    }
     return dv == dvEsperado;
   }
 
@@ -440,13 +443,11 @@ class _FormularioCompletarCuentaState
     int edad = hoy.year - _fechaNacimiento!.year;
     if (hoy.month < _fechaNacimiento!.month ||
         (hoy.month == _fechaNacimiento!.month &&
-            hoy.day < _fechaNacimiento!.day))
+            hoy.day < _fechaNacimiento!.day)) {
       edad--;
+    }
     return edad;
   }
-
-  String _fmtFecha(DateTime d) =>
-      '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
   Future<void> _eliminarSolicitud() async {
     final confirmar = await showDialog<bool>(
@@ -741,8 +742,9 @@ class _FormularioCompletarCuentaState
                         if (t.length > 100) return 'Máximo 100 caracteres';
                         if (!RegExp(
                           r'^[a-zA-Z0-9.\-]+@accaconcagua\.cl$',
-                        ).hasMatch(t))
+                        ).hasMatch(t)) {
                           return 'Debe ser un correo @accaconcagua.cl';
+                        }
                         return null;
                       },
                     ),
@@ -888,14 +890,17 @@ class _FormularioCompletarCuentaState
                     controller: _rutCtrl,
                     inputFormatters: [_RutMayusculaFormatter()],
                     validator: (v) {
-                      if (v == null || v.isEmpty)
+                      if (v == null || v.isEmpty) {
                         return 'El RUT es obligatorio';
+                      }
                       if (!RegExp(
                         r'^\d{1,2}\.\d{3}\.\d{3}-[\dkK]$',
-                      ).hasMatch(v))
+                      ).hasMatch(v)) {
                         return 'Formato inválido. Use xx.xxx.xxx-x';
-                      if (!_validarRut(v))
+                      }
+                      if (!_validarRut(v)) {
                         return 'El dígito verificador no es válido';
+                      }
                       return null;
                     },
                   ),
@@ -910,12 +915,14 @@ class _FormularioCompletarCuentaState
                           controller: _primerNombreCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return 'Obligatorio';
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             if (!RegExp(
                               r"^[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]+$",
-                            ).hasMatch(v))
+                            ).hasMatch(v)) {
                               return 'Solo letras';
+                            }
                             return null;
                           },
                         ),
@@ -941,8 +948,9 @@ class _FormularioCompletarCuentaState
                           controller: _apPaternoCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return 'Obligatorio';
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             return null;
                           },
                         ),
@@ -955,8 +963,9 @@ class _FormularioCompletarCuentaState
                           controller: _apMaternoCtrl,
                           validator: (v) {
                             if (v == null || v.isEmpty) return 'Obligatorio';
-                            if (v.length < 2 || v.length > 30)
+                            if (v.length < 2 || v.length > 30) {
                               return 'Entre 2 y 30 caracteres';
+                            }
                             return null;
                           },
                         ),
@@ -986,8 +995,9 @@ class _FormularioCompletarCuentaState
                     controller: _direccionCtrl,
                     maxLines: 2,
                     validator: (v) {
-                      if (v != null && v.isNotEmpty && v.length < 10)
+                      if (v != null && v.isNotEmpty && v.length < 10) {
                         return 'Mínimo 10 caracteres';
+                      }
                       return null;
                     },
                   ),
@@ -1113,8 +1123,9 @@ class _FormularioCompletarCuentaState
                       controller: _cargoCtrl,
                       validator: (v) {
                         if (v == null || v.isEmpty) return 'Obligatorio';
-                        if (v.length < 2 || v.length > 100)
+                        if (v.length < 2 || v.length > 100) {
                           return 'Entre 2 y 100 caracteres';
+                        }
                         return null;
                       },
                     ),
@@ -1201,8 +1212,9 @@ class _FormularioCompletarCuentaState
                         if (v == null || v.isEmpty) return 'Obligatorio';
                         final n = int.tryParse(v);
                         if (n == null) return 'Debe ser un número entero';
-                        if (n < _salarioMinimoPend)
+                        if (n < _salarioMinimoPend) {
                           return 'No puede ser inferior al salario mínimo (\$$_salarioMinimoPend)';
+                        }
                         return null;
                       },
                     ),
@@ -1506,7 +1518,7 @@ class _DropDown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<String>(
-      value: value,
+      initialValue: value,
       validator: validator,
       onChanged: onChanged,
       decoration: InputDecoration(

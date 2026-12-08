@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:html' as html;
+import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
@@ -110,15 +110,10 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
       );
       if (response.statusCode == 200 &&
           response.headers['content-type']?.contains('json') != true) {
-        final blob = html.Blob([response.bodyBytes]);
-        final url = html.Url.createObjectUrlFromBlob(blob);
-        html.AnchorElement(href: url)
-          ..setAttribute(
-            'download',
-            '${tipoDocumento.toLowerCase().replaceAll(' ', '_')}_$documentoId.pdf',
-          )
-          ..click();
-        html.Url.revokeObjectUrl(url);
+        descargarArchivo(
+          response.bodyBytes,
+          '${tipoDocumento.toLowerCase().replaceAll(' ', '_')}_$documentoId.pdf',
+        );
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(

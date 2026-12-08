@@ -172,10 +172,11 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
     );
     if (f != null) {
       setState(() {
-        if (esDesde)
+        if (esDesde) {
           _fechaDesde = f;
-        else
+        } else {
           _fechaHasta = f;
+        }
       });
       await _fetchHistorial(_trabajadorSeleccionado!['id_empleado']);
     }
@@ -363,7 +364,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                             border: Border.all(color: const Color(0xFFE2E8F0)),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.03),
+                                color: Colors.black.withValues(alpha: 0.03),
                                 blurRadius: 6,
                                 offset: const Offset(0, 2),
                               ),
@@ -376,7 +377,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                 radius: 22,
                                 backgroundColor: const Color(
                                   0xFF001E42,
-                                ).withOpacity(0.1),
+                                ).withValues(alpha: 0.1),
                                 child: Text(
                                   (t['nombre'] ?? '?')[0].toUpperCase(),
                                   style: const TextStyle(
@@ -526,7 +527,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<String>(
-                              value: _filtroEstado ?? 'Todos',
+                              initialValue: _filtroEstado ?? 'Todos',
                               isDense: true,
                               decoration: InputDecoration(
                                 contentPadding: const EdgeInsets.symmetric(
@@ -691,7 +692,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.03),
+                                    color: Colors.black.withValues(alpha: 0.03),
                                     blurRadius: 6,
                                     offset: const Offset(0, 2),
                                   ),
@@ -718,7 +719,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                           border: Border.all(
                                             color: _colorEstado(
                                               estado,
-                                            ).withOpacity(0.3),
+                                            ).withValues(alpha: 0.3),
                                           ),
                                         ),
                                         child: Text(
@@ -849,7 +850,7 @@ class _TarjetaSaldo extends StatelessWidget {
         decoration: BoxDecoration(
           color: bgColor,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withOpacity(0.3)),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
         ),
         child: Column(
           children: [
@@ -864,7 +865,10 @@ class _TarjetaSaldo extends StatelessWidget {
             const SizedBox(height: 2),
             Text(
               titulo,
-              style: TextStyle(fontSize: 11, color: color.withOpacity(0.8)),
+              style: TextStyle(
+                fontSize: 11,
+                color: color.withValues(alpha: 0.8),
+              ),
             ),
           ],
         ),

@@ -29,10 +29,9 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
   bool _cargandoTramos = true;
 
   // Referencia de periodo/UTM usada al editar celdas de la tabla
-  int _mesCalculadora = DateTime.now().month;
-  int _anioCalculadora = DateTime.now().year;
+  final int _mesCalculadora = DateTime.now().month;
+  final int _anioCalculadora = DateTime.now().year;
   List<dynamic> _valoresUtm = [];
-  bool _cargandoUtm = true;
 
   double? get _valorUtmCalculadora {
     final periodo =
@@ -52,7 +51,6 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
   }
 
   Future<void> _cargarValoresUtm() async {
-    setState(() => _cargandoUtm = true);
     try {
       final token = await SessionService.obtenerToken();
       final response = await http.get(
@@ -63,12 +61,11 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
         },
       );
       final data = jsonDecode(response.body);
-      if (data['success'] == true) {
+      if (data['success'] == true && mounted) {
         setState(() => _valoresUtm = data['valores'] ?? []);
       }
     } catch (_) {
-    } finally {
-      setState(() => _cargandoUtm = false);
+      // Sin valores UTM se mantiene la lista vacía.
     }
   }
 
@@ -824,7 +821,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                             children: [
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _mesSeleccionado,
+                                  initialValue: _mesSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Mes',
                                     border: OutlineInputBorder(
@@ -850,7 +847,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: DropdownButtonFormField<int>(
-                                  value: _anioSeleccionado,
+                                  initialValue: _anioSeleccionado,
                                   decoration: InputDecoration(
                                     labelText: 'Año',
                                     border: OutlineInputBorder(

@@ -377,7 +377,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                         children: [
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _mesSeleccionado,
+                              initialValue: _mesSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Mes',
                                 border: OutlineInputBorder(
@@ -400,7 +400,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<int>(
-                              value: _anioSeleccionado,
+                              initialValue: _anioSeleccionado,
                               decoration: InputDecoration(
                                 labelText: 'Año',
                                 border: OutlineInputBorder(
@@ -545,7 +545,9 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                               vertical: 5,
                             ),
                             decoration: BoxDecoration(
-                              color: _colorEstado(a['estado']).withOpacity(0.1),
+                              color: _colorEstado(
+                                a['estado'],
+                              ).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(

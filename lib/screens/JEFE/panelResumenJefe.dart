@@ -432,10 +432,10 @@ class _TarjetaResumen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 6,
             offset: const Offset(0, 2),
           ),
@@ -492,7 +492,7 @@ class _TarjetaTrabajador extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: const Color(0xFF001E42).withOpacity(0.1),
+            backgroundColor: const Color(0xFF001E42).withValues(alpha: 0.1),
             child: Text(
               nombre[0].toUpperCase(),
               style: const TextStyle(

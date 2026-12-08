@@ -133,6 +133,7 @@ class _SolicitudVacacionesState extends State<SolicitudVacaciones> {
       },
     );
 
+    if (!mounted) return;
     if (rango != null) {
       final inicio = rango.start;
       final diaInicio = inicio.weekday;
@@ -717,7 +718,7 @@ class _SolicitudVacacionesState extends State<SolicitudVacaciones> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
         decoration: BoxDecoration(
-          color: seleccionado ? color.withOpacity(0.1) : Colors.white,
+          color: seleccionado ? color.withValues(alpha: 0.1) : Colors.white,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: seleccionado ? color : const Color(0xFFCBD5E1),
