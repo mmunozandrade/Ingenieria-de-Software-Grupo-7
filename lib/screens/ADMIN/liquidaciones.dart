@@ -422,7 +422,7 @@ class LiquidacionesScreen extends StatelessWidget {
               ),
             ),
           );
-        },
+        }
       ),
     );
   }
