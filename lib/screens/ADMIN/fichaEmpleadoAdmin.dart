@@ -1108,6 +1108,102 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
     }
   }
 
+  // ── Restablecer contraseña (reemplaza "olvidé mi contraseña" sin correo) ──
+  Future<void> _restablecerContrasena() async {
+    final nombre =
+        '${_empleadoActual['nombres'] ?? ''} ${_empleadoActual['apellidos'] ?? ''}'
+            .trim();
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Restablecer contraseña'),
+        content: Text(
+          'Se generará una contraseña temporal para $nombre y se desbloqueará '
+          'su cuenta. La contraseña actual dejará de funcionar y el trabajador '
+          'deberá elegir una nueva al ingresar.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Restablecer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+    try {
+      final token = await SessionService.obtenerToken();
+      final r = await http
+          .post(
+            Uri.parse('$_apiUrlFichaAdmin/admin/restablecer-contrasena'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+            body: jsonEncode({'persona_id': _empleadoActual['id_empleado']}),
+          )
+          .timeout(const Duration(seconds: 20));
+      final data = jsonDecode(r.body);
+      if (!mounted) return;
+      if (data['success'] == true) {
+        await showDialog<void>(
+          context: context,
+          barrierDismissible: false,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Contraseña temporal generada'),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Correo: ${data['correo']}'),
+                const SizedBox(height: 12),
+                const Text('Contraseña temporal:'),
+                SelectableText(
+                  '${data['contrasena_temporal']}',
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 2,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Entrégasela al trabajador ahora: no volverá a mostrarse.',
+                  style: TextStyle(fontSize: 12.5),
+                ),
+              ],
+            ),
+            actions: [
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Entendido'),
+              ),
+            ],
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(data['mensaje'] ?? 'No se pudo restablecer'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No se pudo conectar al servidor'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final e = _empleadoActual;
@@ -1123,6 +1219,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
             fontWeight: FontWeight.bold,
           ),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Restablecer contraseña',
+            icon: const Icon(Icons.lock_reset),
+            onPressed: _restablecerContrasena,
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
