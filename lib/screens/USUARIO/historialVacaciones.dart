@@ -1,13 +1,19 @@
+import 'dart:async';
 import 'dart:convert';
+
+import 'package:aconcagua/auth/session_service.dart';
 import 'package:aconcagua/config.dart';
-// ignore: avoid_web_libraries_in_flutter
+import 'package:aconcagua/screens/USUARIO/solicitudVacaciones.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:aconcagua/utils/descargas.dart';
+import 'package:aconcagua/widgets/indicadores.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../../auth/session_service.dart';
 
 const String _apiUrlHist = apiBaseUrl;
 
+/// Historial de las solicitudes de vacaciones del trabajador: filtro por estado
+/// y año, tarjetas con estado (ícono + texto), cancelación y recibo en PDF.
 class HistorialVacaciones extends StatefulWidget {
   const HistorialVacaciones({super.key});
 
@@ -15,10 +21,42 @@ class HistorialVacaciones extends StatefulWidget {
   State<HistorialVacaciones> createState() => _HistorialVacacionesState();
 }
 
+class _EstadoVista {
+  final IconData icono;
+  final Color color;
+  final Color fondo;
+  const _EstadoVista(this.icono, this.color, this.fondo);
+}
+
+const Map<String, _EstadoVista> _estados = {
+  'Pendiente': _EstadoVista(
+    Icons.hourglass_bottom,
+    AppColors.alerta,
+    AppColors.alertaFondo,
+  ),
+  'Aprobada': _EstadoVista(
+    Icons.check_circle_outline,
+    AppColors.exito,
+    AppColors.exitoFondo,
+  ),
+  'Rechazada': _EstadoVista(
+    Icons.cancel_outlined,
+    AppColors.error,
+    AppColors.errorFondo,
+  ),
+  'Cancelada': _EstadoVista(
+    Icons.block,
+    AppColors.textoSecundario,
+    Color(0xFFF1F5F9),
+  ),
+};
+
 class _HistorialVacacionesState extends State<HistorialVacaciones> {
   List<Map<String, dynamic>> _historial = [];
   bool _cargando = true;
   String _error = '';
+  String _estadoFiltro = 'Todas';
+  int _anioFiltro = 0; // 0 = todos
 
   @override
   void initState() {
@@ -33,18 +71,17 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
     });
     try {
       final token = await SessionService.obtenerToken();
-      // Se carga todo el historial; el filtro por mes y año se aplica en pantalla.
-      final uri = Uri.parse('$_apiUrlHist/mis-solicitudes-vacaciones');
-
-      final response = await http.get(
-        uri,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-
+      final response = await http
+          .get(
+            Uri.parse('$_apiUrlHist/mis-solicitudes-vacaciones'),
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer $token',
+            },
+          )
+          .timeout(const Duration(seconds: 20));
       final data = jsonDecode(response.body);
+      if (!mounted) return;
       if (data['success'] == true) {
         setState(() {
           _historial = List<Map<String, dynamic>>.from(
@@ -52,13 +89,29 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
           );
         });
       } else {
-        setState(() => _error = data['mensaje'] ?? 'Error al cargar');
+        setState(
+          () => _error = (data['mensaje'] ?? 'Error al cargar').toString(),
+        );
       }
-    } catch (e) {
-      setState(() => _error = 'No se pudo conectar al servidor');
+    } on TimeoutException {
+      if (mounted) {
+        setState(() => _error = 'El servidor tardó demasiado en responder.');
+      }
+    } catch (_) {
+      if (mounted) setState(() => _error = 'No se pudo conectar al servidor.');
     } finally {
-      setState(() => _cargando = false);
+      if (mounted) setState(() => _cargando = false);
     }
+  }
+
+  void _mensaje(String texto, {bool ok = true}) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(texto),
+        backgroundColor: ok ? AppColors.exito : AppColors.error,
+      ),
+    );
   }
 
   Future<void> _descargarRecibo(int idSolicitud) async {
@@ -68,7 +121,6 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
         Uri.parse('$_apiUrlHist/vacaciones/recibo/$idSolicitud'),
         headers: {'Authorization': 'Bearer $token'},
       );
-
       final esPdf = (response.headers['content-type'] ?? '').contains(
         'application/pdf',
       );
@@ -78,37 +130,16 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
           'recibo_vacaciones_$idSolicitud.pdf',
           tipo: 'application/pdf',
         );
-
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Recibo descargado en Descargas'),
-              backgroundColor: Colors.green,
-            ),
-          );
-        }
+        _mensaje('Recibo descargado');
       } else {
-        // El servidor respondio con un error (JSON) en vez del PDF
-        String mensaje = 'No se pudo generar el recibo';
+        var texto = 'No se pudo generar el recibo';
         try {
-          final data = jsonDecode(response.body);
-          mensaje = data['mensaje'] ?? mensaje;
+          texto = jsonDecode(response.body)['mensaje'] ?? texto;
         } catch (_) {}
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(mensaje), backgroundColor: Colors.red),
-          );
-        }
+        _mensaje(texto, ok: false);
       }
     } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No se pudo conectar al servidor'),
-            backgroundColor: Colors.red,
-          ),
-        );
-      }
+      _mensaje('No se pudo conectar al servidor', ok: false);
     }
   }
 
@@ -119,8 +150,7 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
         title: const Text('Cancelar solicitud'),
         content: Text(
           aprobada
-              ? 'Esta solicitud ya fue aprobada. Si la cancelas, los días '
-                    'volverán a tu saldo. ¿Quieres cancelarla?'
+              ? 'Esta solicitud ya fue aprobada. Si la cancelas, los días volverán a tu saldo. ¿Quieres cancelarla?'
               : '¿Quieres retirar esta solicitud de vacaciones?',
         ),
         actions: [
@@ -147,474 +177,386 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
           )
           .timeout(const Duration(seconds: 20));
       final data = jsonDecode(r.body);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(data['mensaje'] ?? 'No se pudo cancelar'),
-          backgroundColor: data['success'] == true ? Colors.green : Colors.red,
-        ),
+      _mensaje(
+        (data['mensaje'] ?? 'No se pudo cancelar').toString(),
+        ok: data['success'] == true,
       );
       if (data['success'] == true) _cargarHistorial();
     } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('No se pudo conectar al servidor'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      _mensaje('No se pudo conectar al servidor', ok: false);
     }
   }
 
-  Color _colorEstado(String estado) {
-    switch (estado) {
-      case 'Aprobada':
-        return Colors.green;
-      case 'Rechazada':
-        return Colors.red;
-      case 'Cancelada':
-        return const Color(0xFF475569);
-      default:
-        return const Color(0xFFF59E0B);
-    }
+  // ── Filtros ────────────────────────────────────────────────
+  int? _anioDe(Map<String, dynamic> s) {
+    final p = (s['fecha_inicio'] ?? '').toString().split('/');
+    return p.length == 3 ? int.tryParse(p[2]) : null;
   }
 
-  Color _bgEstado(String estado) {
-    switch (estado) {
-      case 'Aprobada':
-        return const Color(0xFFD1FAE5);
-      case 'Rechazada':
-        return const Color(0xFFFEE2E2);
-      case 'Cancelada':
-        return const Color(0xFFE2E8F0);
-      default:
-        return const Color(0xFFFEF3C7);
-    }
-  }
-
-  // ── Filtro por mes y año ──
-  static const List<String> _nombresMes = [
-    'Enero',
-    'Febrero',
-    'Marzo',
-    'Abril',
-    'Mayo',
-    'Junio',
-    'Julio',
-    'Agosto',
-    'Septiembre',
-    'Octubre',
-    'Noviembre',
-    'Diciembre',
-  ];
-  int _filtroMes = 0; // 0 = todos los meses
-  int _filtroAnio = 0; // 0 = todos los años
-
-  // Devuelve [mes, año] a partir de un texto como "MM/AAAA" o "DD/MM/AAAA".
-  List<int?> _mesAnio(dynamic texto) {
-    final partes = (texto ?? '').toString().split('/');
-    if (partes.length <= 2) return [null, null];
-    return [int.tryParse(partes[1]), int.tryParse(partes[2])];
-  }
-
-  List<dynamic> _filtradas() {
-    return _historial.where((s) {
-      final ma = _mesAnio(s['fecha_inicio']);
-      if (_filtroMes != 0 && ma[0] != _filtroMes) return false;
-      if (_filtroAnio != 0 && ma[1] != _filtroAnio) return false;
-      return true;
-    }).toList();
-  }
-
-  // Años que aparecen en los datos (mas el año actual), del mas nuevo al mas antiguo.
-  List<int> _aniosFiltro() {
-    final anios = <int>{DateTime.now().year};
+  List<int> get _anios {
+    final set = <int>{DateTime.now().year};
     for (final s in _historial) {
-      final y = _mesAnio(s['fecha_inicio'])[1];
-      if (y != null) anios.add(y);
+      final a = _anioDe(s);
+      if (a != null) set.add(a);
     }
-    return anios.toList()..sort((a, b) => b.compareTo(a));
+    return set.toList()..sort((a, b) => b.compareTo(a));
   }
 
-  Widget _construirFiltro(int cantidad) {
-    return Wrap(
-      spacing: 12,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        const Text(
-          'Filtrar por:',
-          style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
-        ),
-        SizedBox(
-          width: 150,
-          child: DropdownButtonFormField<int>(
-            initialValue: _filtroMes,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: 'Mes',
-              isDense: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            items: [
-              const DropdownMenuItem(value: 0, child: Text('Todos')),
-              for (int i = 0; i < 12; i++)
-                DropdownMenuItem(value: i + 1, child: Text(_nombresMes[i])),
-            ],
-            onChanged: (v) => setState(() => _filtroMes = v ?? 0),
-          ),
-        ),
-        SizedBox(
-          width: 120,
-          child: DropdownButtonFormField<int>(
-            initialValue: _filtroAnio,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: 'Año',
-              isDense: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            items: [
-              const DropdownMenuItem(value: 0, child: Text('Todos')),
-              for (final y in _aniosFiltro())
-                DropdownMenuItem(value: y, child: Text('$y')),
-            ],
-            onChanged: (v) => setState(() => _filtroAnio = v ?? 0),
-          ),
-        ),
-        if (_filtroMes != 0 || _filtroAnio != 0)
-          IconButton(
-            tooltip: 'Quitar filtro',
-            icon: const Icon(
-              Icons.filter_alt_off_outlined,
-              size: 20,
-              color: Colors.red,
-            ),
-            onPressed: () => setState(() {
-              _filtroMes = 0;
-              _filtroAnio = 0;
-            }),
-          ),
-        Text(
-          '$cantidad solicitud${cantidad == 1 ? '' : 'es'}',
-          style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-        ),
-      ],
-    );
-  }
+  List<Map<String, dynamic>> get _porAnio => _anioFiltro == 0
+      ? _historial
+      : _historial.where((s) => _anioDe(s) == _anioFiltro).toList();
 
+  List<Map<String, dynamic>> get _filtradas => _estadoFiltro == 'Todas'
+      ? _porAnio
+      : _porAnio.where((s) => s['estado'] == _estadoFiltro).toList();
+
+  int _contar(String estado) => estado == 'Todas'
+      ? _porAnio.length
+      : _porAnio.where((s) => s['estado'] == estado).length;
+
+  String _plural(String e) => switch (e) {
+    'Todas' => 'Todas',
+    'Pendiente' => 'Pendientes',
+    _ => '${e}s',
+  };
+
+  // ── Interfaz ───────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    final filtradas = _filtradas();
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
-          'Historial de Vacaciones',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          'Historial de vacaciones',
+          style: TextStyle(fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            tooltip: 'Actualizar',
+            icon: const Icon(Icons.refresh),
             onPressed: _cargarHistorial,
           ),
         ],
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final ancho = constraints.maxWidth;
-          final bool esEscritorio = ancho >= 1280;
-          final bool esTablet = ancho >= 768 && ancho < 1280;
-          final double maxWidthContenido = esEscritorio
-              ? 900
-              : (esTablet ? 720 : double.infinity);
-
-          return Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxWidthContenido),
-              child: Column(
-                children: [
-                  // Filtro por mes y año
-                  Container(
-                    width: double.infinity,
-                    color: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 14,
+      body: _cargando
+          ? const Center(child: CircularProgressIndicator())
+          : _error.isNotEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AvisoPanel(
+                      texto: _error,
+                      icono: Icons.cloud_off_outlined,
+                      color: AppColors.error,
+                      fondo: AppColors.errorFondo,
                     ),
-                    child: _construirFiltro(filtradas.length),
-                  ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: _cargarHistorial,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Reintentar'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : _historial.isEmpty
+          ? _vacio()
+          : _lista(),
+    );
+  }
 
-                  // Lista
-                  Expanded(
-                    child: _cargando
-                        ? const Center(
-                            child: CircularProgressIndicator(
-                              color: Color(0xFF001E42),
-                            ),
-                          )
-                        : _error.isNotEmpty
-                        ? Center(
+  Widget _vacio() => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.beach_access_outlined,
+            size: 56,
+            color: AppColors.placeholder,
+          ),
+          const SizedBox(height: 12),
+          const Text(
+            'Aún no has solicitado vacaciones',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: AppColors.texto,
+            ),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Cuando lo hagas, verás aquí el estado de cada solicitud.',
+            style: TextStyle(color: AppColors.textoSecundario),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (_) => const SolicitudVacaciones()),
+            ),
+            icon: const Icon(Icons.add),
+            label: const Text('Solicitar vacaciones'),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _lista() {
+    final filtradas = _filtradas;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (final e in [
+                  'Todas',
+                  'Pendiente',
+                  'Aprobada',
+                  'Rechazada',
+                  'Cancelada',
+                ])
+                  ChoiceChip(
+                    selected: _estadoFiltro == e,
+                    selectedColor: AppColors.navy,
+                    labelStyle: TextStyle(
+                      color: _estadoFiltro == e
+                          ? Colors.white
+                          : AppColors.textoEtiqueta,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    label: Text('${_plural(e)} (${_contar(e)})'),
+                    onSelected: (_) => setState(() => _estadoFiltro = e),
+                  ),
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 150,
+                  child: DropdownButtonFormField<int>(
+                    initialValue: _anioFiltro,
+                    isDense: true,
+                    decoration: const InputDecoration(labelText: 'Año'),
+                    items: [
+                      const DropdownMenuItem(value: 0, child: Text('Todos')),
+                      for (final a in _anios)
+                        DropdownMenuItem(value: a, child: Text('$a')),
+                    ],
+                    onChanged: (v) => setState(() => _anioFiltro = v ?? 0),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            if (filtradas.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 40),
+                child: Center(
+                  child: Text(
+                    'No hay solicitudes con ese filtro.',
+                    style: TextStyle(color: AppColors.textoSecundario),
+                  ),
+                ),
+              )
+            else
+              for (final s in filtradas) _tarjeta(s),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _tarjeta(Map<String, dynamic> s) {
+    final estado = (s['estado'] ?? 'Pendiente').toString();
+    final v = _estados[estado] ?? _estados['Pendiente']!;
+    final id = s['id_solicitud'] as int;
+    final progresivo = s['tipo_dias'] == 'progresivo';
+    final obs = (s['observacion'] ?? '').toString();
+
+    return Semantics(
+      container: true,
+      label:
+          'Solicitud ${s['fecha_inicio']} al ${s['fecha_fin']}, ${s['dias_habiles']} días hábiles, estado $estado',
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        decoration: BoxDecoration(
+          color: AppColors.superficie,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.borde),
+        ),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                width: 6,
+                decoration: BoxDecoration(
+                  color: v.color,
+                  borderRadius: const BorderRadius.horizontal(
+                    left: Radius.circular(14),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
                             child: Text(
-                              _error,
-                              style: const TextStyle(color: Colors.red),
+                              '${s['fecha_inicio']} → ${s['fecha_fin']}',
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                color: AppColors.texto,
+                              ),
                             ),
-                          )
-                        : _historial.isEmpty
-                        ? const Center(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: v.fondo,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(
-                                  Icons.beach_access_outlined,
-                                  size: 48,
-                                  color: Color(0xFF94A3B8),
-                                ),
-                                SizedBox(height: 12),
+                                Icon(v.icono, size: 15, color: v.color),
+                                const SizedBox(width: 5),
                                 Text(
-                                  'No tienes solicitudes de vacaciones',
+                                  estado,
                                   style: TextStyle(
-                                    fontSize: 15,
-                                    color: Color(0xFF64748B),
+                                    color: v.color,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12.5,
                                   ),
                                 ),
                               ],
                             ),
-                          )
-                        : filtradas.isEmpty
-                        ? const Center(
-                            child: Text(
-                              'No hay solicitudes para el período seleccionado.',
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: Color(0xFF64748B),
-                              ),
-                            ),
-                          )
-                        : ListView.builder(
-                            padding: const EdgeInsets.all(16),
-                            itemCount: filtradas.length,
-                            itemBuilder: (context, index) {
-                              final s = filtradas[index];
-                              final estado = s['estado'] ?? 'Pendiente';
-                              final id = s['id_solicitud'] as int;
-
-                              return Container(
-                                margin: const EdgeInsets.only(bottom: 14),
-                                padding: const EdgeInsets.all(18),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: const Color(0xFFE2E8F0),
-                                  ),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(
-                                        alpha: 0.03,
-                                      ),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    // Header
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            const Icon(
-                                              Icons.calendar_today_outlined,
-                                              size: 16,
-                                              color: Color(0xFF64748B),
-                                            ),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              '${s['fecha_inicio']} - ${s['fecha_fin']}',
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 14,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 4,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: _bgEstado(estado),
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            estado,
-                                            style: TextStyle(
-                                              fontSize: 11,
-                                              color: _colorEstado(estado),
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(height: 12),
-
-                                    // Detalles
-                                    Wrap(
-                                      spacing: 24,
-                                      runSpacing: 8,
-                                      children: [
-                                        _ItemHistorial(
-                                          label: 'Días hábiles',
-                                          valor: '${s['dias_habiles']}',
-                                        ),
-                                        _ItemHistorial(
-                                          label: 'Fecha de solicitud',
-                                          valor: s['fecha_solicitud'] ?? '—',
-                                        ),
-                                        if (s['fecha_decision'] != null)
-                                          _ItemHistorial(
-                                            label: 'Fecha de decisión',
-                                            valor: s['fecha_decision'],
-                                          ),
-                                      ],
-                                    ),
-
-                                    // Observacion
-                                    if (s['observacion'] != null &&
-                                        s['observacion']
-                                            .toString()
-                                            .isNotEmpty) ...[
-                                      const SizedBox(height: 10),
-                                      Container(
-                                        width: double.infinity,
-                                        padding: const EdgeInsets.all(10),
-                                        decoration: BoxDecoration(
-                                          color: const Color(0xFFF8FAFC),
-                                          borderRadius: BorderRadius.circular(
-                                            8,
-                                          ),
-                                          border: Border.all(
-                                            color: const Color(0xFFE2E8F0),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          'Observación: ${s['observacion']}',
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            color: Color(0xFF475569),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-
-                                    if (s['puede_cancelar'] == true) ...[
-                                      const SizedBox(height: 8),
-                                      Align(
-                                        alignment: Alignment.centerRight,
-                                        child: TextButton.icon(
-                                          onPressed: () => _cancelarSolicitud(
-                                            id,
-                                            estado == 'Aprobada',
-                                          ),
-                                          icon: const Icon(
-                                            Icons.cancel_outlined,
-                                            size: 18,
-                                          ),
-                                          label: const Text(
-                                            'Cancelar solicitud',
-                                          ),
-                                          style: TextButton.styleFrom(
-                                            foregroundColor:
-                                                Colors.red.shade800,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-
-                                    // Boton descargar si aprobada
-                                    if (estado == 'Aprobada') ...[
-                                      const SizedBox(height: 12),
-                                      SizedBox(
-                                        width: double.infinity,
-                                        height: 40,
-                                        child: ElevatedButton.icon(
-                                          onPressed: () => _descargarRecibo(id),
-                                          icon: const Icon(
-                                            Icons.picture_as_pdf_outlined,
-                                            size: 16,
-                                          ),
-                                          label: const Text(
-                                            'Descargar Recibo PDF',
-                                            style: TextStyle(fontSize: 13),
-                                          ),
-                                          style: ElevatedButton.styleFrom(
-                                            backgroundColor: const Color(
-                                              0xFF1D4ED8,
-                                            ),
-                                            foregroundColor: Colors.white,
-                                            elevation: 0,
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                              );
-                            },
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        spacing: 18,
+                        runSpacing: 6,
+                        children: [
+                          _dato(
+                            Icons.event_note_outlined,
+                            '${s['dias_habiles']} días hábiles',
+                          ),
+                          _dato(
+                            progresivo
+                                ? Icons.trending_up
+                                : Icons.beach_access_outlined,
+                            progresivo ? 'Días progresivos' : 'Días normales',
+                          ),
+                          _dato(
+                            Icons.send_outlined,
+                            'Solicitada el ${s['fecha_solicitud']}',
+                          ),
+                          if (s['fecha_decision'] != null)
+                            _dato(
+                              Icons.gavel_outlined,
+                              'Resuelta el ${s['fecha_decision']}',
+                            ),
+                        ],
+                      ),
+                      if (obs.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: AppColors.campo,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: AppColors.borde),
+                          ),
+                          child: Text(
+                            'Observación: $obs',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textoEtiqueta,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (s['puede_cancelar'] == true ||
+                          estado == 'Aprobada') ...[
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            if (estado == 'Aprobada')
+                              OutlinedButton.icon(
+                                onPressed: () => _descargarRecibo(id),
+                                icon: const Icon(
+                                  Icons.picture_as_pdf_outlined,
+                                  size: 18,
+                                ),
+                                label: const Text('Descargar recibo'),
+                              ),
+                            if (s['puede_cancelar'] == true)
+                              TextButton.icon(
+                                onPressed: () => _cancelarSolicitud(
+                                  id,
+                                  estado == 'Aprobada',
+                                ),
+                                icon: const Icon(
+                                  Icons.cancel_outlined,
+                                  size: 18,
+                                ),
+                                label: const Text('Cancelar solicitud'),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.error,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-          );
-        },
+            ],
+          ),
+        ),
       ),
     );
   }
-}
 
-class _ItemHistorial extends StatelessWidget {
-  final String label;
-  final String valor;
-  const _ItemHistorial({required this.label, required this.valor});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
-        ),
-        Text(
-          valor,
+  Widget _dato(IconData icono, String texto) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icono, size: 16, color: AppColors.textoSecundario),
+      const SizedBox(width: 5),
+      // Flexible: en pantallas angostas el texto se ajusta en vez de desbordar.
+      Flexible(
+        child: Text(
+          texto,
           style: const TextStyle(
             fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF0F172A),
+            color: AppColors.textoSecundario,
           ),
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }
