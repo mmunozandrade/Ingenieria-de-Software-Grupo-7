@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 /// Valor UF del periodo + los 2 multiplicadores de tope (AFP/Salud y
 /// Seguro de Cesantia). Antes vivia como un paso dentro del wizard

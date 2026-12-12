@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'dart:async';
 import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 /// Formatea un numero con puntos como separador de miles (estilo
 /// chileno): 1500000 -> "1.500.000". Acepta int, double o String.

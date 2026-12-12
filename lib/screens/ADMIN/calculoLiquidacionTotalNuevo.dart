@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -70,7 +71,7 @@ class MilesInputFormatter extends TextInputFormatter {
   }
 }
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 // ══════════════════════════════════════════════════════════════
 // PANTALLA PRINCIPAL: Calculo de Liquidacion Total

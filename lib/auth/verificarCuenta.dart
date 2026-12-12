@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'iniciosesion.dart';
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 /// Pantalla que se abre cuando la persona hace clic en el enlace de
 /// activacion que le llego por correo. Recibe el token directo desde

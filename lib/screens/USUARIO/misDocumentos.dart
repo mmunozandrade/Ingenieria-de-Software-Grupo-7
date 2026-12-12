@@ -1,10 +1,11 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrlMisDocumentos = 'http://127.0.0.1:8000';
+const String _apiUrlMisDocumentos = apiBaseUrl;
 
 /// Pantalla del USUARIO (Mis Documentos): genera un certificado de
 /// antiguedad de forma autonoma, y ve/descarga el historial de sus

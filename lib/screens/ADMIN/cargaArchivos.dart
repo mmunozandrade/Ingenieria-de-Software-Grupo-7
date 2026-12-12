@@ -1,11 +1,12 @@
 import 'dart:typed_data';
+import 'package:aconcagua/config.dart';
 import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 class CargaMasivaArchivosPage extends StatefulWidget {
   const CargaMasivaArchivosPage({super.key});

@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrlHorasExtras = 'http://127.0.0.1:8000';
+const String _apiUrlHorasExtras = apiBaseUrl;
 
 /// Pantalla del USUARIO para solicitar horas extras desde su perfil,
 /// como REFERENCIA para el administrador. Esta solicitud NO calcula

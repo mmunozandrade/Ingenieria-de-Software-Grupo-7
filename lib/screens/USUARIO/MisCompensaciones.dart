@@ -1,11 +1,12 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 // ignore: avoid_web_libraries_in_flutter
 import 'package:aconcagua/utils/descargas.dart';
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 class MisCompensaciones extends StatefulWidget {
   const MisCompensaciones({super.key});

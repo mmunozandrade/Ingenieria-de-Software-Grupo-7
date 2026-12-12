@@ -1,10 +1,11 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'fichaEmpleadoAdmin.dart';
 
-const String _apiUrlBusq = 'http://127.0.0.1:8000';
+const String _apiUrlBusq = apiBaseUrl;
 
 class BusquedaEmpleados extends StatefulWidget {
   const BusquedaEmpleados({super.key});

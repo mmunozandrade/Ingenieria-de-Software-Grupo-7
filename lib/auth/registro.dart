@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'iniciosesion.dart';
 
-const String apiUrl = 'http://127.0.0.1:8000';
+const String apiUrl = apiBaseUrl;
 
 class RegistroPage extends StatefulWidget {
   const RegistroPage({super.key});

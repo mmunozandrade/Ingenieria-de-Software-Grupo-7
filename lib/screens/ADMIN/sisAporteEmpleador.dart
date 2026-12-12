@@ -1,9 +1,10 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrl = 'http://127.0.0.1:8000';
+const String _apiUrl = apiBaseUrl;
 
 /// Configuracion de los aportes patronales que no tenian pantalla
 /// propia: SIS, Expectativa de Vida y Aporte Previsional de

@@ -1,8 +1,9 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-const String _apiUrlCambio = 'http://127.0.0.1:8000';
+const String _apiUrlCambio = apiBaseUrl;
 
 // ============================================================
 // CAMBIO DE CONTRASEÑA OBLIGATORIO (primer ingreso)

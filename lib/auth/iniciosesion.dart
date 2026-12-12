@@ -1,4 +1,5 @@
 import 'package:aconcagua/auth/auth.guard.dart';
+import 'package:aconcagua/config.dart';
 import 'package:aconcagua/screens/USUARIO/MisCompensaciones.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -28,7 +29,7 @@ import '../screens/USUARIO/solicitarAnticipo.dart';
 import '../screens/USUARIO/solicitarHorasExtras.dart';
 import '../screens/USUARIO/misDocumentos.dart';
 
-const String apiUrl = 'http://127.0.0.1:8000';
+const String apiUrl = apiBaseUrl;
 
 // ============================================================
 // SESSION GUARD — Cierre automático por inactividad/////////////////////////////////////

@@ -1,10 +1,11 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrlPend = 'http://127.0.0.1:8000';
+const String _apiUrlPend = apiBaseUrl;
 const int _salarioMinimoPend = 553553;
 
 const List<String> _afpListPend = [

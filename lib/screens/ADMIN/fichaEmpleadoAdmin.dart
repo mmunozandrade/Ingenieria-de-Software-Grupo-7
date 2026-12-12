@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:aconcagua/config.dart';
 import 'package:aconcagua/utils/descargas.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 
-const String _apiUrlFichaAdmin = 'http://127.0.0.1:8000';
+const String _apiUrlFichaAdmin = apiBaseUrl;
 
 const List<String> _afpListAdmin = [
   'AFP Capital',
