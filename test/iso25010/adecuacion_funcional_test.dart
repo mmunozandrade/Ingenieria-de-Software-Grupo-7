@@ -2,12 +2,10 @@
 // Técnicas ISO/IEC/IEEE 29119-4: partición de equivalencia y valores límite.
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aconcagua/screens/ADMIN/calculoLiquidacionTotal.dart'
-    as total;
+import 'package:aconcagua/screens/ADMIN/calculoLiquidacionTotal.dart' as total;
 import 'package:aconcagua/screens/ADMIN/calculoLiquidacionTotalNuevo.dart'
     as nuevo;
-import 'package:aconcagua/screens/ADMIN/liquidacionHonorario.dart'
-    as honorario;
+import 'package:aconcagua/screens/ADMIN/liquidacionHonorario.dart' as honorario;
 
 void main() {
   final implementaciones = <String, String Function(dynamic)>{
@@ -22,14 +20,16 @@ void main() {
         expect(formatearMiles(1500000), '1.500.000');
         expect(formatearMiles(529000), '529.000');
       });
-      test('AF-01.2 valores límite de agrupación 999 / 1000 / 999999 / 1000000',
-          () {
-        expect(formatearMiles(0), '0');
-        expect(formatearMiles(999), '999');
-        expect(formatearMiles(1000), '1.000');
-        expect(formatearMiles(999999), '999.999');
-        expect(formatearMiles(1000000), '1.000.000');
-      });
+      test(
+        'AF-01.2 valores límite de agrupación 999 / 1000 / 999999 / 1000000',
+        () {
+          expect(formatearMiles(0), '0');
+          expect(formatearMiles(999), '999');
+          expect(formatearMiles(1000), '1.000');
+          expect(formatearMiles(999999), '999.999');
+          expect(formatearMiles(1000000), '1.000.000');
+        },
+      );
       test('AF-01.3 negativos (descuentos)', () {
         expect(formatearMiles(-1000), '-1.000');
         expect(formatearMiles(-999), '-999');
@@ -44,10 +44,12 @@ void main() {
         expect(formatearMiles('1500000'), '1.500.000');
       });
       test(
-          'AF-01.6 monto decimal recibido como texto (p.ej. Decimal serializado '
-          'por el backend "1500000.00") no debe mostrarse como 0', () {
-        expect(formatearMiles('1500000.00'), '1.500.000');
-      });
+        'AF-01.6 monto decimal recibido como texto (p.ej. Decimal serializado '
+        'por el backend "1500000.00") no debe mostrarse como 0',
+        () {
+          expect(formatearMiles('1500000.00'), '1.500.000');
+        },
+      );
     });
   });
 

@@ -13,6 +13,10 @@ class AuthGuard extends StatefulWidget {
 }
 
 class _AuthGuardState extends State<AuthGuard> {
+  // El contenido protegido NO se construye hasta comprobar la sesion:
+  // antes se veia un instante (y sus peticiones salian) aunque no hubiera sesion.
+  bool _verificada = false;
+
   @override
   void initState() {
     super.initState();
@@ -42,11 +46,17 @@ class _AuthGuardState extends State<AuthGuard> {
         MaterialPageRoute(builder: (_) => const IniciarSesionPage()),
         (route) => false,
       );
+      return;
     }
+
+    setState(() => _verificada = true);
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!_verificada) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     return widget.child;
   }
 }

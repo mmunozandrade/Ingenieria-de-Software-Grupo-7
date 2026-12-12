@@ -1,5 +1,6 @@
 import 'package:aconcagua/auth/auth.guard.dart';
 import 'package:aconcagua/config.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:aconcagua/screens/USUARIO/MisCompensaciones.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -2373,16 +2374,40 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
     });
 
     try {
-      final response = await http.post(
-        Uri.parse('$apiUrl/login'),
-        headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({'correo': correo, 'contrasena': contrasena}),
-      );
+      final response = await http
+          .post(
+            Uri.parse('$apiUrl/login'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({'correo': correo, 'contrasena': contrasena}),
+          )
+          // Sin esto, un servidor que no responde dejaba el spinner infinito.
+          .timeout(const Duration(seconds: 20));
 
-      final data = jsonDecode(response.body);
+      final dynamic data;
+      try {
+        data = jsonDecode(response.body);
+      } on FormatException {
+        // El servidor respondió (p. ej. un 500 con HTML), no es falta de conexión.
+        if (!mounted) return;
+        setState(
+          () => _error =
+              'El servidor tuvo un problema (código ${response.statusCode}). '
+              'Intenta nuevamente en unos minutos.',
+        );
+        return;
+      }
 
       if (data['success'] == true) {
         final rol = data['rol'];
+        // Rol desconocido: no se guarda sesión ni se deja al usuario sin respuesta.
+        if (rol != 'admin' && rol != 'usuario' && rol != 'jefe') {
+          if (!mounted) return;
+          setState(
+            () => _error =
+                'Tu cuenta no tiene un rol válido asignado. Contacta al administrador.',
+          );
+          return;
+        }
         final nombreCompleto = data['nombre_completo'] ?? '';
         final cargo = data['cargo'] ?? '';
         final token = data['access_token'] ?? '';
@@ -2440,12 +2465,22 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
               : '';
         });
       }
+    } on TimeoutException {
+      if (mounted) {
+        setState(
+          () => _error =
+              'El servidor tardó demasiado en responder. Intenta nuevamente.',
+        );
+      }
     } catch (e) {
-      setState(
-        () => _error = 'No se pudo conectar al servidor. Verifica tu conexión.',
-      );
+      if (mounted) {
+        setState(
+          () =>
+              _error = 'No se pudo conectar al servidor. Verifica tu conexión.',
+        );
+      }
     } finally {
-      setState(() => _cargando = false);
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
@@ -2761,7 +2796,7 @@ class _PanelFormularioLogin extends StatelessWidget {
         const Text(
           'BIENVENIDO',
           style: TextStyle(
-            color: Color(0xFF0F9F8F),
+            color: AppColors.tealTexto,
             fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 2,
@@ -2817,7 +2852,7 @@ class _PanelFormularioLogin extends StatelessWidget {
             ),
             prefixIcon: const Icon(
               Icons.mail_outline,
-              color: Color(0xFF94A3B8),
+              color: AppColors.placeholder,
               size: 20,
             ),
           ),
@@ -2857,7 +2892,7 @@ class _PanelFormularioLogin extends StatelessWidget {
             ),
             prefixIcon: const Icon(
               Icons.lock_outline,
-              color: Color(0xFF94A3B8),
+              color: AppColors.placeholder,
               size: 20,
             ),
             suffixIcon: IconButton(
@@ -2865,9 +2900,12 @@ class _PanelFormularioLogin extends StatelessWidget {
                 obscureText
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: const Color(0xFF94A3B8),
+                color: AppColors.placeholder,
                 size: 20,
               ),
+              tooltip: obscureText
+                  ? 'Mostrar contraseña'
+                  : 'Ocultar contraseña',
               onPressed: onToggleObscure,
             ),
           ),

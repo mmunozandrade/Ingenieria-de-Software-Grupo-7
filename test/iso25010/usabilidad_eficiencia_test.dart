@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:aconcagua/auth/iniciosesion.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:aconcagua/screens/ADMIN/calculoLiquidacionTotalNuevo.dart'
     as nuevo;
 
@@ -51,21 +52,36 @@ void main() {
       return (hi + 0.05) / (lo + 0.05);
     }
 
-    const fondo = Color(0xFFF8FAFC);
+    // Se miden los colores REALES de la app (AppColors), no copias locales.
+    const fondo = AppColors.campo;
     const pares = <String, (Color, Color)>{
-      'título 0F172A': (Color(0xFF0F172A), fondo),
-      'texto secundario 64748B': (Color(0xFF64748B), fondo),
-      'etiquetas 334155': (Color(0xFF334155), fondo),
-      'botón Ingresar (blanco sobre 001E42)': (Color(0xFFFFFFFF), Color(0xFF001E42)),
-      'mensaje de error B91C1C sobre FEF2F2': (Color(0xFFB91C1C), Color(0xFFFEF2F2)),
-      'enlace "Regístrate aquí" 0F9F8F': (Color(0xFF0F9F8F), fondo),
-      'texto "BIENVENIDO" 0F9F8F': (Color(0xFF0F9F8F), fondo),
-      'placeholder de campos 94A3B8': (Color(0xFF94A3B8), fondo),
+      'título': (AppColors.texto, fondo),
+      'texto secundario': (AppColors.textoSecundario, fondo),
+      'etiquetas': (AppColors.textoEtiqueta, fondo),
+      'botón Ingresar (blanco sobre navy)': (Colors.white, AppColors.navy),
+      'mensaje de error sobre su fondo': (
+        AppColors.error,
+        AppColors.errorFondo,
+      ),
+      'texto de éxito sobre su fondo': (AppColors.exito, AppColors.exitoFondo),
+      'texto de alerta sobre su fondo': (
+        AppColors.alerta,
+        AppColors.alertaFondo,
+      ),
+      'enlaces y "BIENVENIDO" (turquesa de texto)': (
+        AppColors.tealTexto,
+        fondo,
+      ),
+      'blanco sobre turquesa de texto': (Colors.white, AppColors.tealTexto),
+      'placeholder de campos': (AppColors.placeholder, fondo),
     };
     pares.forEach((nombre, par) {
       test('USA-02.1 contraste WCAG AA ≥ 4.5:1 — $nombre', () {
-        expect(ratio(par.$1, par.$2), greaterThanOrEqualTo(4.5),
-            reason: 'ratio = ${ratio(par.$1, par.$2).toStringAsFixed(2)}:1');
+        expect(
+          ratio(par.$1, par.$2),
+          greaterThanOrEqualTo(4.5),
+          reason: 'ratio = ${ratio(par.$1, par.$2).toStringAsFixed(2)}:1',
+        );
       });
     });
 
@@ -75,24 +91,31 @@ void main() {
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
       h.dispose();
     });
-    testWidgets('USA-02.3 controles tocables con etiqueta para lector de pantalla',
-        (tester) async {
-      final h = tester.ensureSemantics();
-      await _montarLogin(tester, const Size(820, 1180));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      h.dispose();
-    });
+    testWidgets(
+      'USA-02.3 controles tocables con etiqueta para lector de pantalla',
+      (tester) async {
+        final h = tester.ensureSemantics();
+        await _montarLogin(tester, const Size(820, 1180));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        h.dispose();
+      },
+    );
   });
 
   group('USA-03 protección de datos sensibles en pantalla', () {
-    testWidgets('USA-03.1 contraseña oculta por defecto y conmutable',
-        (tester) async {
+    testWidgets('USA-03.1 contraseña oculta por defecto y conmutable', (
+      tester,
+    ) async {
       await _montarLogin(tester, const Size(820, 1180));
-      TextField clave() => tester.widget<TextField>(find.byType(TextField).at(1));
+      TextField clave() =>
+          tester.widget<TextField>(find.byType(TextField).at(1));
       expect(clave().obscureText, isTrue);
-      await tester.tap(find.descendant(
+      await tester.tap(
+        find.descendant(
           of: find.byType(TextField).at(1),
-          matching: find.byType(IconButton)));
+          matching: find.byType(IconButton),
+        ),
+      );
       await tester.pump();
       expect(clave().obscureText, isFalse);
     });

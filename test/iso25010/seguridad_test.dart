@@ -8,11 +8,11 @@ import 'package:aconcagua/auth/iniciosesion.dart';
 import 'package:aconcagua/auth/session_service.dart';
 
 Widget _protegida({String? rol}) => MaterialApp(
-      home: AuthGuard(
-        rolRequerido: rol,
-        child: const Scaffold(body: Text('CONTENIDO PROTEGIDO')),
-      ),
-    );
+  home: AuthGuard(
+    rolRequerido: rol,
+    child: const Scaffold(body: Text('CONTENIDO PROTEGIDO')),
+  ),
+);
 
 void main() {
   group('SEG-01 SessionService', () {
@@ -44,7 +44,12 @@ void main() {
 
     test('SEG-01.4 cerrarSesion elimina todos los datos', () async {
       await SessionService.guardarSesion(
-          token: 't', rol: 'usuario', nombreCompleto: 'x', cargo: 'y', personaId: 1);
+        token: 't',
+        rol: 'usuario',
+        nombreCompleto: 'x',
+        cargo: 'y',
+        personaId: 1,
+      );
       await SessionService.cerrarSesion();
       expect(await SessionService.haySesionActiva(), isFalse);
       expect(await SessionService.obtenerRol(), isNull);
@@ -60,35 +65,42 @@ void main() {
       expect(find.text('CONTENIDO PROTEGIDO'), findsNothing);
     });
 
-    testWidgets('SEG-02.2 rol distinto al requerido redirige al login',
-        (tester) async {
-      SharedPreferences.setMockInitialValues(
-          {'access_token': 't', 'rol': 'usuario'});
+    testWidgets('SEG-02.2 rol distinto al requerido redirige al login', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'access_token': 't',
+        'rol': 'usuario',
+      });
       await tester.pumpWidget(_protegida(rol: 'admin'));
       await tester.pumpAndSettle();
       expect(find.byType(IniciarSesionPage), findsOneWidget);
     });
 
     testWidgets('SEG-02.3 rol correcto mantiene acceso', (tester) async {
-      SharedPreferences.setMockInitialValues(
-          {'access_token': 't', 'rol': 'admin'});
+      SharedPreferences.setMockInitialValues({
+        'access_token': 't',
+        'rol': 'admin',
+      });
       await tester.pumpWidget(_protegida(rol: 'admin'));
       await tester.pumpAndSettle();
       expect(find.text('CONTENIDO PROTEGIDO'), findsOneWidget);
       expect(find.byType(IniciarSesionPage), findsNothing);
     });
 
-    testWidgets('SEG-02.4 sin rol requerido basta con tener token',
-        (tester) async {
-      SharedPreferences.setMockInitialValues(
-          {'access_token': 't', 'rol': 'jefe'});
+    testWidgets('SEG-02.4 sin rol requerido basta con tener token', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'access_token': 't',
+        'rol': 'jefe',
+      });
       await tester.pumpWidget(_protegida());
       await tester.pumpAndSettle();
       expect(find.text('CONTENIDO PROTEGIDO'), findsOneWidget);
     });
 
-    testWidgets(
-        'SEG-02.5 el contenido protegido NO debe construirse antes de '
+    testWidgets('SEG-02.5 el contenido protegido NO debe construirse antes de '
         'verificar la sesión', (tester) async {
       SharedPreferences.setMockInitialValues({});
       await tester.pumpWidget(_protegida(rol: 'admin'));

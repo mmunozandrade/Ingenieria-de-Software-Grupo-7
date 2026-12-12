@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'auth/iniciosesion.dart'; // Ruta actualizada según tu imagen
 import 'auth/verificarCuenta.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   // Sin esto, Flutter Web usa URLs con "#" (como localhost:5000/#/algo)
@@ -20,11 +21,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Clínica Aconcagua - RRHH',
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF4F7FB),
-        fontFamily: 'Roboto',
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF009A8D)),
-      ),
+      theme: AppTheme.claro,
       // En vez de "home" fijo, usamos onGenerateRoute para poder leer
       // la URL real que abrio el navegador. Esto es lo que permite que
       // el enlace de activacion (.../verificar-cuenta/{token}) abra la
