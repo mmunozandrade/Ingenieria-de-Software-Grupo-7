@@ -49,6 +49,32 @@ class _SolicitudVacacionesState extends State<SolicitudVacaciones> {
   void initState() {
     super.initState();
     _cargarDiasDisponibles();
+    _cargarFeriados();
+  }
+
+  // Feriados desde el servidor (fuente unica, la misma que usa el backend para
+  // contar dias habiles). Si no hay conexion se usa la lista local de respaldo.
+  Set<String> _feriados = _feriadosChile.toSet();
+
+  Future<void> _cargarFeriados() async {
+    try {
+      final token = await SessionService.obtenerToken();
+      final r = await http.get(
+        Uri.parse('$_apiUrlVac/feriados'),
+        headers: {'Authorization': 'Bearer $token'},
+      );
+      final data = jsonDecode(r.body);
+      if (data['success'] == true && mounted) {
+        setState(() {
+          _feriados = {
+            ..._feriadosChile,
+            for (final f in data['feriados'] as List) f['fecha'] as String,
+          };
+        });
+      }
+    } catch (_) {
+      // Sin conexion: se mantiene la lista local.
+    }
   }
 
   // ── Cargar ambos saldos desde /mi-balance-vacaciones ──────
@@ -85,7 +111,7 @@ class _SolicitudVacacionesState extends State<SolicitudVacaciones> {
   int _calcularDiasHabiles(DateTime inicio, DateTime fin) {
     int diasHabiles = 0;
     DateTime actual = inicio;
-    final Set<String> feriados = _feriadosChile.toSet();
+    final Set<String> feriados = _feriados;
 
     while (!actual.isAfter(fin)) {
       final int diaSemana = actual.weekday;
@@ -143,7 +169,7 @@ class _SolicitudVacacionesState extends State<SolicitudVacaciones> {
       final bool inicioInvalido =
           diaInicio == DateTime.saturday ||
           diaInicio == DateTime.sunday ||
-          _feriadosChile.contains(fechaInicioStr);
+          _feriados.contains(fechaInicioStr);
 
       if (inicioInvalido) {
         ScaffoldMessenger.of(context).showSnackBar(
