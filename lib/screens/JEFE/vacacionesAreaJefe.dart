@@ -1,12 +1,74 @@
+import 'dart:async';
 import 'dart:convert';
+
+import 'package:aconcagua/auth/session_service.dart';
 import 'package:aconcagua/config.dart';
+import 'package:aconcagua/theme/app_colors.dart';
+import 'package:aconcagua/widgets/indicadores.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../../auth/session_service.dart';
-import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrlVacJefe = apiBaseUrl;
 
+const List<String> _meses = [
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
+];
+
+/// Porcentaje del equipo ausente desde el cual se avisa baja cobertura.
+const double _umbralCobertura = 0.3;
+
+DateTime? _parseFecha(String? s) {
+  final p = (s ?? '').split('/');
+  if (p.length != 3) return null;
+  final d = int.tryParse(p[0]), m = int.tryParse(p[1]), a = int.tryParse(p[2]);
+  if (d == null || m == null || a == null) return null;
+  return DateTime(a, m, d);
+}
+
+class _Estado {
+  final IconData icono;
+  final Color color;
+  final Color fondo;
+  const _Estado(this.icono, this.color, this.fondo);
+}
+
+_Estado _estadoVista(String e) => switch (e) {
+  'Aprobada' => const _Estado(
+    Icons.check_circle_outline,
+    AppColors.exito,
+    AppColors.exitoFondo,
+  ),
+  'Rechazada' => const _Estado(
+    Icons.cancel_outlined,
+    AppColors.error,
+    AppColors.errorFondo,
+  ),
+  'Cancelada' => const _Estado(
+    Icons.block,
+    AppColors.textoSecundario,
+    Color(0xFFF1F5F9),
+  ),
+  _ => const _Estado(
+    Icons.hourglass_bottom,
+    AppColors.alerta,
+    AppColors.alertaFondo,
+  ),
+};
+
+/// Vacaciones del área (jefe): calendario del equipo con cobertura por día y
+/// acceso al historial y saldos de cada trabajador. Es de solo lectura: la
+/// aprobación la hace Recursos Humanos.
 class VacacionesAreaJefe extends StatefulWidget {
   const VacacionesAreaJefe({super.key});
 
@@ -15,119 +77,637 @@ class VacacionesAreaJefe extends StatefulWidget {
 }
 
 class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
-  // ── Paso 1: Lista trabajadores ────────────────────────────
-  List<Map<String, dynamic>> _trabajadores = [];
-  bool _cargandoTrabajadores = true;
-  String _errorTrabajadores = '';
-
-  // ── Paso 2: Historial trabajador seleccionado ─────────────
-  Map<String, dynamic>? _trabajadorSeleccionado;
+  bool _cargando = true;
+  String _error = '';
+  String _area = '';
+  int _pendientes = 0;
+  int _enVacaciones = 0;
+  List<Map<String, dynamic>> _equipo = [];
   List<Map<String, dynamic>> _solicitudes = [];
-  bool _cargandoHistorial = false;
-  String _errorHistorial = '';
-
-  // Filtros
-  String? _filtroEstado;
-  DateTime? _fechaDesde;
-  DateTime? _fechaHasta;
-
-  final List<String> _estados = ['Todos', 'Pendiente', 'Aprobada', 'Rechazada'];
+  DateTime _mes = DateTime(DateTime.now().year, DateTime.now().month);
+  String _busqueda = '';
 
   @override
   void initState() {
     super.initState();
-    _cargarTrabajadores();
+    _cargar();
   }
 
-  // ── Cargar lista trabajadores del area ────────────────────
-  Future<void> _cargarTrabajadores() async {
+  Future<void> _cargar() async {
     setState(() {
-      _cargandoTrabajadores = true;
-      _errorTrabajadores = '';
+      _cargando = true;
+      _error = '';
     });
     try {
       final token = await SessionService.obtenerToken();
-      final response = await http.get(
-        Uri.parse('$_apiUrlVacJefe/jefe/panel-resumen'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-      final data = jsonDecode(response.body);
-      if (data['success'] == true) {
-        setState(() {
-          _trabajadores = List<Map<String, dynamic>>.from(
-            data['trabajadores'] ?? [],
-          );
-        });
-      } else {
+      final h = {'Authorization': 'Bearer $token'};
+      final r = await Future.wait([
+        http.get(Uri.parse('$_apiUrlVacJefe/jefe/panel-resumen'), headers: h),
+        http.get(Uri.parse('$_apiUrlVacJefe/jefe/vacaciones-area'), headers: h),
+      ]).timeout(const Duration(seconds: 20));
+      final resumen = jsonDecode(r[0].body);
+      final area = jsonDecode(r[1].body);
+      if (!mounted) return;
+      if (resumen['success'] != true) {
         setState(
-          () => _errorTrabajadores =
-              data['mensaje'] ?? 'Error al cargar trabajadores',
+          () => _error = (resumen['mensaje'] ?? 'No se pudo cargar tu equipo')
+              .toString(),
         );
+        return;
+      }
+      setState(() {
+        _area = (resumen['departamento'] ?? '').toString();
+        _pendientes = (resumen['solicitudes_pendientes'] ?? 0) as int;
+        _enVacaciones = (resumen['en_vacaciones'] ?? 0) as int;
+        _equipo = List<Map<String, dynamic>>.from(
+          resumen['trabajadores'] ?? [],
+        );
+        _solicitudes = area['success'] == true
+            ? List<Map<String, dynamic>>.from(area['solicitudes'] ?? [])
+            : [];
+      });
+    } on TimeoutException {
+      if (mounted) {
+        setState(() => _error = 'El servidor tardó demasiado en responder.');
       }
     } catch (_) {
-      setState(() => _errorTrabajadores = 'No se pudo conectar al servidor');
+      if (mounted) setState(() => _error = 'No se pudo conectar al servidor.');
     } finally {
-      setState(() => _cargandoTrabajadores = false);
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
-  // ── Cargar historial de un trabajador ─────────────────────
-  Future<void> _cargarHistorial(Map<String, dynamic> trabajador) async {
-    setState(() {
-      _trabajadorSeleccionado = trabajador;
-      _cargandoHistorial = true;
-      _errorHistorial = '';
-      _solicitudes = [];
-      _filtroEstado = null;
-      _fechaDesde = null;
-      _fechaHasta = null;
-    });
-
-    await _fetchHistorial(trabajador['id_empleado']);
+  // ── Ausencias del mes ──────────────────────────────────────
+  /// nombre -> día del mes -> 'Aprobada' | 'Pendiente'
+  Map<String, Map<int, String>> _ausencias() {
+    final res = <String, Map<int, String>>{};
+    final primero = DateTime(_mes.year, _mes.month, 1);
+    final ultimo = DateTime(_mes.year, _mes.month + 1, 0);
+    for (final s in _solicitudes) {
+      final estado = s['estado'];
+      if (estado != 'Aprobada' && estado != 'Pendiente') continue;
+      final ini = _parseFecha(s['fecha_inicio']?.toString());
+      final fin = _parseFecha(s['fecha_fin']?.toString());
+      if (ini == null || fin == null) continue;
+      final mapa = res.putIfAbsent('${s['nombre']}', () => {});
+      for (var d = ini; !d.isAfter(fin); d = d.add(const Duration(days: 1))) {
+        if (d.isBefore(primero) || d.isAfter(ultimo) || d.weekday > 5) continue;
+        // Aprobada prevalece sobre pendiente en un mismo día.
+        if (mapa[d.day] != 'Aprobada') mapa[d.day] = estado as String;
+      }
+    }
+    return res;
   }
 
-  Future<void> _fetchHistorial(int trabajadorId) async {
+  void _cambiarMes(int delta) =>
+      setState(() => _mes = DateTime(_mes.year, _mes.month + delta));
+
+  List<Map<String, dynamic>> get _equipoFiltrado {
+    final q = _busqueda.trim().toLowerCase();
+    if (q.isEmpty) return _equipo;
+    return _equipo
+        .where((t) => '${t['nombre']} ${t['cargo']}'.toLowerCase().contains(q))
+        .toList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.fondo,
+      appBar: AppBar(
+        title: const Text(
+          'Vacaciones del área',
+          style: TextStyle(fontWeight: FontWeight.w700),
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Actualizar',
+            icon: const Icon(Icons.refresh),
+            onPressed: _cargar,
+          ),
+        ],
+      ),
+      body: _cargando
+          ? const Center(child: CircularProgressIndicator())
+          : _error.isNotEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AvisoPanel(
+                      texto: _error,
+                      icono: Icons.cloud_off_outlined,
+                      color: AppColors.error,
+                      fondo: AppColors.errorFondo,
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: _cargar,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Reintentar'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : _contenido(),
+    );
+  }
+
+  Widget _contenido() {
+    final ausencias = _ausencias();
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1100),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (_area.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  'Área: $_area',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textoEtiqueta,
+                  ),
+                ),
+              ),
+            FilaIndicadores(
+              hijos: [
+                TarjetaIndicador(
+                  valor: '${_equipo.length}',
+                  etiqueta: 'Personas en el equipo',
+                  icono: Icons.groups_outlined,
+                ),
+                TarjetaIndicador(
+                  valor: '$_enVacaciones',
+                  etiqueta: 'De vacaciones hoy',
+                  detalle: _enVacaciones == 0
+                      ? 'equipo completo'
+                      : 'ausentes hoy',
+                  icono: Icons.beach_access_outlined,
+                  color: AppColors.info,
+                ),
+                TarjetaIndicador(
+                  valor: '$_pendientes',
+                  etiqueta: 'Solicitudes pendientes',
+                  detalle: _pendientes == 0
+                      ? 'ninguna'
+                      : 'las resuelve RR. HH.',
+                  icono: Icons.hourglass_bottom,
+                  color: AppColors.alerta,
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            _calendarioEquipo(ausencias),
+            const SizedBox(height: 22),
+            const Text(
+              'Equipo',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: AppColors.texto,
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              onChanged: (v) => setState(() => _busqueda = v),
+              decoration: const InputDecoration(
+                hintText: 'Buscar por nombre o cargo…',
+                prefixIcon: Icon(Icons.search),
+              ),
+            ),
+            const SizedBox(height: 12),
+            if (_equipoFiltrado.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(
+                  child: Text(
+                    'No hay personas con ese filtro.',
+                    style: TextStyle(color: AppColors.textoSecundario),
+                  ),
+                ),
+              )
+            else
+              for (final t in _equipoFiltrado) _tarjetaTrabajador(t),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _calendarioEquipo(Map<String, Map<int, String>> ausencias) {
+    final diasMes = DateUtils.getDaysInMonth(_mes.year, _mes.month);
+    final hoy = DateUtils.dateOnly(DateTime.now());
+    // Cobertura: personas con vacaciones APROBADAS ese día.
+    final ausentesPorDia = List<int>.generate(diasMes + 1, (d) => 0);
+    for (final m in ausencias.values) {
+      m.forEach((d, e) {
+        if (e == 'Aprobada') ausentesPorDia[d]++;
+      });
+    }
+    final total = _equipo.isEmpty ? 1 : _equipo.length;
+    final diasRiesgo = [
+      for (var d = 1; d <= diasMes; d++)
+        if (ausentesPorDia[d] >= 2 &&
+            ausentesPorDia[d] / total >= _umbralCobertura)
+          d,
+    ];
+    final nombres = _equipo.map((t) => '${t['nombre']}').toList();
+
+    Widget celda(int d, String? estado, {required String nombre}) {
+      final fecha = DateTime(_mes.year, _mes.month, d);
+      final finde = fecha.weekday > 5;
+      final esHoy = DateUtils.isSameDay(fecha, hoy);
+      final ap = estado == 'Aprobada';
+      final pe = estado == 'Pendiente';
+      return Container(
+        width: 26,
+        height: 30,
+        margin: const EdgeInsets.all(1),
+        decoration: BoxDecoration(
+          color: ap
+              ? AppColors.exito
+              : pe
+              ? AppColors.alertaFondo
+              : (finde ? const Color(0xFFF1F5F9) : AppColors.campo),
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(
+            color: esHoy
+                ? AppColors.teal
+                : (pe ? AppColors.alerta : Colors.transparent),
+            width: esHoy ? 2 : 1,
+          ),
+        ),
+        child: Center(
+          child: ap
+              ? const Icon(Icons.check, size: 14, color: Colors.white)
+              : pe
+              ? const Icon(Icons.schedule, size: 13, color: AppColors.alerta)
+              : null,
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.superficie,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borde),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.calendar_month_outlined,
+                color: AppColors.tealTexto,
+              ),
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Text(
+                  'Calendario del equipo',
+                  style: TextStyle(
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.texto,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Mes anterior',
+                onPressed: () => _cambiarMes(-1),
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  '${_meses[_mes.month - 1]} ${_mes.year}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.texto,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Mes siguiente',
+                onPressed: () => _cambiarMes(1),
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (diasRiesgo.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: AvisoPanel(
+                texto:
+                    'Baja cobertura: el ${diasRiesgo.take(6).join(', ')}${diasRiesgo.length > 6 ? ' y ${diasRiesgo.length - 6} día(s) más' : ''} de ${_meses[_mes.month - 1].toLowerCase()} hay 2 o más personas (≥ ${(_umbralCobertura * 100).round()}% del equipo) con vacaciones aprobadas.',
+                icono: Icons.warning_amber_rounded,
+              ),
+            ),
+          if (nombres.isEmpty)
+            const Text(
+              'Tu equipo aún no tiene personas asignadas.',
+              style: TextStyle(color: AppColors.textoSecundario),
+            )
+          else
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const SizedBox(width: 160),
+                      for (var d = 1; d <= diasMes; d++)
+                        Container(
+                          width: 26,
+                          margin: const EdgeInsets.all(1),
+                          child: ExcludeSemantics(
+                            child: Text(
+                              '$d',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight:
+                                    DateTime(_mes.year, _mes.month, d).weekday >
+                                        5
+                                    ? FontWeight.w400
+                                    : FontWeight.w700,
+                                color: AppColors.textoSecundario,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  for (final n in nombres)
+                    Semantics(
+                      container: true,
+                      label:
+                          '$n: ${(ausencias[n] ?? {}).values.where((e) => e == 'Aprobada').length} días de vacaciones aprobados y ${(ausencias[n] ?? {}).values.where((e) => e == 'Pendiente').length} pendientes en ${_meses[_mes.month - 1].toLowerCase()}',
+                      excludeSemantics: true,
+                      child: Row(
+                        children: [
+                          SizedBox(
+                            width: 160,
+                            child: Text(
+                              n,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppColors.textoEtiqueta,
+                              ),
+                            ),
+                          ),
+                          for (var d = 1; d <= diasMes; d++)
+                            celda(d, ausencias[n]?[d], nombre: n),
+                        ],
+                      ),
+                    ),
+                  Row(
+                    children: [
+                      const SizedBox(
+                        width: 160,
+                        child: Text(
+                          'Ausentes (aprobadas)',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textoSecundario,
+                          ),
+                        ),
+                      ),
+                      for (var d = 1; d <= diasMes; d++)
+                        Container(
+                          width: 26,
+                          margin: const EdgeInsets.all(1),
+                          child: ExcludeSemantics(
+                            child: Text(
+                              ausentesPorDia[d] == 0
+                                  ? ''
+                                  : '${ausentesPorDia[d]}',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w800,
+                                color: diasRiesgo.contains(d)
+                                    ? AppColors.alerta
+                                    : AppColors.textoSecundario,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 16,
+            runSpacing: 6,
+            children: const [
+              _Leyenda(
+                color: AppColors.exito,
+                icono: Icons.check,
+                texto: 'Vacaciones aprobadas',
+              ),
+              _Leyenda(
+                color: AppColors.alertaFondo,
+                borde: AppColors.alerta,
+                icono: Icons.schedule,
+                texto: 'Pendiente de RR. HH.',
+                iconoColor: AppColors.alerta,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _tarjetaTrabajador(Map<String, dynamic> t) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: AppColors.superficie,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => _DetalleTrabajador(trabajador: t),
+            ),
+          ),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 64),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AppColors.borde),
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: AppColors.navy.withValues(alpha: 0.1),
+                  child: Text(
+                    '${t['nombre']}'.trim().isEmpty
+                        ? '?'
+                        : '${t['nombre']}'.trim()[0].toUpperCase(),
+                    style: const TextStyle(
+                      color: AppColors.navy,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${t['nombre']}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.texto,
+                        ),
+                      ),
+                      Text(
+                        '${t['cargo']} · ingresó el ${t['fecha_ingreso']}',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textoSecundario,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Text(
+                  'Ver saldo e historial',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: AppColors.tealTexto,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const Icon(
+                  Icons.chevron_right,
+                  color: AppColors.textoSecundario,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Leyenda extends StatelessWidget {
+  final Color color;
+  final Color? borde;
+  final Color? iconoColor;
+  final IconData icono;
+  final String texto;
+  const _Leyenda({
+    required this.color,
+    required this.icono,
+    required this.texto,
+    this.borde,
+    this.iconoColor,
+  });
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        width: 20,
+        height: 20,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(5),
+          border: Border.all(color: borde ?? Colors.transparent),
+        ),
+        child: Icon(icono, size: 13, color: iconoColor ?? Colors.white),
+      ),
+      const SizedBox(width: 6),
+      Text(
+        texto,
+        style: const TextStyle(
+          fontSize: 12.5,
+          color: AppColors.textoSecundario,
+        ),
+      ),
+    ],
+  );
+}
+
+/// Saldos e historial de un trabajador del área.
+class _DetalleTrabajador extends StatefulWidget {
+  final Map<String, dynamic> trabajador;
+  const _DetalleTrabajador({required this.trabajador});
+
+  @override
+  State<_DetalleTrabajador> createState() => _DetalleTrabajadorState();
+}
+
+class _DetalleTrabajadorState extends State<_DetalleTrabajador> {
+  bool _cargando = true;
+  String _error = '';
+  Map<String, dynamic> _saldos = {};
+  List<Map<String, dynamic>> _solicitudes = [];
+  String _estado = 'Todos';
+  DateTimeRange? _rango;
+
+  @override
+  void initState() {
+    super.initState();
+    _cargar();
+  }
+
+  String _iso(DateTime d) => d.toIso8601String().split('T')[0];
+
+  Future<void> _cargar() async {
     setState(() {
-      _cargandoHistorial = true;
-      _errorHistorial = '';
+      _cargando = true;
+      _error = '';
     });
     try {
       final token = await SessionService.obtenerToken();
       final params = <String, String>{};
-
-      if (_filtroEstado != null && _filtroEstado != 'Todos') {
-        params['estado'] = _filtroEstado!;
+      if (_estado != 'Todos') params['estado'] = _estado;
+      if (_rango != null) {
+        params['fecha_desde'] = _iso(_rango!.start);
+        params['fecha_hasta'] = _iso(_rango!.end);
       }
-      if (_fechaDesde != null) {
-        params['fecha_desde'] = _fechaDesde!.toIso8601String().split('T')[0];
-      }
-      if (_fechaHasta != null) {
-        params['fecha_hasta'] = _fechaHasta!.toIso8601String().split('T')[0];
-      }
-
-      final uri = Uri.parse(
-        '$_apiUrlVacJefe/jefe/vacaciones-trabajador/$trabajadorId',
-      ).replace(queryParameters: params.isNotEmpty ? params : null);
-
-      final response = await http.get(
-        uri,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-      final data = jsonDecode(response.body);
-
+      final r = await http
+          .get(
+            Uri.parse(
+              '$_apiUrlVacJefe/jefe/vacaciones-trabajador/${widget.trabajador['id_empleado']}',
+            ).replace(queryParameters: params.isEmpty ? null : params),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 20));
+      final data = jsonDecode(r.body);
+      if (!mounted) return;
       if (data['success'] == true) {
         setState(() {
-          _trabajadorSeleccionado = {
-            ..._trabajadorSeleccionado!,
-            'saldo_disponible': data['saldo_disponible'],
-            'saldo_acumulado': data['saldo_acumulado'],
-            'saldo_utilizado': data['saldo_utilizado'],
+          _saldos = {
+            'disponible': data['saldo_disponible'],
+            'acumulado': data['saldo_acumulado'],
+            'utilizado': data['saldo_utilizado'],
           };
           _solicitudes = List<Map<String, dynamic>>.from(
             data['solicitudes'] ?? [],
@@ -135,797 +715,242 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
         });
       } else {
         setState(
-          () =>
-              _errorHistorial = data['mensaje'] ?? 'Error al cargar historial',
+          () => _error = (data['mensaje'] ?? 'Error al cargar el historial')
+              .toString(),
         );
       }
+    } on TimeoutException {
+      if (mounted) {
+        setState(() => _error = 'El servidor tardó demasiado en responder.');
+      }
     } catch (_) {
-      setState(() => _errorHistorial = 'No se pudo conectar al servidor');
+      if (mounted) setState(() => _error = 'No se pudo conectar al servidor.');
     } finally {
-      setState(() => _cargandoHistorial = false);
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
-  void _volverALista() {
-    setState(() {
-      _trabajadorSeleccionado = null;
-      _solicitudes = [];
-      _filtroEstado = null;
-      _fechaDesde = null;
-      _fechaHasta = null;
-    });
-  }
-
-  Future<void> _seleccionarFecha({required bool esDesde}) async {
-    final f = await showDatePicker(
+  Future<void> _elegirRango() async {
+    final r = await showDateRangePicker(
       context: context,
-      initialDate: DateTime.now(),
       firstDate: DateTime(2020),
-      lastDate: DateTime(2030),
-      builder: (ctx, child) => Theme(
-        data: Theme.of(ctx).copyWith(
-          colorScheme: const ColorScheme.light(
-            primary: AppColors.navy,
-            onPrimary: Colors.white,
-          ),
-        ),
-        child: child!,
-      ),
+      lastDate: DateTime(DateTime.now().year + 2),
+      initialDateRange: _rango,
     );
-    if (f != null) {
-      setState(() {
-        if (esDesde) {
-          _fechaDesde = f;
-        } else {
-          _fechaHasta = f;
-        }
-      });
-      await _fetchHistorial(_trabajadorSeleccionado!['id_empleado']);
+    if (r != null) {
+      setState(() => _rango = r);
+      _cargar();
     }
   }
 
-  Color _colorEstado(String estado) {
-    switch (estado) {
-      case 'Aprobada':
-        return Colors.green;
-      case 'Rechazada':
-        return Colors.red;
-      default:
-        return const Color(0xFFF59E0B);
-    }
-  }
-
-  Color _bgEstado(String estado) {
-    switch (estado) {
-      case 'Aprobada':
-        return Colors.green[50]!;
-      case 'Rechazada':
-        return Colors.red[50]!;
-      default:
-        return const Color(0xFFFFFBEB);
-    }
-  }
-
-  String _formatFecha(DateTime d) =>
+  String _fmt(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
   @override
   Widget build(BuildContext context) {
+    final t = widget.trabajador;
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
-        leading: _trabajadorSeleccionado != null
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.white),
-                onPressed: _volverALista,
-              )
-            : null,
         title: Text(
-          _trabajadorSeleccionado != null
-              ? _trabajadorSeleccionado!['nombre'] ?? 'Historial'
-              : 'Vacaciones del Area',
-          style: const TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          '${t['nombre']}',
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
-            onPressed: _trabajadorSeleccionado != null
-                ? () => _fetchHistorial(_trabajadorSeleccionado!['id_empleado'])
-                : _cargarTrabajadores,
-          ),
-        ],
       ),
-      body: _trabajadorSeleccionado == null
-          ? _buildListaTrabajadores()
-          : _buildHistorialTrabajador(),
-    );
-  }
-
-  // ══════════════════════════════════════════════════════════
-  // PASO 1 — Lista de trabajadores del area
-  // ══════════════════════════════════════════════════════════
-  Widget _buildListaTrabajadores() {
-    if (_cargandoTrabajadores) {
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.navy),
-      );
-    }
-    if (_errorTrabajadores.isNotEmpty) {
-      return Center(
-        child: Text(
-          _errorTrabajadores,
-          style: const TextStyle(color: Colors.red),
-        ),
-      );
-    }
-    if (_trabajadores.isEmpty) {
-      return const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.people_outline, size: 48, color: AppColors.placeholder),
-            SizedBox(height: 12),
-            Text(
-              'No hay trabajadores en su area',
-              style: TextStyle(color: AppColors.textoSecundario),
-            ),
-          ],
-        ),
-      );
-    }
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final ancho = constraints.maxWidth;
-        final bool esEscritorio = ancho >= 1280;
-        final bool esTablet = ancho >= 768 && ancho < 1280;
-        final double maxWidthContenido = esEscritorio
-            ? 900
-            : (esTablet ? 720 : double.infinity);
-
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidthContenido),
-            child: Column(
-              children: [
-                // Aviso solo lectura
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 8,
-                  ),
-                  color: const Color(0xFFEFF6FF),
-                  child: const Row(
-                    children: [
-                      Icon(
-                        Icons.visibility_outlined,
-                        size: 14,
-                        color: Color(0xFF2563EB),
-                      ),
-                      SizedBox(width: 6),
-                      Text(
-                        'Modo lectura — selecciona un trabajador para ver su historial de vacaciones',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFF2563EB),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Nota privacidad
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 6,
-                  ),
-                  color: const Color(0xFFFFFBEB),
-                  child: const Row(
-                    children: [
-                      Icon(
-                        Icons.lock_outline,
-                        size: 14,
-                        color: Color(0xFFD97706),
-                      ),
-                      SizedBox(width: 6),
-                      Text(
-                        'Por privacidad no se muestran RUT, remuneraciones ni liquidaciones',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Color(0xFFD97706),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Lista
-                Expanded(
-                  child: ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _trabajadores.length,
-                    itemBuilder: (context, index) {
-                      final t = _trabajadores[index];
-                      return InkWell(
-                        onTap: () => _cargarHistorial(t),
-                        borderRadius: BorderRadius.circular(12),
-                        child: Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: AppColors.borde),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.03),
-                                blurRadius: 6,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              // Avatar
-                              CircleAvatar(
-                                radius: 22,
-                                backgroundColor: const Color(
-                                  0xFF001E42,
-                                ).withValues(alpha: 0.1),
-                                child: Text(
-                                  (t['nombre'] ?? '?')[0].toUpperCase(),
-                                  style: const TextStyle(
-                                    color: AppColors.navy,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-
-                              // Datos
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      t['nombre'] ?? '—',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 15,
-                                        color: AppColors.texto,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      t['cargo'] ?? '—',
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        color: AppColors.textoSecundario,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      'Ingreso: ${t['fecha_ingreso'] ?? '—'}',
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: AppColors.placeholder,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-
-                              // Flecha
-                              const Icon(
-                                Icons.chevron_right,
-                                color: AppColors.placeholder,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  // ══════════════════════════════════════════════════════════
-  // PASO 2 — Historial del trabajador seleccionado
-  // ══════════════════════════════════════════════════════════
-  Widget _buildHistorialTrabajador() {
-    final t = _trabajadorSeleccionado!;
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final ancho = constraints.maxWidth;
-        final bool esEscritorio = ancho >= 1280;
-        final bool esTablet = ancho >= 768 && ancho < 1280;
-        final double maxWidthContenido = esEscritorio
-            ? 900
-            : (esTablet ? 720 : double.infinity);
-
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidthContenido),
-            child: Column(
-              children: [
-                // Tarjeta datos trabajador + saldo
-                Container(
-                  color: Colors.white,
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Cargo
-                      Text(
-                        t['cargo'] ?? '—',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: AppColors.textoSecundario,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Saldos vacaciones
-                      Row(
-                        children: [
-                          _TarjetaSaldo(
-                            titulo: 'Acumulados',
-                            valor: '${t['saldo_acumulado'] ?? 0}',
-                            color: const Color(0xFF1D4ED8),
-                            bgColor: const Color(0xFFEFF6FF),
-                          ),
-                          const SizedBox(width: 8),
-                          _TarjetaSaldo(
-                            titulo: 'Utilizados',
-                            valor: '${t['saldo_utilizado'] ?? 0}',
-                            color: const Color(0xFFD97706),
-                            bgColor: const Color(0xFFFFFBEB),
-                          ),
-                          const SizedBox(width: 8),
-                          _TarjetaSaldo(
-                            titulo: 'Disponibles',
-                            valor: '${t['saldo_disponible'] ?? 0}',
-                            color: const Color(0xFF059669),
-                            bgColor: const Color(0xFFECFDF5),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Filtros
-                Container(
-                  color: AppColors.campo,
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    children: [
-                      // Filtro estado
-                      Row(
-                        children: [
-                          const Text(
-                            'Estado:',
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: AppColors.textoSecundario,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: DropdownButtonFormField<String>(
-                              initialValue: _filtroEstado ?? 'Todos',
-                              isDense: true,
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 8,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFCBD5E1),
-                                  ),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFCBD5E1),
-                                  ),
-                                ),
-                              ),
-                              items: _estados
-                                  .map(
-                                    (e) => DropdownMenuItem(
-                                      value: e,
-                                      child: Text(
-                                        e,
-                                        style: const TextStyle(fontSize: 13),
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (v) {
-                                setState(() => _filtroEstado = v);
-                                _fetchHistorial(t['id_empleado']);
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-
-                      // Rango fechas
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _BotonFecha(
-                              label: _fechaDesde != null
-                                  ? 'Desde: ${_formatFecha(_fechaDesde!)}'
-                                  : 'Desde',
-                              onTap: () => _seleccionarFecha(esDesde: true),
-                              activo: _fechaDesde != null,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: _BotonFecha(
-                              label: _fechaHasta != null
-                                  ? 'Hasta: ${_formatFecha(_fechaHasta!)}'
-                                  : 'Hasta',
-                              onTap: () => _seleccionarFecha(esDesde: false),
-                              activo: _fechaHasta != null,
-                            ),
-                          ),
-                          if (_fechaDesde != null || _fechaHasta != null) ...[
-                            const SizedBox(width: 4),
-                            IconButton(
-                              icon: const Icon(
-                                Icons.clear,
-                                color: Colors.red,
-                                size: 20,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _fechaDesde = null;
-                                  _fechaHasta = null;
-                                });
-                                _fetchHistorial(t['id_empleado']);
-                              },
-                            ),
-                          ],
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Aviso privacidad
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 6,
-                  ),
-                  color: const Color(0xFFFFFBEB),
-                  child: const Row(
-                    children: [
-                      Icon(
-                        Icons.lock_outline,
-                        size: 14,
-                        color: Color(0xFFD97706),
-                      ),
-                      SizedBox(width: 6),
-                      Text(
-                        'Sin RUT, remuneraciones ni liquidaciones — modo lectura',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: Color(0xFFD97706),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Historial
-                Expanded(
-                  child: _cargandoHistorial
-                      ? const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.navy,
-                          ),
-                        )
-                      : _errorHistorial.isNotEmpty
-                      ? Center(
-                          child: Text(
-                            _errorHistorial,
-                            style: const TextStyle(color: Colors.red),
-                          ),
-                        )
-                      : _solicitudes.isEmpty
-                      ? const Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.inbox_outlined,
-                                size: 48,
-                                color: AppColors.placeholder,
-                              ),
-                              SizedBox(height: 12),
-                              // Excepcion 1
-                              Text(
-                                'No existen solicitudes registradas para este trabajador',
-                                style: TextStyle(
-                                  color: AppColors.textoSecundario,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            ],
-                          ),
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.all(16),
-                          itemCount: _solicitudes.length,
-                          itemBuilder: (context, index) {
-                            final s = _solicitudes[index];
-                            final estado = s['estado'] ?? 'Pendiente';
-                            return Container(
-                              margin: const EdgeInsets.only(bottom: 12),
-                              padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppColors.borde),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.03),
-                                    blurRadius: 6,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  // Estado + fecha solicitud
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                          vertical: 4,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: _bgEstado(estado),
-                                          borderRadius: BorderRadius.circular(
-                                            6,
-                                          ),
-                                          border: Border.all(
-                                            color: _colorEstado(
-                                              estado,
-                                            ).withValues(alpha: 0.3),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          estado,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.bold,
-                                            color: _colorEstado(estado),
-                                          ),
-                                        ),
-                                      ),
-                                      Text(
-                                        'Solicitud: ${s['fecha_solicitud'] ?? '—'}',
-                                        style: const TextStyle(
-                                          fontSize: 11,
-                                          color: AppColors.placeholder,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 10),
-
-                                  // Fechas
-                                  Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.calendar_today_outlined,
-                                        size: 14,
-                                        color: AppColors.placeholder,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        '${s['fecha_inicio']} → ${s['fecha_fin']}',
-                                        style: const TextStyle(
-                                          fontSize: 13,
-                                          color: AppColors.textoSecundario,
-                                        ),
-                                      ),
-                                      const Spacer(),
-                                      const Icon(
-                                        Icons.wb_sunny_outlined,
-                                        size: 14,
-                                        color: AppColors.placeholder,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        '${s['dias_habiles']} días hábiles',
-                                        style: const TextStyle(
-                                          fontSize: 12,
-                                          color: AppColors.textoSecundario,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-
-                                  // Observacion si existe
-                                  if (s['observacion'] != null &&
-                                      s['observacion'] != '—') ...[
-                                    const SizedBox(height: 8),
-                                    Container(
-                                      width: double.infinity,
-                                      padding: const EdgeInsets.all(10),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.campo,
-                                        borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(
-                                          color: AppColors.borde,
-                                        ),
-                                      ),
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          const Icon(
-                                            Icons.comment_outlined,
-                                            size: 14,
-                                            color: AppColors.textoSecundario,
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Expanded(
-                                            child: Text(
-                                              s['observacion'],
-                                              style: const TextStyle(
-                                                fontSize: 12,
-                                                color:
-                                                    AppColors.textoSecundario,
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-// ── Widgets auxiliares ────────────────────────────────────────
-
-class _TarjetaSaldo extends StatelessWidget {
-  final String titulo;
-  final String valor;
-  final Color color;
-  final Color bgColor;
-
-  const _TarjetaSaldo({
-    required this.titulo,
-    required this.valor,
-    required this.color,
-    required this.bgColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: color.withValues(alpha: 0.3)),
-        ),
-        child: Column(
-          children: [
-            Text(
-              valor,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: color,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(
+                '${t['cargo']} · ${t['tipo_contrato'] ?? ''}',
+                style: const TextStyle(color: AppColors.textoSecundario),
               ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              titulo,
-              style: TextStyle(
-                fontSize: 11,
-                color: color.withValues(alpha: 0.8),
+              const SizedBox(height: 12),
+              if (!_cargando && _error.isEmpty)
+                FilaIndicadores(
+                  hijos: [
+                    TarjetaIndicador(
+                      valor: '${_saldos['disponible'] ?? 0}',
+                      etiqueta: 'Disponibles',
+                      icono: Icons.beach_access_outlined,
+                      color: AppColors.exito,
+                    ),
+                    TarjetaIndicador(
+                      valor: '${_saldos['utilizado'] ?? 0}',
+                      etiqueta: 'Utilizados',
+                      icono: Icons.event_available_outlined,
+                      color: AppColors.info,
+                    ),
+                    TarjetaIndicador(
+                      valor: '${_saldos['acumulado'] ?? 0}',
+                      etiqueta: 'Acumulados',
+                      icono: Icons.savings_outlined,
+                    ),
+                  ],
+                ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final e in [
+                    'Todos',
+                    'Pendiente',
+                    'Aprobada',
+                    'Rechazada',
+                    'Cancelada',
+                  ])
+                    ChoiceChip(
+                      label: Text(e),
+                      selected: _estado == e,
+                      selectedColor: AppColors.navy,
+                      labelStyle: TextStyle(
+                        color: _estado == e
+                            ? Colors.white
+                            : AppColors.textoEtiqueta,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      onSelected: (_) {
+                        setState(() => _estado = e);
+                        _cargar();
+                      },
+                    ),
+                  OutlinedButton.icon(
+                    onPressed: _elegirRango,
+                    icon: const Icon(Icons.date_range_outlined, size: 18),
+                    label: Text(
+                      _rango == null
+                          ? 'Rango de fechas'
+                          : '${_fmt(_rango!.start)} – ${_fmt(_rango!.end)}',
+                    ),
+                  ),
+                  if (_rango != null)
+                    TextButton(
+                      onPressed: () {
+                        setState(() => _rango = null);
+                        _cargar();
+                      },
+                      child: const Text('Quitar rango'),
+                    ),
+                ],
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              if (_cargando)
+                const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (_error.isNotEmpty)
+                Column(
+                  children: [
+                    AvisoPanel(
+                      texto: _error,
+                      icono: Icons.cloud_off_outlined,
+                      color: AppColors.error,
+                      fondo: AppColors.errorFondo,
+                    ),
+                    const SizedBox(height: 10),
+                    FilledButton.icon(
+                      onPressed: _cargar,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Reintentar'),
+                    ),
+                  ],
+                )
+              else if (_solicitudes.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(32),
+                  child: Center(
+                    child: Text(
+                      'No hay solicitudes con ese filtro.',
+                      style: TextStyle(color: AppColors.textoSecundario),
+                    ),
+                  ),
+                )
+              else
+                for (final s in _solicitudes) _fila(s),
+            ],
+          ),
         ),
       ),
     );
   }
-}
 
-class _BotonFecha extends StatelessWidget {
-  final String label;
-  final VoidCallback onTap;
-  final bool activo;
-
-  const _BotonFecha({
-    required this.label,
-    required this.onTap,
-    required this.activo,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: activo ? const Color(0xFFEFF6FF) : Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(
-            color: activo ? const Color(0xFF2563EB) : const Color(0xFFCBD5E1),
+  Widget _fila(Map<String, dynamic> s) {
+    final v = _estadoVista('${s['estado']}');
+    final obs = '${s['observacion'] ?? ''}';
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.superficie,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.borde),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${s['fecha_inicio']} → ${s['fecha_fin']}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.texto,
+                  ),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: v.fondo,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(v.icono, size: 15, color: v.color),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${s['estado']}',
+                      style: TextStyle(
+                        color: v.color,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              Icons.calendar_today_outlined,
-              size: 14,
-              color: activo ? const Color(0xFF2563EB) : AppColors.placeholder,
+          const SizedBox(height: 6),
+          Text(
+            '${s['dias_habiles']} días hábiles · solicitada el ${s['fecha_solicitud']}',
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textoSecundario,
             ),
-            const SizedBox(width: 6),
-            Expanded(
+          ),
+          if (obs.isNotEmpty && obs != '—')
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
               child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: activo
-                      ? const Color(0xFF2563EB)
-                      : AppColors.placeholder,
+                'Observación: $obs',
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  color: AppColors.textoEtiqueta,
                 ),
               ),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }
