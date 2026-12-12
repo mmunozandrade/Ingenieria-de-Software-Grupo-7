@@ -2292,6 +2292,47 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
   bool _obscureText = true;
   bool _cargando = false;
   String _error = '';
+  // Lo informa el backend (/configuracion-publica): si el registro publico
+  // esta apagado no se muestra el enlace "Solicitar acceso".
+  bool _registroPublico = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _cargarConfiguracionPublica();
+  }
+
+  Future<void> _cargarConfiguracionPublica() async {
+    try {
+      final r = await http.get(Uri.parse('$apiUrl/configuracion-publica'));
+      final d = jsonDecode(r.body);
+      if (mounted && d is Map) {
+        setState(() => _registroPublico = d['registro_publico'] == true);
+      }
+    } catch (_) {
+      // Sin conexion: el login funciona igual, solo se oculta el enlace.
+    }
+  }
+
+  void _mostrarAyudaClave() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('¿Olvidaste tu contraseña?'),
+        content: const Text(
+          'Por seguridad, la contraseña se restablece a través del '
+          'administrador de Recursos Humanos. Comunícate con él y te entregará '
+          'una contraseña temporal; al ingresar deberás elegir una nueva.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Entendido'),
+          ),
+        ],
+      ),
+    );
+  }
 
   bool _cuentaNoVerificada = false;
   // Activacion manual: codigo de 6 digitos de una solicitud aun pendiente
@@ -2512,6 +2553,8 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
             onReenviarVerificacion: _reenviarVerificacion,
             onToggleObscure: () => setState(() => _obscureText = !_obscureText),
             onIngresar: _iniciarSesion,
+            registroPublico: _registroPublico,
+            onOlvideClave: _mostrarAyudaClave,
             onIrARegistro: () => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const RegistroPage()),
@@ -2770,6 +2813,8 @@ class _PanelFormularioLogin extends StatelessWidget {
   final VoidCallback onToggleObscure;
   final VoidCallback onIngresar;
   final VoidCallback onIrARegistro;
+  final VoidCallback onOlvideClave;
+  final bool registroPublico;
 
   const _PanelFormularioLogin({
     required this.correoController,
@@ -2786,6 +2831,8 @@ class _PanelFormularioLogin extends StatelessWidget {
     required this.onToggleObscure,
     required this.onIngresar,
     required this.onIrARegistro,
+    required this.onOlvideClave,
+    this.registroPublico = false,
   });
 
   @override
@@ -3051,6 +3098,34 @@ class _PanelFormularioLogin extends StatelessWidget {
                   ),
           ),
         ),
+        const SizedBox(height: 12),
+        Align(
+          alignment: Alignment.center,
+          child: TextButton(
+            onPressed: onOlvideClave,
+            child: const Text('¿Olvidaste tu contraseña?'),
+          ),
+        ),
+        if (registroPublico) ...[
+          const Divider(height: 28),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              const Text(
+                '¿Aún no tienes cuenta? ',
+                style: TextStyle(
+                  color: AppColors.textoSecundario,
+                  fontSize: 13.5,
+                ),
+              ),
+              TextButton(
+                onPressed: onIrARegistro,
+                child: const Text('Solicitar acceso'),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

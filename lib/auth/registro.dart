@@ -3,6 +3,7 @@ import 'package:aconcagua/config.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:aconcagua/utils/validadores.dart';
 import 'iniciosesion.dart';
 
 const String apiUrl = apiBaseUrl;
@@ -89,16 +90,9 @@ class _RegistroPageState extends State<RegistroPage> {
       setState(() => _error = 'El correo no puede superar 100 caracteres');
       return;
     }
-    if (contrasena.contains(' ')) {
-      setState(() => _error = 'La contraseña no puede contener espacios');
-      return;
-    }
-    if (contrasena.length < 8) {
-      setState(() => _error = 'La contraseña debe tener al menos 8 caracteres');
-      return;
-    }
-    if (contrasena.length > 64) {
-      setState(() => _error = 'La contraseña no puede superar 64 caracteres');
+    final errorClave = validarContrasena(contrasena);
+    if (errorClave != null) {
+      setState(() => _error = 'Contraseña: $errorClave');
       return;
     }
     if (!_contrasenaValida) {

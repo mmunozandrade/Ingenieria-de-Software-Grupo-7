@@ -164,7 +164,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                           Expanded(
                             child: Text(
                               _cuentas.isEmpty
-                                  ? 'Para crear la cuenta de un trabajador usa «Crear trabajador nuevo»: completa su ficha, su correo institucional y su contraseña inicial (los 6 primeros dígitos de su RUT), y luego avísale que ya puede ingresar.'
+                                  ? 'Para crear la cuenta de un trabajador usa «Crear trabajador nuevo»: completa su ficha y su correo institucional. El sistema genera una contraseña temporal aleatoria que verás una sola vez; entrégasela al trabajador, que deberá cambiarla en su primer ingreso.'
                                   : _cuentas.any(
                                       (c) => c['requiere_codigo'] == true,
                                     )
@@ -562,22 +562,6 @@ class _FormularioCompletarCuentaState
       return;
     }
 
-    if (_esNuevo) {
-      final limpio = _rutCtrl.text
-          .replaceAll('.', '')
-          .replaceAll('-', '')
-          .toUpperCase();
-      // Sin el digito verificador (ultimo caracter) deben quedar al menos 6.
-      if (limpio.length < 7) {
-        setState(() {
-          _exito = false;
-          _mensaje =
-              'El RUT tiene menos de 6 dígitos y no se puede generar la contraseña inicial';
-        });
-        return;
-      }
-    }
-
     setState(() {
       _guardando = true;
       _mensaje = '';
@@ -770,7 +754,7 @@ class _FormularioCompletarCuentaState
                           SizedBox(width: 10),
                           Expanded(
                             child: Text(
-                              'La contraseña inicial serán los 6 primeros dígitos del RUT, sin puntos ni guion (por ejemplo, 18.679.609-8 → 186796). Al terminar se te mostrará para que se la informes al trabajador.',
+                              'El sistema generará una contraseña temporal aleatoria. Al terminar se te mostrará una sola vez para que se la entregues al trabajador, que deberá cambiarla en su primer ingreso.',
                               style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF1E3A8A),

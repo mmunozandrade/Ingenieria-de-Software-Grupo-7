@@ -2,13 +2,14 @@ import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:aconcagua/utils/validadores.dart';
 
 const String _apiUrlCambio = apiBaseUrl;
 
 // ============================================================
 // CAMBIO DE CONTRASEÑA OBLIGATORIO (primer ingreso)
-// El trabajador entra con la contraseña inicial (6 primeros dígitos
-// de su RUT) y debe cambiarla antes de usar el sistema.
+// El trabajador entra con la contraseña temporal que le entregó el
+// administrador y debe cambiarla antes de usar el sistema.
 // ============================================================
 class CambiarContrasenaPage extends StatefulWidget {
   final String correo;
@@ -145,7 +146,7 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Estás ingresando con la contraseña inicial. Por seguridad debes cambiarla antes de continuar.',
+                    'Estás ingresando con una contraseña temporal. Por seguridad debes elegir una propia antes de continuar.',
                     style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
                   ),
                   const SizedBox(height: 24),
@@ -166,7 +167,7 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                     controller: _actualCtrl,
                     obscureText: !_verActual,
                     decoration: _decoracion(
-                      'Contraseña actual (la inicial)',
+                      'Contraseña temporal (la que te entregaron)',
                       _verActual,
                       () => setState(() => _verActual = !_verActual),
                     ),
@@ -183,17 +184,8 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                       _verNueva,
                       () => setState(() => _verNueva = !_verNueva),
                     ),
-                    validator: (v) {
-                      if (v == null || v.isEmpty) return 'Obligatorio';
-                      if (v.length < 8 || v.length > 64) {
-                        return 'Debe tener entre 8 y 64 caracteres';
-                      }
-                      if (v.contains(' ')) return 'No puede contener espacios';
-                      if (v == _actualCtrl.text) {
-                        return 'Debe ser distinta de la actual';
-                      }
-                      return null;
-                    },
+                    validator: (v) =>
+                        validarContrasena(v, distintaDe: _actualCtrl.text),
                   ),
                   const SizedBox(height: 16),
                   TextFormField(

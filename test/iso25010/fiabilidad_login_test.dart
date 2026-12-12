@@ -43,8 +43,10 @@ MockClient _respuestaLogin(
   Object body, {
   List<http.Request>? log,
 }) => MockClient((req) async {
-  log?.add(req);
   if (req.url.path == '/login') {
+    // Solo se registran las llamadas de login: el login también consulta
+    // /configuracion-publica al cargar (para mostrar "Solicitar acceso").
+    log?.add(req);
     return http.Response(
       body is String ? body : jsonEncode(body),
       status,
