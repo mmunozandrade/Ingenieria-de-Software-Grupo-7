@@ -3,6 +3,7 @@ import 'package:aconcagua/config.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -109,9 +110,9 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Vacaciones Progresivas',
@@ -150,7 +151,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
                         style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.texto,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -159,7 +160,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
                         'Art. 68 Código del Trabajo - Sistema de Personal Institucional',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -171,7 +172,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: AppColors.borde),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(
@@ -182,7 +183,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.texto,
                               ),
                             ),
                             const SizedBox(height: 20),
@@ -418,7 +419,10 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
             Expanded(
               child: Text(
                 titulo,
-                style: const TextStyle(fontSize: 14, color: Color(0xFF475569)),
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textoSecundario,
+                ),
               ),
             ),
             Text(
@@ -427,7 +431,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppColors.texto,
               ),
             ),
           ],
@@ -483,7 +487,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
           style: TextStyle(
             fontSize: 13,
             color: puedeProgresivos
-                ? const Color(0xFF475569)
+                ? AppColors.textoSecundario
                 : const Color(0xFF92400E),
           ),
         ),
@@ -515,7 +519,7 @@ class _VacacionesProgresivasState extends State<VacacionesProgresivas> {
         Expanded(
           child: Text(
             texto,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+            style: const TextStyle(fontSize: 14, color: AppColors.texto),
           ),
         ),
       ],

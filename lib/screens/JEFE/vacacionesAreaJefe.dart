@@ -3,6 +3,7 @@ import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrlVacJefe = apiBaseUrl;
 
@@ -164,7 +165,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
           colorScheme: const ColorScheme.light(
-            primary: Color(0xFF001E42),
+            primary: AppColors.navy,
             onPrimary: Colors.white,
           ),
         ),
@@ -211,9 +212,9 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         leading: _trabajadorSeleccionado != null
             ? IconButton(
@@ -251,7 +252,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
   Widget _buildListaTrabajadores() {
     if (_cargandoTrabajadores) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFF001E42)),
+        child: CircularProgressIndicator(color: AppColors.navy),
       );
     }
     if (_errorTrabajadores.isNotEmpty) {
@@ -267,11 +268,11 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.people_outline, size: 48, color: Color(0xFF94A3B8)),
+            Icon(Icons.people_outline, size: 48, color: AppColors.placeholder),
             SizedBox(height: 12),
             Text(
               'No hay trabajadores en su area',
-              style: TextStyle(color: Color(0xFF64748B)),
+              style: TextStyle(color: AppColors.textoSecundario),
             ),
           ],
         ),
@@ -362,7 +363,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.03),
@@ -382,7 +383,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                 child: Text(
                                   (t['nombre'] ?? '?')[0].toUpperCase(),
                                   style: const TextStyle(
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
                                   ),
@@ -400,7 +401,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 15,
-                                        color: Color(0xFF0F172A),
+                                        color: AppColors.texto,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
@@ -408,7 +409,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                       t['cargo'] ?? '—',
                                       style: const TextStyle(
                                         fontSize: 13,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
@@ -416,7 +417,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                       'Ingreso: ${t['fecha_ingreso'] ?? '—'}',
                                       style: const TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF94A3B8),
+                                        color: AppColors.placeholder,
                                       ),
                                     ),
                                   ],
@@ -426,7 +427,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                               // Flecha
                               const Icon(
                                 Icons.chevron_right,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.placeholder,
                               ),
                             ],
                           ),
@@ -475,7 +476,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                         t['cargo'] ?? '—',
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -511,7 +512,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
 
                 // Filtros
                 Container(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.campo,
                   padding: const EdgeInsets.all(12),
                   child: Column(
                     children: [
@@ -522,7 +523,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                             'Estado:',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF475569),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -646,7 +647,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                   child: _cargandoHistorial
                       ? const Center(
                           child: CircularProgressIndicator(
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                           ),
                         )
                       : _errorHistorial.isNotEmpty
@@ -664,13 +665,15 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                               Icon(
                                 Icons.inbox_outlined,
                                 size: 48,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.placeholder,
                               ),
                               SizedBox(height: 12),
                               // Excepcion 1
                               Text(
                                 'No existen solicitudes registradas para este trabajador',
-                                style: TextStyle(color: Color(0xFF64748B)),
+                                style: TextStyle(
+                                  color: AppColors.textoSecundario,
+                                ),
                                 textAlign: TextAlign.center,
                               ),
                             ],
@@ -688,9 +691,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.03),
@@ -736,7 +737,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                         'Solicitud: ${s['fecha_solicitud'] ?? '—'}',
                                         style: const TextStyle(
                                           fontSize: 11,
-                                          color: Color(0xFF94A3B8),
+                                          color: AppColors.placeholder,
                                         ),
                                       ),
                                     ],
@@ -749,28 +750,28 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                       const Icon(
                                         Icons.calendar_today_outlined,
                                         size: 14,
-                                        color: Color(0xFF94A3B8),
+                                        color: AppColors.placeholder,
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
                                         '${s['fecha_inicio']} → ${s['fecha_fin']}',
                                         style: const TextStyle(
                                           fontSize: 13,
-                                          color: Color(0xFF475569),
+                                          color: AppColors.textoSecundario,
                                         ),
                                       ),
                                       const Spacer(),
                                       const Icon(
                                         Icons.wb_sunny_outlined,
                                         size: 14,
-                                        color: Color(0xFF94A3B8),
+                                        color: AppColors.placeholder,
                                       ),
                                       const SizedBox(width: 4),
                                       Text(
                                         '${s['dias_habiles']} días hábiles',
                                         style: const TextStyle(
                                           fontSize: 12,
-                                          color: Color(0xFF475569),
+                                          color: AppColors.textoSecundario,
                                         ),
                                       ),
                                     ],
@@ -784,10 +785,10 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                       width: double.infinity,
                                       padding: const EdgeInsets.all(10),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFF8FAFC),
+                                        color: AppColors.campo,
                                         borderRadius: BorderRadius.circular(6),
                                         border: Border.all(
-                                          color: const Color(0xFFE2E8F0),
+                                          color: AppColors.borde,
                                         ),
                                       ),
                                       child: Row(
@@ -797,7 +798,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                           const Icon(
                                             Icons.comment_outlined,
                                             size: 14,
-                                            color: Color(0xFF64748B),
+                                            color: AppColors.textoSecundario,
                                           ),
                                           const SizedBox(width: 6),
                                           Expanded(
@@ -805,7 +806,8 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                                               s['observacion'],
                                               style: const TextStyle(
                                                 fontSize: 12,
-                                                color: Color(0xFF475569),
+                                                color:
+                                                    AppColors.textoSecundario,
                                               ),
                                             ),
                                           ),
@@ -908,7 +910,7 @@ class _BotonFecha extends StatelessWidget {
             Icon(
               Icons.calendar_today_outlined,
               size: 14,
-              color: activo ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+              color: activo ? const Color(0xFF2563EB) : AppColors.placeholder,
             ),
             const SizedBox(width: 6),
             Expanded(
@@ -918,7 +920,7 @@ class _BotonFecha extends StatelessWidget {
                   fontSize: 12,
                   color: activo
                       ? const Color(0xFF2563EB)
-                      : const Color(0xFF94A3B8),
+                      : AppColors.placeholder,
                 ),
               ),
             ),

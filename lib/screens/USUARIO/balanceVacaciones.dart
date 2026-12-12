@@ -3,6 +3,7 @@ import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -133,14 +134,14 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
             ),
             title: const Row(
               children: [
-                Icon(Icons.payments_outlined, color: Color(0xFF001E42)),
+                Icon(Icons.payments_outlined, color: AppColors.navy),
                 SizedBox(width: 10),
                 Text(
                   'Solicitar Compensación',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ],
@@ -199,7 +200,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(8),
-                        borderSide: const BorderSide(color: Color(0xFF001E42)),
+                        borderSide: const BorderSide(color: AppColors.navy),
                       ),
                     ),
                   ),
@@ -251,7 +252,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                       'La solicitud queda pendiente de aprobación del Administrador.',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textoSecundario,
                         fontStyle: FontStyle.italic,
                       ),
                     ),
@@ -264,12 +265,12 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                 onPressed: () => Navigator.pop(ctx),
                 child: const Text(
                   'Cancelar',
-                  style: TextStyle(color: Color(0xFF64748B)),
+                  style: TextStyle(color: AppColors.textoSecundario),
                 ),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF001E42),
+                  backgroundColor: AppColors.navy,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
@@ -344,9 +345,9 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Balance de Vacaciones',
@@ -362,7 +363,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
       ),
       body: _cargando
           ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFF001E42)),
+              child: CircularProgressIndicator(color: AppColors.navy),
             )
           : _error.isNotEmpty
           ? Center(
@@ -399,7 +400,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -407,7 +408,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                             'Art. 67 Código del Trabajo · Factor 1.25 por mes trabajado',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(height: 24),
@@ -561,9 +562,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -581,7 +580,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF001E42),
+                                        color: AppColors.navy,
                                       ),
                                     ),
                                   ],
@@ -619,7 +618,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                                   (_balance!['cumple_progresivos'] ==
                                                       true)
                                                   ? const Color(0xFF059669)
-                                                  : const Color(0xFF64748B),
+                                                  : AppColors.textoSecundario,
                                             ),
                                           ),
                                           const SizedBox(height: 12),
@@ -673,9 +672,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -684,7 +681,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                   children: [
                                     Icon(
                                       Icons.calculate_outlined,
-                                      color: Color(0xFF001E42),
+                                      color: AppColors.navy,
                                       size: 20,
                                     ),
                                     SizedBox(width: 8),
@@ -693,7 +690,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                       style: TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
-                                        color: Color(0xFF001E42),
+                                        color: AppColors.navy,
                                       ),
                                     ),
                                   ],
@@ -737,7 +734,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                       const Icon(
                                         Icons.lock_outline,
                                         size: 18,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                       const SizedBox(width: 10),
                                       Expanded(
@@ -750,7 +747,8 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                               style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w600,
-                                                color: Color(0xFF475569),
+                                                color:
+                                                    AppColors.textoSecundario,
                                               ),
                                             ),
                                             const SizedBox(height: 4),
@@ -759,7 +757,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                               style: const TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold,
-                                                color: Color(0xFF001E42),
+                                                color: AppColors.navy,
                                               ),
                                             ),
                                             const SizedBox(height: 4),
@@ -767,7 +765,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                               'Solo lectura — este valor no puede ser modificado por ningún rol, incluido el Administrador.',
                                               style: TextStyle(
                                                 fontSize: 11,
-                                                color: Color(0xFF94A3B8),
+                                                color: AppColors.placeholder,
                                                 fontStyle: FontStyle.italic,
                                               ),
                                             ),
@@ -818,7 +816,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -836,18 +834,16 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Row(
                               children: [
                                 const Icon(
                                   Icons.update_outlined,
                                   size: 16,
-                                  color: Color(0xFF64748B),
+                                  color: AppColors.textoSecundario,
                                 ),
                                 const SizedBox(width: 8),
                                 Expanded(
@@ -855,7 +851,7 @@ class _BalanceVacacionesState extends State<BalanceVacaciones> {
                                     'Última actualización: ${_balance!['ultima_actualizacion']}',
                                     style: const TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                     ),
                                   ),
                                 ),
@@ -909,7 +905,7 @@ class _TarjetaCompensacion extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Row(
         children: [
@@ -931,7 +927,7 @@ class _TarjetaCompensacion extends StatelessWidget {
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.texto,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -939,7 +935,7 @@ class _TarjetaCompensacion extends StatelessWidget {
                   'Solicitado: ${comp['fecha_solicitud']}',
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                   ),
                 ),
                 if (comp['observacion'] != null &&
@@ -948,7 +944,7 @@ class _TarjetaCompensacion extends StatelessWidget {
                     comp['observacion'],
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textoSecundario,
                       fontStyle: FontStyle.italic,
                     ),
                   ),
@@ -1024,13 +1020,16 @@ class _TarjetaBalance extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF0F172A),
+              color: AppColors.texto,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             subtitulo,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textoSecundario,
+            ),
           ),
         ],
       ),
@@ -1061,7 +1060,7 @@ class _FilaDetalle extends StatelessWidget {
           label,
           style: TextStyle(
             fontSize: 13,
-            color: const Color(0xFF475569),
+            color: AppColors.textoSecundario,
             fontWeight: destacado ? FontWeight.w600 : FontWeight.normal,
           ),
         ),
@@ -1070,7 +1069,7 @@ class _FilaDetalle extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: destacado ? FontWeight.bold : FontWeight.w500,
-            color: colorValor ?? const Color(0xFF0F172A),
+            color: colorValor ?? AppColors.texto,
           ),
         ),
       ],
