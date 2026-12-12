@@ -4,23 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'desgloseLiquidacionWidget.dart';
-
-/// Formatea un numero con puntos como separador de miles (estilo
-/// chileno): 1500000 -> "1.500.000". Acepta int, double o String.
-String formatearMiles(dynamic valor) {
-  if (valor == null) return '0';
-  final int numero = valor is num
-      ? valor.round()
-      : (int.tryParse(valor.toString()) ?? 0);
-  final bool esNegativo = numero < 0;
-  final String digitos = numero.abs().toString();
-  final StringBuffer buffer = StringBuffer();
-  for (int i = 0; i < digitos.length; i++) {
-    if (i > 0 && (digitos.length - i) % 3 == 0) buffer.write('.');
-    buffer.write(digitos[i]);
-  }
-  return (esNegativo ? '-' : '') + buffer.toString();
-}
+export 'package:aconcagua/utils/formato.dart'
+    show formatearMiles, formatearHorasMinutos;
 
 const String _apiUrl = apiBaseUrl;
 

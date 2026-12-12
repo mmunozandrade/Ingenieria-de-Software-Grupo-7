@@ -5,34 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'desgloseLiquidacionWidget.dart';
-
-/// Formatea un numero con puntos como separador de miles (estilo
-/// chileno): 1500000 -> "1.500.000". Acepta int, double o String.
-/// Convierte horas decimales (ej. 4.25) a formato HH:MM (ej. "4:15").
-String formatearHorasMinutos(dynamic horasDecimal) {
-  if (horasDecimal == null) return '0:00';
-  final double valor = horasDecimal is num
-      ? horasDecimal.toDouble()
-      : double.tryParse(horasDecimal.toString()) ?? 0;
-  final horas = valor.floor();
-  final minutos = ((valor - horas) * 60).round();
-  return '$horas:${minutos.toString().padLeft(2, '0')}';
-}
-
-String formatearMiles(dynamic valor) {
-  if (valor == null) return '0';
-  final int numero = valor is num
-      ? valor.round()
-      : (int.tryParse(valor.toString()) ?? 0);
-  final bool esNegativo = numero < 0;
-  final String digitos = numero.abs().toString();
-  final StringBuffer buffer = StringBuffer();
-  for (int i = 0; i < digitos.length; i++) {
-    if (i > 0 && (digitos.length - i) % 3 == 0) buffer.write('.');
-    buffer.write(digitos[i]);
-  }
-  return (esNegativo ? '-' : '') + buffer.toString();
-}
+export 'package:aconcagua/utils/formato.dart'
+    show formatearMiles, formatearHorasMinutos;
 
 /// Convierte un texto con puntos de miles (ej. "1.500.000") de vuelta
 /// a un entero (ej. 1500000). Ignora cualquier caracter no numerico.
