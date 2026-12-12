@@ -112,12 +112,68 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
     }
   }
 
+  Future<void> _cancelarSolicitud(int idSolicitud, bool aprobada) async {
+    final confirmar = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Cancelar solicitud'),
+        content: Text(
+          aprobada
+              ? 'Esta solicitud ya fue aprobada. Si la cancelas, los días '
+                    'volverán a tu saldo. ¿Quieres cancelarla?'
+              : '¿Quieres retirar esta solicitud de vacaciones?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('No'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Sí, cancelar'),
+          ),
+        ],
+      ),
+    );
+    if (confirmar != true || !mounted) return;
+    try {
+      final token = await SessionService.obtenerToken();
+      final r = await http
+          .put(
+            Uri.parse(
+              '$_apiUrlHist/solicitud-vacaciones/$idSolicitud/cancelar',
+            ),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 20));
+      final data = jsonDecode(r.body);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(data['mensaje'] ?? 'No se pudo cancelar'),
+          backgroundColor: data['success'] == true ? Colors.green : Colors.red,
+        ),
+      );
+      if (data['success'] == true) _cargarHistorial();
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('No se pudo conectar al servidor'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   Color _colorEstado(String estado) {
     switch (estado) {
       case 'Aprobada':
         return Colors.green;
       case 'Rechazada':
         return Colors.red;
+      case 'Cancelada':
+        return const Color(0xFF475569);
       default:
         return const Color(0xFFF59E0B);
     }
@@ -129,6 +185,8 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
         return const Color(0xFFD1FAE5);
       case 'Rechazada':
         return const Color(0xFFFEE2E2);
+      case 'Cancelada':
+        return const Color(0xFFE2E8F0);
       default:
         return const Color(0xFFFEF3C7);
     }
@@ -459,6 +517,30 @@ class _HistorialVacacionesState extends State<HistorialVacaciones> {
                                           style: const TextStyle(
                                             fontSize: 12,
                                             color: Color(0xFF475569),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+
+                                    if (s['puede_cancelar'] == true) ...[
+                                      const SizedBox(height: 8),
+                                      Align(
+                                        alignment: Alignment.centerRight,
+                                        child: TextButton.icon(
+                                          onPressed: () => _cancelarSolicitud(
+                                            id,
+                                            estado == 'Aprobada',
+                                          ),
+                                          icon: const Icon(
+                                            Icons.cancel_outlined,
+                                            size: 18,
+                                          ),
+                                          label: const Text(
+                                            'Cancelar solicitud',
+                                          ),
+                                          style: TextButton.styleFrom(
+                                            foregroundColor:
+                                                Colors.red.shade800,
                                           ),
                                         ),
                                       ),
