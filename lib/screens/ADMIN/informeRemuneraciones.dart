@@ -4,6 +4,7 @@ import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -178,9 +179,9 @@ class _InformeRemuneracionesScreenState
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Informe de Remuneraciones',
@@ -215,13 +216,16 @@ class _InformeRemuneracionesScreenState
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Sueldo base, bonos, deducciones previsionales, impuesto único y monto neto — exportable a Excel o PDF',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 20),
 
@@ -231,7 +235,7 @@ class _InformeRemuneracionesScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,9 +278,7 @@ class _InformeRemuneracionesScreenState
                             Container(
                               margin: const EdgeInsets.only(top: 6),
                               decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               constraints: const BoxConstraints(maxHeight: 200),
@@ -303,14 +305,14 @@ class _InformeRemuneracionesScreenState
                               margin: const EdgeInsets.only(top: 8),
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: AppColors.infoFondo,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
                                 'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.info,
                                 ),
                               ),
                             ),
@@ -418,7 +420,7 @@ class _InformeRemuneracionesScreenState
                                     ),
                               label: const Text('Generar Informe'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -444,10 +446,8 @@ class _InformeRemuneracionesScreenState
                               icon: const Icon(Icons.grid_on, size: 18),
                               label: const Text('Exportar Excel'),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: const Color(0xFF059669),
-                                side: const BorderSide(
-                                  color: Color(0xFF059669),
-                                ),
+                                foregroundColor: AppColors.exito,
+                                side: const BorderSide(color: AppColors.exito),
                               ),
                             ),
                           ),
@@ -463,10 +463,8 @@ class _InformeRemuneracionesScreenState
                               ),
                               label: const Text('Exportar PDF'),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: const Color(0xFFDC2626),
-                                side: const BorderSide(
-                                  color: Color(0xFFDC2626),
-                                ),
+                                foregroundColor: AppColors.error,
+                                side: const BorderSide(color: AppColors.error),
                               ),
                             ),
                           ),
@@ -507,12 +505,15 @@ class _TarjetaInforme extends StatelessWidget {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           Text(
             datos['rut'] ?? '',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
           const Divider(height: 24),
           _fila('Sueldo base', datos['sueldo_base']),
@@ -556,7 +557,7 @@ class _TarjetaInforme extends StatelessWidget {
             style: TextStyle(
               fontSize: destacado ? 14 : 13,
               fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-              color: const Color(0xFF475569),
+              color: AppColors.textoSecundario,
             ),
           ),
           Text(
@@ -565,10 +566,8 @@ class _TarjetaInforme extends StatelessWidget {
               fontSize: destacado ? 16 : 13,
               fontWeight: FontWeight.bold,
               color: destacado
-                  ? const Color(0xFF059669)
-                  : (esDescuento
-                        ? const Color(0xFFDC2626)
-                        : const Color(0xFF0F172A)),
+                  ? AppColors.exito
+                  : (esDescuento ? AppColors.error : AppColors.texto),
             ),
           ),
         ],

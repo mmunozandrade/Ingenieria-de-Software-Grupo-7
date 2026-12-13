@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'package:aconcagua/utils/formato.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 export 'package:aconcagua/utils/formato.dart'
     show formatearMiles, formatearHorasMinutos;
 
@@ -256,9 +257,9 @@ class _LiquidacionHonorarioScreenState
     final anios = List<int>.generate(6, (i) => anioActual - i + 1);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Liquidación Honorarios',
@@ -293,13 +294,16 @@ class _LiquidacionHonorarioScreenState
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Cálculo simplificado de boleta de honorarios: no incluye AFP, Salud, Seguro de Cesantía ni Gratificación.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 20),
 
@@ -310,7 +314,7 @@ class _LiquidacionHonorarioScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -353,9 +357,7 @@ class _LiquidacionHonorarioScreenState
                             Container(
                               margin: const EdgeInsets.only(top: 6),
                               decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Column(
@@ -389,7 +391,7 @@ class _LiquidacionHonorarioScreenState
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']}',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.info,
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
@@ -471,7 +473,7 @@ class _LiquidacionHonorarioScreenState
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: AppColors.borde),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -481,7 +483,7 @@ class _LiquidacionHonorarioScreenState
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -580,7 +582,7 @@ class _LiquidacionHonorarioScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -590,7 +592,7 @@ class _LiquidacionHonorarioScreenState
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 16),
@@ -659,16 +661,14 @@ class _LiquidacionHonorarioScreenState
                               padding: const EdgeInsets.all(10),
                               margin: const EdgeInsets.only(bottom: 14),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFEF2F2),
+                                color: AppColors.errorFondo,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: const Color(0xFFFECACA),
-                                ),
+                                border: Border.all(color: AppColors.errorBorde),
                               ),
                               child: Text(
                                 _errorCalculo,
                                 style: const TextStyle(
-                                  color: Color(0xFFB91C1C),
+                                  color: AppColors.error,
                                   fontSize: 13,
                                 ),
                               ),
@@ -681,7 +681,7 @@ class _LiquidacionHonorarioScreenState
                                   ? null
                                   : _calcularHonorario,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF059669),
+                                backgroundColor: AppColors.exito,
                                 foregroundColor: Colors.white,
                               ),
                               child: Text(
@@ -697,7 +697,7 @@ class _LiquidacionHonorarioScreenState
                               width: double.infinity,
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF8FAFC),
+                                color: AppColors.campo,
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Column(
@@ -721,7 +721,7 @@ class _LiquidacionHonorarioScreenState
                               width: double.infinity,
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFECFDF5),
+                                color: AppColors.exitoFondo,
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: const Color(0xFFA7F3D0),
@@ -739,7 +739,7 @@ class _LiquidacionHonorarioScreenState
                                         style: TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF001E42),
+                                          color: AppColors.navy,
                                         ),
                                       ),
                                       Text(
@@ -747,7 +747,7 @@ class _LiquidacionHonorarioScreenState
                                         style: const TextStyle(
                                           fontSize: 20,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF059669),
+                                          color: AppColors.exito,
                                         ),
                                       ),
                                     ],
@@ -795,7 +795,7 @@ class _LiquidacionHonorarioScreenState
                                       : 'Descargar Boleta de Honorarios',
                                 ),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF001E42),
+                                  backgroundColor: AppColors.navy,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
@@ -831,7 +831,7 @@ class _LiquidacionHonorarioScreenState
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF475569),
+                color: AppColors.textoSecundario,
               ),
             ),
           ),
@@ -853,16 +853,17 @@ class _LiquidacionHonorarioScreenState
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textoSecundario,
+            ),
           ),
           Text(
             '${esDescuento ? "-" : ""}\$${formatearMiles(monto)} CLP',
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: esDescuento
-                  ? const Color(0xFFDC2626)
-                  : const Color(0xFF0F172A),
+              color: esDescuento ? AppColors.error : AppColors.texto,
             ),
           ),
         ],

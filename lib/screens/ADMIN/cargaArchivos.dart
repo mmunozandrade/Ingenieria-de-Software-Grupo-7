@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -93,7 +94,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
               Text('Archivo seleccionado: ${archivo.name}'),
             ],
           ),
-          backgroundColor: const Color(0xFF0F9F8F),
+          backgroundColor: AppColors.teal,
         ),
       );
     }
@@ -174,7 +175,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
     return Scaffold(
       backgroundColor: const Color(0xFFFFFFFF),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
@@ -216,13 +217,16 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.texto,
                       ),
                     ),
                     const SizedBox(height: 8),
                     const Text(
                       'Sube un archivo comprimido (.zip) con las liquidaciones de sueldo de los trabajadores.',
-                      style: TextStyle(fontSize: 15, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 32),
 
@@ -263,7 +267,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF001E42),
+                          backgroundColor: AppColors.navy,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -305,7 +309,7 @@ class _RequisitosArchivoCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.infoFondo,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: const Color(0xFFBFDBFE), width: 1.4),
       ),
@@ -367,9 +371,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
           color: const Color(0xFFFAFAFA),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: seleccionado
-                ? const Color(0xFF0F9F8F)
-                : const Color(0xFFCBD5E1),
+            color: seleccionado ? AppColors.teal : const Color(0xFFCBD5E1),
             width: seleccionado ? 1.8 : 1.4,
           ),
         ),
@@ -389,7 +391,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
                       ? Icons.check_circle_outline
                       : Icons.cloud_upload_outlined,
                   size: 38,
-                  color: const Color(0xFF0F9F8F),
+                  color: AppColors.teal,
                 ),
               ),
               const SizedBox(height: 18),
@@ -400,7 +402,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                 ),
               ),
               const SizedBox(height: 6),
@@ -410,7 +412,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
                   fontSize: 13,
                   color: seleccionado
                       ? const Color(0xFF0F766E)
-                      : const Color(0xFF475569),
+                      : AppColors.textoSecundario,
                   fontWeight: seleccionado
                       ? FontWeight.w600
                       : FontWeight.normal,
@@ -420,7 +422,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
               ElevatedButton(
                 onPressed: onSeleccionar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0F9F8F),
+                  backgroundColor: AppColors.teal,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(horizontal: 28),
@@ -535,7 +537,7 @@ class _ResultadoCarga extends StatelessWidget {
                       e,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF475569),
+                        color: AppColors.textoSecundario,
                       ),
                     ),
                   ),
@@ -564,7 +566,7 @@ class _ResultadoCarga extends StatelessWidget {
                     e,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF475569),
+                      color: AppColors.textoSecundario,
                     ),
                   ),
                 ],
@@ -631,7 +633,7 @@ class _BulletText extends StatelessWidget {
         children: [
           const Text(
             '• ',
-            style: TextStyle(fontSize: 14, color: Color(0xFF1D4ED8)),
+            style: TextStyle(fontSize: 14, color: AppColors.info),
           ),
           Expanded(
             child: Text(
@@ -663,7 +665,7 @@ class _BulletTextConEtiqueta extends StatelessWidget {
         children: [
           const Text(
             '• ',
-            style: TextStyle(fontSize: 14, color: Color(0xFF1D4ED8)),
+            style: TextStyle(fontSize: 14, color: AppColors.info),
           ),
           Expanded(
             child: RichText(
@@ -679,7 +681,7 @@ class _BulletTextConEtiqueta extends StatelessWidget {
                     text: etiqueta,
                     style: const TextStyle(
                       backgroundColor: Color(0xFFDBEAFE),
-                      color: Color(0xFF1D4ED8),
+                      color: AppColors.info,
                       fontWeight: FontWeight.w500,
                     ),
                   ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:aconcagua/utils/formato.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 export 'package:aconcagua/utils/formato.dart'
     show formatearMiles, formatearHorasMinutos;
 
@@ -40,7 +41,7 @@ class ItemDesglose extends StatelessWidget {
               fontSize: 10.5,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.8,
-              color: Color(0xFF64748B),
+              color: AppColors.textoSecundario,
             ),
           ),
           const SizedBox(height: 3),
@@ -49,7 +50,7 @@ class ItemDesglose extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13.5,
               height: 1.4,
-              color: Color(0xFF334155),
+              color: AppColors.textoEtiqueta,
             ),
           ),
         ],
@@ -77,7 +78,7 @@ class ItemDesglose extends StatelessWidget {
           style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF001E42),
+            color: AppColors.navy,
           ),
         ),
         content: SizedBox(
@@ -100,12 +101,12 @@ class ItemDesglose extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: esDescuento
-                        ? const Color(0xFFFEF2F2)
-                        : const Color(0xFFECFDF5),
+                        ? AppColors.errorFondo
+                        : AppColors.exitoFondo,
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color: esDescuento
-                          ? const Color(0xFFFECACA)
+                          ? AppColors.errorBorde
                           : const Color(0xFFA7F3D0),
                     ),
                   ),
@@ -117,7 +118,7 @@ class ItemDesglose extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF475569),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                       Text(
@@ -126,8 +127,8 @@ class ItemDesglose extends StatelessWidget {
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                           color: esDescuento
-                              ? const Color(0xFFDC2626)
-                              : const Color(0xFF059669),
+                              ? AppColors.error
+                              : AppColors.exito,
                         ),
                       ),
                     ],
@@ -149,9 +150,7 @@ class ItemDesglose extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = esDescuento
-        ? const Color(0xFFDC2626)
-        : const Color(0xFF0F172A);
+    final color = esDescuento ? AppColors.error : AppColors.texto;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Column(
@@ -171,8 +170,8 @@ class ItemDesglose extends StatelessWidget {
                               ? FontWeight.bold
                               : FontWeight.w500,
                           color: destacado
-                              ? const Color(0xFF001E42)
-                              : const Color(0xFF475569),
+                              ? AppColors.navy
+                              : AppColors.textoSecundario,
                         ),
                       ),
                     ),
@@ -185,7 +184,7 @@ class ItemDesglose extends StatelessWidget {
                         child: Icon(
                           Icons.info_outline,
                           size: 16,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.placeholder,
                         ),
                       ),
                     ),
@@ -197,7 +196,7 @@ class ItemDesglose extends StatelessWidget {
                 style: TextStyle(
                   fontSize: destacado ? 16 : 13,
                   fontWeight: destacado ? FontWeight.bold : FontWeight.w600,
-                  color: destacado ? const Color(0xFF059669) : color,
+                  color: destacado ? AppColors.exito : color,
                 ),
               ),
             ],
@@ -209,7 +208,7 @@ class ItemDesglose extends StatelessWidget {
                 subtitulo!,
                 style: const TextStyle(
                   fontSize: 10.5,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.placeholder,
                 ),
               ),
             ),
@@ -268,7 +267,7 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +282,7 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -293,25 +292,34 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
             ],
           ),
           Text(
             'Rut:${resultado['rut'] ?? ''}',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
           if (resultado['fecha_ingreso'] != null)
             Text(
               'Fecha de ingreso: ${resultado['fecha_ingreso']}',
-              style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textoSecundario,
+              ),
             ),
           if (resultado['cargo'] != null &&
               resultado['cargo'].toString().isNotEmpty)
             Text(
               'Cargo: ${resultado['cargo']}',
-              style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textoSecundario,
+              ),
             ),
           const SizedBox(height: 16),
 
@@ -320,7 +328,7 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF059669),
+              color: AppColors.exito,
               letterSpacing: 1,
             ),
           ),
@@ -414,7 +422,7 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1D4ED8),
+                color: AppColors.info,
                 letterSpacing: 1,
               ),
             ),
@@ -451,7 +459,7 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
-              color: Color(0xFFDC2626),
+              color: AppColors.error,
               letterSpacing: 1,
             ),
           ),
@@ -516,7 +524,7 @@ class TarjetaDesgloseLiquidacion extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
+              color: AppColors.exitoFondo,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: const Color(0xFFA7F3D0)),
             ),

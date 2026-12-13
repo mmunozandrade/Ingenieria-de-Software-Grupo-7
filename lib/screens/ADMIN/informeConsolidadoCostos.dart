@@ -5,6 +5,7 @@ import 'package:aconcagua/utils/descargas.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrlCostos = apiBaseUrl;
 
@@ -206,9 +207,7 @@ class _InformeConsolidadoCostosScreenState
             style: TextStyle(
               fontSize: destacado ? 15 : 13.5,
               fontWeight: destacado ? FontWeight.bold : FontWeight.w500,
-              color: destacado
-                  ? const Color(0xFF001E42)
-                  : const Color(0xFF475569),
+              color: destacado ? AppColors.navy : AppColors.textoSecundario,
             ),
           ),
           Text(
@@ -216,9 +215,7 @@ class _InformeConsolidadoCostosScreenState
             style: TextStyle(
               fontSize: destacado ? 17 : 14,
               fontWeight: FontWeight.bold,
-              color: destacado
-                  ? const Color(0xFF059669)
-                  : const Color(0xFF0F172A),
+              color: destacado ? AppColors.exito : AppColors.texto,
             ),
           ),
         ],
@@ -229,9 +226,9 @@ class _InformeConsolidadoCostosScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Informe Consolidado de Costos',
@@ -251,7 +248,7 @@ class _InformeConsolidadoCostosScreenState
                   padding: const EdgeInsets.all(16),
                   margin: const EdgeInsets.only(bottom: 20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFECFDF5),
+                    color: AppColors.exitoFondo,
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: const Color(0xFFA7F3D0)),
                   ),
@@ -273,7 +270,7 @@ class _InformeConsolidadoCostosScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +280,7 @@ class _InformeConsolidadoCostosScreenState
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -296,7 +293,7 @@ class _InformeConsolidadoCostosScreenState
                               decoration: InputDecoration(
                                 hintText: 'MM/AAAA',
                                 filled: true,
-                                fillColor: const Color(0xFFF8FAFC),
+                                fillColor: AppColors.campo,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 ),
@@ -320,7 +317,7 @@ class _InformeConsolidadoCostosScreenState
                                 : const Icon(Icons.search, size: 18),
                             label: const Text('Generar'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF001E42),
+                              backgroundColor: AppColors.navy,
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 18,
@@ -357,7 +354,7 @@ class _InformeConsolidadoCostosScreenState
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -365,7 +362,7 @@ class _InformeConsolidadoCostosScreenState
                           'Tiempo transcurrido: ${_segundosTranscurridos}s — puede tardar varios minutos con muchos trabajadores',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                       ],
@@ -394,7 +391,7 @@ class _InformeConsolidadoCostosScreenState
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -403,7 +400,7 @@ class _InformeConsolidadoCostosScreenState
                           'Período ${_resultado!['periodo']} · ${_resultado!['cantidad_trabajadores']} trabajadores',
                           style: const TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         const Divider(height: 24),
@@ -440,15 +437,15 @@ class _InformeConsolidadoCostosScreenState
                                 icon: const Icon(
                                   Icons.grid_on,
                                   size: 16,
-                                  color: Color(0xFF059669),
+                                  color: AppColors.exito,
                                 ),
                                 label: const Text(
                                   'Excel',
-                                  style: TextStyle(color: Color(0xFF059669)),
+                                  style: TextStyle(color: AppColors.exito),
                                 ),
                                 style: OutlinedButton.styleFrom(
                                   side: const BorderSide(
-                                    color: Color(0xFF059669),
+                                    color: AppColors.exito,
                                   ),
                                 ),
                               ),
@@ -462,15 +459,15 @@ class _InformeConsolidadoCostosScreenState
                                 icon: const Icon(
                                   Icons.picture_as_pdf_outlined,
                                   size: 16,
-                                  color: Color(0xFFDC2626),
+                                  color: AppColors.error,
                                 ),
                                 label: const Text(
                                   'PDF',
-                                  style: TextStyle(color: Color(0xFFDC2626)),
+                                  style: TextStyle(color: AppColors.error),
                                 ),
                                 style: OutlinedButton.styleFrom(
                                   side: const BorderSide(
-                                    color: Color(0xFFDC2626),
+                                    color: AppColors.error,
                                   ),
                                 ),
                               ),
@@ -482,7 +479,7 @@ class _InformeConsolidadoCostosScreenState
                           'La descarga es instantánea: usa los datos ya calculados, no vuelve a recalcular.',
                           style: TextStyle(
                             fontSize: 11,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                           ),
                         ),
                       ],

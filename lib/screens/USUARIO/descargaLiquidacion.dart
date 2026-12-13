@@ -1,13 +1,36 @@
+import 'dart:async';
 import 'dart:convert';
+
+import 'package:aconcagua/auth/session_service.dart';
 import 'package:aconcagua/config.dart';
-// ignore: avoid_web_libraries_in_flutter
+import 'package:aconcagua/screens/USUARIO/miDesgloseLiquidacion.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:aconcagua/utils/descargas.dart';
+import 'package:aconcagua/widgets/indicadores.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
-import '../../auth/session_service.dart';
 
 const String _apiUrlDesc = apiBaseUrl;
 
+const List<String> _nombresMes = [
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
+];
+
+/// "Mis liquidaciones": lista de las liquidaciones publicadas al trabajador,
+/// con filtro por año y mes, vista previa y descarga del PDF, código de
+/// verificación y acceso al desglose de cada mes.
 class DescargaLiquidacion extends StatefulWidget {
   const DescargaLiquidacion({super.key});
 
@@ -15,875 +38,603 @@ class DescargaLiquidacion extends StatefulWidget {
   State<DescargaLiquidacion> createState() => _DescargaLiquidacionState();
 }
 
+class _Liq {
+  final int id;
+  final String nombreArchivo;
+  final int anio;
+  final int mes;
+  final double tamanoKb;
+  final String subida;
+  final String codigo;
+  final bool disponible;
+  _Liq({
+    required this.id,
+    required this.nombreArchivo,
+    required this.anio,
+    required this.mes,
+    required this.tamanoKb,
+    required this.subida,
+    required this.codigo,
+    required this.disponible,
+  });
+
+  /// Lee el año y mes de 'periodo_codigo' (AAAAMM) o, si no viene, del texto
+  /// "Octubre 2026" / "10/2026". Antes solo se aceptaba "MM/AAAA" y el filtro
+  /// por mes/año hacía desaparecer todas las liquidaciones.
+  static _Liq? desde(Map<String, dynamic> m) {
+    int? anio, mes;
+    final cod = (m['periodo_codigo'] ?? '').toString();
+    if (cod.length == 6) {
+      anio = int.tryParse(cod.substring(0, 4));
+      mes = int.tryParse(cod.substring(4));
+    }
+    if (anio == null || mes == null) {
+      final txt = (m['periodo'] ?? '').toString();
+      final barra = txt.split('/');
+      if (barra.length == 2) {
+        mes = int.tryParse(barra[0]);
+        anio = int.tryParse(barra[1]);
+      } else {
+        final partes = txt.split(' ');
+        if (partes.length == 2) {
+          final i = _nombresMes.indexWhere(
+            (n) => n.toLowerCase() == partes[0].toLowerCase(),
+          );
+          if (i >= 0) mes = i + 1;
+          anio = int.tryParse(partes[1]);
+        }
+      }
+    }
+    if (anio == null || mes == null || mes < 1 || mes > 12) return null;
+    return _Liq(
+      id: (m['id'] ?? 0) as int,
+      nombreArchivo: (m['nombre_archivo'] ?? 'liquidacion.pdf').toString(),
+      anio: anio,
+      mes: mes,
+      tamanoKb: ((m['tamano_kb'] ?? 0) as num).toDouble(),
+      subida: (m['fecha_subida'] ?? '—').toString(),
+      codigo: (m['codigo_verificacion'] ?? '—').toString(),
+      disponible: m['disponible'] != false,
+    );
+  }
+}
+
 class _DescargaLiquidacionState extends State<DescargaLiquidacion> {
   String _nombre = '';
   String _rut = '';
   String _cargo = '';
-
-  List<Map<String, dynamic>> _liquidaciones = [];
-
+  List<_Liq> _liquidaciones = [];
   bool _cargando = true;
   String _error = '';
-  int? _descargandoId;
-  int? _previsualizandoId;
+  int? _ocupadoId;
+  int _filtroAnio = 0; // 0 = todos
+  int _filtroMes = 0; // 0 = todos
 
   @override
   void initState() {
     super.initState();
-    _cargarDatos();
+    _cargar();
   }
 
-  Future<void> _cargarDatos() async {
+  Future<void> _cargar() async {
     setState(() {
       _cargando = true;
       _error = '';
     });
     try {
       final token = await SessionService.obtenerToken();
-      final headers = {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer $token',
-      };
-
-      // Cargar ficha del trabajador
-      final fichaResp = await http.get(
-        Uri.parse('$_apiUrlDesc/mi-ficha'),
-        headers: headers,
-      );
-      final fichaData = jsonDecode(fichaResp.body);
-      if (fichaData['success'] == true) {
-        setState(() {
-          _nombre = fichaData['nombre_completo'] ?? '';
-          _rut = fichaData['rut'] ?? '';
-          _cargo = fichaData['cargo'] ?? '';
-        });
+      final h = {'Authorization': 'Bearer $token'};
+      final r = await Future.wait([
+        http.get(Uri.parse('$_apiUrlDesc/mi-ficha'), headers: h),
+        http.get(Uri.parse('$_apiUrlDesc/mis-liquidaciones'), headers: h),
+      ]).timeout(const Duration(seconds: 20));
+      final ficha = jsonDecode(r[0].body);
+      final liq = jsonDecode(r[1].body);
+      if (!mounted) return;
+      if (ficha['success'] == true) {
+        _nombre = (ficha['nombre_completo'] ?? '').toString();
+        _rut = (ficha['rut'] ?? '').toString();
+        _cargo = (ficha['cargo'] ?? '').toString();
       }
-
-      // Cargar liquidaciones
-      final liqResp = await http.get(
-        Uri.parse('$_apiUrlDesc/mis-liquidaciones'),
-        headers: headers,
-      );
-      final liqData = jsonDecode(liqResp.body);
-      if (liqData['success'] == true) {
-        final lista = List<Map<String, dynamic>>.from(
-          liqData['liquidaciones'] ?? [],
-        );
-
-        // El servidor ya envía la lista ordenada de la más nueva a la
-        // más antigua (ORDER BY periodo DESC), así que se muestra tal cual.
+      if (liq['success'] == true) {
+        final lista = <_Liq>[];
+        for (final m in (liq['liquidaciones'] as List? ?? [])) {
+          final l = _Liq.desde(Map<String, dynamic>.from(m as Map));
+          if (l != null) lista.add(l);
+        }
+        // Más nueva primero (el servidor ya las ordena; se asegura aquí).
+        lista.sort((a, b) => (b.anio * 100 + b.mes) - (a.anio * 100 + a.mes));
         setState(() => _liquidaciones = lista);
+      } else {
+        setState(
+          () => _error =
+              (liq['mensaje'] ?? 'No se pudieron cargar tus liquidaciones')
+                  .toString(),
+        );
       }
-    } catch (e) {
-      setState(() => _error = 'No se pudo conectar al servidor');
+    } on TimeoutException {
+      if (mounted) {
+        setState(() => _error = 'El servidor tardó demasiado en responder.');
+      }
+    } catch (_) {
+      if (mounted) setState(() => _error = 'No se pudo conectar al servidor.');
     } finally {
-      setState(() => _cargando = false);
+      if (mounted) setState(() => _cargando = false);
     }
   }
 
-  // ── Filtro por mes y año ──
-  static const List<String> _nombresMes = [
-    'Enero',
-    'Febrero',
-    'Marzo',
-    'Abril',
-    'Mayo',
-    'Junio',
-    'Julio',
-    'Agosto',
-    'Septiembre',
-    'Octubre',
-    'Noviembre',
-    'Diciembre',
-  ];
-  int _filtroMes = 0; // 0 = todos los meses
-  int _filtroAnio = 0; // 0 = todos los años
-
-  // Devuelve [mes, año] a partir de un texto como "MM/AAAA" o "DD/MM/AAAA".
-  List<int?> _mesAnio(dynamic texto) {
-    final partes = (texto ?? '').toString().split('/');
-    if (partes.length <= 1) return [null, null];
-    return [int.tryParse(partes[0]), int.tryParse(partes[1])];
+  // ── Filtros ────────────────────────────────────────────────
+  List<int> get _anios {
+    final s = <int>{DateTime.now().year, ..._liquidaciones.map((l) => l.anio)};
+    return s.toList()..sort((a, b) => b.compareTo(a));
   }
 
-  List<dynamic> _filtradas() {
-    return _liquidaciones.where((s) {
-      final ma = _mesAnio(s['periodo']);
-      if (_filtroMes != 0 && ma[0] != _filtroMes) return false;
-      if (_filtroAnio != 0 && ma[1] != _filtroAnio) return false;
-      return true;
-    }).toList();
-  }
+  List<_Liq> get _filtradas => _liquidaciones
+      .where(
+        (l) =>
+            (_filtroAnio == 0 || l.anio == _filtroAnio) &&
+            (_filtroMes == 0 || l.mes == _filtroMes),
+      )
+      .toList();
 
-  // Años que aparecen en los datos (mas el año actual), del mas nuevo al mas antiguo.
-  List<int> _aniosFiltro() {
-    final anios = <int>{DateTime.now().year};
-    for (final s in _liquidaciones) {
-      final y = _mesAnio(s['periodo'])[1];
-      if (y != null) anios.add(y);
-    }
-    return anios.toList()..sort((a, b) => b.compareTo(a));
-  }
-
-  Widget _construirFiltro(int cantidad) {
-    return Wrap(
-      spacing: 12,
-      runSpacing: 8,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        const Text(
-          'Filtrar por:',
-          style: TextStyle(fontSize: 13, color: Color(0xFF475569)),
-        ),
-        SizedBox(
-          width: 150,
-          child: DropdownButtonFormField<int>(
-            initialValue: _filtroMes,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: 'Mes',
-              isDense: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            items: [
-              const DropdownMenuItem(value: 0, child: Text('Todos')),
-              for (int i = 0; i < 12; i++)
-                DropdownMenuItem(value: i + 1, child: Text(_nombresMes[i])),
-            ],
-            onChanged: (v) => setState(() => _filtroMes = v ?? 0),
-          ),
-        ),
-        SizedBox(
-          width: 120,
-          child: DropdownButtonFormField<int>(
-            initialValue: _filtroAnio,
-            isExpanded: true,
-            decoration: InputDecoration(
-              labelText: 'Año',
-              isDense: true,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8),
-              ),
-            ),
-            items: [
-              const DropdownMenuItem(value: 0, child: Text('Todos')),
-              for (final y in _aniosFiltro())
-                DropdownMenuItem(value: y, child: Text('$y')),
-            ],
-            onChanged: (v) => setState(() => _filtroAnio = v ?? 0),
-          ),
-        ),
-        if (_filtroMes != 0 || _filtroAnio != 0)
-          IconButton(
-            tooltip: 'Quitar filtro',
-            icon: const Icon(
-              Icons.filter_alt_off_outlined,
-              size: 20,
-              color: Colors.red,
-            ),
-            onPressed: () => setState(() {
-              _filtroMes = 0;
-              _filtroAnio = 0;
-            }),
-          ),
-        Text(
-          '$cantidad documento${cantidad == 1 ? '' : 's'}',
-          style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-        ),
-      ],
-    );
-  }
-
-  // ── Mostrar SnackBar helper ───────────────────────────────
-  void _mostrarSnackBar(String mensaje, Color color, IconData icono) {
+  // ── Acciones ───────────────────────────────────────────────
+  void _aviso(String texto, {bool ok = true}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Row(
-          children: [
-            Icon(icono, color: Colors.white, size: 18),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(mensaje, style: const TextStyle(fontSize: 13)),
-            ),
-          ],
-        ),
-        backgroundColor: color,
-        duration: const Duration(seconds: 4),
+        content: Text(texto),
+        backgroundColor: ok ? AppColors.exito : AppColors.error,
       ),
     );
   }
 
-  // ── Manejar respuesta del servidor ────────────────────────
-  bool _manejarErrorRespuesta(http.Response response, String accion) {
-    if (response.statusCode == 403 || response.statusCode == 404) {
-      // Excepcion 1: Liquidacion no disponible
-      _mostrarSnackBar(
-        'Liquidacion no disponible.',
-        Colors.orange,
-        Icons.block_outlined,
-      );
-      return false;
+  Future<Uint8List?> _traerPdf(_Liq l) async {
+    if (!l.disponible) {
+      _aviso('Esta liquidación no está disponible por el momento.', ok: false);
+      return null;
     }
-    if (response.statusCode != 200 ||
-        response.headers['content-type']?.contains('application/pdf') != true) {
-      // Excepcion 2: Error de servidor o archivo no encontrado
-      _mostrarSnackBar(
-        'Error al descargar la liquidacion, por favor intente mas tarde.',
-        Colors.red,
-        Icons.error_outline,
-      );
-      return false;
-    }
-    return true;
-  }
-
-  // ── Previsualizar PDF en nueva pestaña del navegador ──────
-  Future<void> _previsualizarPDF(
-    int id,
-    String nombreArchivo,
-    bool disponible,
-  ) async {
-    // Excepcion 1: Estado no disponible — deshabilitar antes de llamar
-    if (!disponible) {
-      _mostrarSnackBar(
-        'Liquidacion no disponible.',
-        Colors.orange,
-        Icons.block_outlined,
-      );
-      return;
-    }
-
-    setState(() => _previsualizandoId = id);
+    setState(() => _ocupadoId = l.id);
     try {
       final token = await SessionService.obtenerToken();
-      final response = await http.get(
-        Uri.parse('$_apiUrlDesc/descargar-liquidacion/$id'),
-        headers: {'Authorization': 'Bearer $token'},
-      );
-
-      if (!_manejarErrorRespuesta(response, 'previsualizar')) return;
-
-      abrirEnNuevaPestana(response.bodyBytes);
-
-      _mostrarSnackBar(
-        '$nombreArchivo abierto en nueva pestaña',
-        const Color(0xFF001E42),
-        Icons.visibility_outlined,
-      );
+      final r = await http
+          .get(
+            Uri.parse('$_apiUrlDesc/descargar-liquidacion/${l.id}'),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 30));
+      if (r.statusCode == 403 || r.statusCode == 404) {
+        _aviso(
+          'Esta liquidación no está disponible por el momento.',
+          ok: false,
+        );
+        return null;
+      }
+      if (r.statusCode != 200 ||
+          r.headers['content-type']?.contains('application/pdf') != true) {
+        _aviso(
+          'No se pudo obtener la liquidación. Intenta más tarde.',
+          ok: false,
+        );
+        return null;
+      }
+      return r.bodyBytes;
     } catch (_) {
-      // Excepcion 2: Error de conexion
-      _mostrarSnackBar(
-        'Error al descargar la liquidacion, por favor intente mas tarde.',
-        Colors.red,
-        Icons.error_outline,
-      );
+      _aviso('No se pudo conectar al servidor. Intenta más tarde.', ok: false);
+      return null;
     } finally {
-      setState(() => _previsualizandoId = null);
+      if (mounted) setState(() => _ocupadoId = null);
     }
   }
 
-  // ── Descargar PDF directo en el navegador ─────────────────
-  Future<void> _descargarPDF(
-    int id,
-    String nombreArchivo,
-    bool disponible,
-  ) async {
-    // Excepcion 1: Estado no disponible — deshabilitar antes de llamar
-    if (!disponible) {
-      _mostrarSnackBar(
-        'Liquidacion no disponible.',
-        Colors.orange,
-        Icons.block_outlined,
-      );
-      return;
-    }
-
-    setState(() => _descargandoId = id);
-    try {
-      final token = await SessionService.obtenerToken();
-      final response = await http.get(
-        Uri.parse('$_apiUrlDesc/descargar-liquidacion/$id'),
-        headers: {'Authorization': 'Bearer $token'},
-      );
-
-      if (!_manejarErrorRespuesta(response, 'descargar')) return;
-
-      descargarArchivo(
-        response.bodyBytes,
-        nombreArchivo,
-        tipo: 'application/pdf',
-      );
-
-      _mostrarSnackBar(
-        '$nombreArchivo descargado en tu carpeta de Descargas',
-        Colors.green,
-        Icons.check_circle_outline,
-      );
-    } catch (_) {
-      // Excepcion 2: Error de conexion
-      _mostrarSnackBar(
-        'Error al descargar la liquidacion, por favor intente mas tarde.',
-        Colors.red,
-        Icons.error_outline,
-      );
-    } finally {
-      setState(() => _descargandoId = null);
-    }
+  Future<void> _ver(_Liq l) async {
+    final bytes = await _traerPdf(l);
+    if (bytes == null) return;
+    abrirEnNuevaPestana(bytes);
+    _aviso('${l.nombreArchivo} abierta en una pestaña nueva');
   }
 
+  Future<void> _descargar(_Liq l) async {
+    final bytes = await _traerPdf(l);
+    if (bytes == null) return;
+    descargarArchivo(bytes, l.nombreArchivo, tipo: 'application/pdf');
+    _aviso('${l.nombreArchivo} descargada');
+  }
+
+  Future<void> _copiar(String codigo) async {
+    await Clipboard.setData(ClipboardData(text: codigo));
+    _aviso('Código copiado');
+  }
+
+  // ── Interfaz ───────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
-          'Mis Liquidaciones',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          'Mis liquidaciones',
+          style: TextStyle(fontWeight: FontWeight.w700),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Actualizar',
+            icon: const Icon(Icons.refresh),
+            onPressed: _cargar,
+          ),
+        ],
       ),
       body: _cargando
-          ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFF001E42)),
+          ? const Center(child: CircularProgressIndicator())
+          : _error.isNotEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AvisoPanel(
+                      texto: _error,
+                      icono: Icons.cloud_off_outlined,
+                      color: AppColors.error,
+                      fondo: AppColors.errorFondo,
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: _cargar,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Reintentar'),
+                    ),
+                  ],
+                ),
+              ),
             )
-          : LayoutBuilder(
-              builder: (context, constraints) {
-                final ancho = constraints.maxWidth;
-                final bool esEscritorio = ancho >= 1280;
-                final bool esTablet = ancho >= 768 && ancho < 1280;
-                final double paddingHorizontal = esEscritorio
-                    ? 40
-                    : (esTablet ? 28 : 24);
-                final double maxWidthContenido = esEscritorio
-                    ? 900
-                    : (esTablet ? 720 : double.infinity);
-                final filtradas = _filtradas();
+          : _contenido(),
+    );
+  }
 
-                return SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: paddingHorizontal,
-                    vertical: 32,
-                  ),
+  Widget _contenido() {
+    final filtradas = _filtradas;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            if (_nombre.isNotEmpty) _perfil(),
+            const SizedBox(height: 16),
+            if (_liquidaciones.isEmpty)
+              _vacio()
+            else ...[
+              _filtros(filtradas.length),
+              const SizedBox(height: 16),
+              if (filtradas.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.all(32),
                   child: Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: maxWidthContenido),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Titulo
-                          const Text(
-                            'Mis Liquidaciones',
-                            style: TextStyle(
-                              fontSize: 26,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF0F172A),
-                            ),
+                    child: Text(
+                      'No hay liquidaciones con ese filtro.',
+                      style: TextStyle(color: AppColors.textoSecundario),
+                    ),
+                  ),
+                )
+              else
+                ..._agrupadas(filtradas),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _perfil() => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: AppColors.superficie,
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: AppColors.borde),
+    ),
+    child: Row(
+      children: [
+        CircleAvatar(
+          radius: 22,
+          backgroundColor: AppColors.navy.withValues(alpha: 0.1),
+          child: Text(
+            _nombre.trim().isEmpty ? '?' : _nombre.trim()[0].toUpperCase(),
+            style: const TextStyle(
+              color: AppColors.navy,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _nombre,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                  color: AppColors.texto,
+                ),
+              ),
+              Text(
+                'RUT $_rut${_cargo.isEmpty ? '' : ' · $_cargo'}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textoSecundario,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+
+  Widget _vacio() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 48),
+    child: Column(
+      children: const [
+        Icon(
+          Icons.description_outlined,
+          size: 56,
+          color: AppColors.placeholder,
+        ),
+        SizedBox(height: 12),
+        Text(
+          'Aún no tienes liquidaciones publicadas',
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: AppColors.texto,
+          ),
+        ),
+        SizedBox(height: 6),
+        Text(
+          'Cuando Recursos Humanos publique una, la verás aquí.',
+          style: TextStyle(color: AppColors.textoSecundario),
+        ),
+      ],
+    ),
+  );
+
+  Widget _filtros(int cantidad) => Wrap(
+    spacing: 12,
+    runSpacing: 10,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    children: [
+      SizedBox(
+        width: 150,
+        child: DropdownButtonFormField<int>(
+          initialValue: _filtroAnio,
+          isDense: true,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Año'),
+          items: [
+            const DropdownMenuItem(value: 0, child: Text('Todos')),
+            for (final a in _anios)
+              DropdownMenuItem(value: a, child: Text('$a')),
+          ],
+          onChanged: (v) => setState(() => _filtroAnio = v ?? 0),
+        ),
+      ),
+      SizedBox(
+        width: 190,
+        child: DropdownButtonFormField<int>(
+          initialValue: _filtroMes,
+          isDense: true,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Mes'),
+          items: [
+            const DropdownMenuItem(value: 0, child: Text('Todos')),
+            for (var i = 0; i < 12; i++)
+              DropdownMenuItem(value: i + 1, child: Text(_nombresMes[i])),
+          ],
+          onChanged: (v) => setState(() => _filtroMes = v ?? 0),
+        ),
+      ),
+      if (_filtroAnio != 0 || _filtroMes != 0)
+        TextButton.icon(
+          onPressed: () => setState(() {
+            _filtroAnio = 0;
+            _filtroMes = 0;
+          }),
+          icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
+          label: const Text('Quitar filtros'),
+        ),
+      Text(
+        '$cantidad ${cantidad == 1 ? 'liquidación' : 'liquidaciones'}',
+        style: const TextStyle(
+          color: AppColors.textoSecundario,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ],
+  );
+
+  List<Widget> _agrupadas(List<_Liq> lista) {
+    final out = <Widget>[];
+    int? anio;
+    for (final l in lista) {
+      if (l.anio != anio) {
+        anio = l.anio;
+        out.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 6, bottom: 10),
+            child: Semantics(
+              header: true,
+              child: Text(
+                '$anio',
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textoEtiqueta,
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+      out.add(_tarjeta(l));
+    }
+    return out;
+  }
+
+  Widget _tarjeta(_Liq l) {
+    final ocupado = _ocupadoId == l.id;
+    return Semantics(
+      container: true,
+      label:
+          'Liquidación de ${_nombresMes[l.mes - 1]} ${l.anio}${l.disponible ? '' : ', no disponible'}',
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.superficie,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.borde),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 46,
+                  height: 46,
+                  decoration: BoxDecoration(
+                    color: AppColors.teal.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.description_outlined,
+                    color: AppColors.tealTexto,
+                  ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${_nombresMes[l.mes - 1]} ${l.anio}',
+                        style: const TextStyle(
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.texto,
+                        ),
+                      ),
+                      Text(
+                        'Publicada el ${l.subida} · ${l.tamanoKb} KB',
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          color: AppColors.textoSecundario,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (!l.disponible)
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.alertaFondo,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.block, size: 15, color: AppColors.alerta),
+                        SizedBox(width: 4),
+                        Text(
+                          'No disponible',
+                          style: TextStyle(
+                            color: AppColors.alerta,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12.5,
                           ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'Revisa, previsualiza y descarga tus liquidaciones de sueldo mensuales.',
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: Color(0xFF64748B),
-                            ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                const Icon(
+                  Icons.verified_outlined,
+                  size: 16,
+                  color: AppColors.textoSecundario,
+                ),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    'Código de verificación: ${l.codigo}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textoEtiqueta,
+                    ),
+                  ),
+                ),
+                if (l.codigo != '—')
+                  IconButton(
+                    tooltip: 'Copiar código',
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.copy_outlined, size: 18),
+                    onPressed: () => _copiar(l.codigo),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                FilledButton.icon(
+                  onPressed: ocupado || !l.disponible
+                      ? null
+                      : () => _descargar(l),
+                  icon: ocupado
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
                           ),
-                          const SizedBox(height: 32),
-
-                          // Tarjeta perfil
-                          Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.all(20),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                                width: 1.2,
-                              ),
-                            ),
-                            child: Wrap(
-                              spacing: 32,
-                              runSpacing: 16,
-                              children: [
-                                _InfoPerfil(
-                                  icono: Icons.person_outline,
-                                  etiqueta: 'Trabajador',
-                                  valor: _nombre.isEmpty ? '—' : _nombre,
-                                ),
-                                _InfoPerfil(
-                                  icono: Icons.badge_outlined,
-                                  etiqueta: 'RUT',
-                                  valor: _rut.isEmpty ? '—' : _rut,
-                                ),
-                                _InfoPerfil(
-                                  icono: Icons.work_outline,
-                                  etiqueta: 'Cargo',
-                                  valor: _cargo.isEmpty ? '—' : _cargo,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 32),
-
-                          // Error de carga
-                          if (_error.isNotEmpty)
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(12),
-                              margin: const EdgeInsets.only(bottom: 16),
-                              decoration: BoxDecoration(
-                                color: Colors.red[50],
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: Colors.red[200]!),
-                              ),
-                              child: Text(
-                                _error,
-                                style: const TextStyle(color: Colors.red),
-                              ),
-                            ),
-
-                          // Encabezado tabla
-                          if (_liquidaciones.isNotEmpty) ...[
-                            Row(
-                              children: [
-                                const Text(
-                                  'Historial de Liquidaciones',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1E293B),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 4),
-                            const Text(
-                              'Ordenado del más reciente al más antiguo · Haz clic en Ver para previsualizar en el navegador',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Color(0xFF94A3B8),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            _construirFiltro(filtradas.length),
-                            const SizedBox(height: 16),
-
-                            // Encabezado columnas
-                            Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF001E42),
-                                borderRadius: BorderRadius.circular(8),
-                              ),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 12,
-                              ),
-                              child: const Row(
-                                children: [
-                                  Expanded(
-                                    flex: 2,
-                                    child: Text(
-                                      'Periodo',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: Text(
-                                      'Documento',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 1,
-                                    child: Text(
-                                      'Estado',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    flex: 2,
-                                    child: Text(
-                                      'Acciones',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 13,
-                                      ),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                          ],
-
-                          // Sin liquidaciones
-                          if (_liquidaciones.isEmpty)
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(32),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
-                              ),
-                              child: const Column(
-                                children: [
-                                  Icon(
-                                    Icons.inbox_outlined,
-                                    size: 48,
-                                    color: Color(0xFF94A3B8),
-                                  ),
-                                  SizedBox(height: 12),
-                                  Text(
-                                    'No tienes liquidaciones disponibles aun.',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      color: Color(0xFF64748B),
-                                    ),
-                                  ),
-                                  SizedBox(height: 4),
-                                  Text(
-                                    'El administrador debe subir tus liquidaciones.',
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      color: Color(0xFF94A3B8),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                          // Hay liquidaciones, pero ninguna del período filtrado
-                          if (_liquidaciones.isNotEmpty && filtradas.isEmpty)
-                            Container(
-                              width: double.infinity,
-                              padding: const EdgeInsets.all(24),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
-                              ),
-                              child: const Text(
-                                'No hay liquidaciones para el período seleccionado.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: Color(0xFF64748B),
-                                ),
-                              ),
-                            ),
-
-                          // Lista de liquidaciones
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemCount: filtradas.length,
-                            itemBuilder: (context, index) {
-                              final liq = filtradas[index];
-                              final bool esDescargando =
-                                  _descargandoId == liq['id'];
-                              final bool esPrevisualizando =
-                                  _previsualizandoId == liq['id'];
-
-                              // Estado disponible desde la BD (default true si no viene)
-                              final bool disponible =
-                                  liq['disponible'] != false;
-
-                              return Container(
-                                margin: const EdgeInsets.only(bottom: 8),
-                                decoration: BoxDecoration(
-                                  color: index % 2 == 0
-                                      ? Colors.white
-                                      : const Color(0xFFF8FAFC),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: const Color(0xFFE2E8F0),
-                                  ),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 14,
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      // Periodo MM/AAAA
-                                      Expanded(
-                                        flex: 2,
-                                        child: Row(
-                                          children: [
-                                            const Icon(
-                                              Icons.calendar_month_outlined,
-                                              size: 16,
-                                              color: Color(0xFF64748B),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Text(
-                                              liq['periodo'] ?? '—',
-                                              style: const TextStyle(
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w600,
-                                                color: Color(0xFF0F172A),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-
-                                      // Nombre documento
-                                      Expanded(
-                                        flex: 2,
-                                        child: Row(
-                                          children: [
-                                            const Icon(
-                                              Icons.picture_as_pdf,
-                                              size: 16,
-                                              color: Color(0xFFEF4444),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Expanded(
-                                              child: Text(
-                                                liq['nombre_archivo'] ?? '—',
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                  color: Color(0xFF475569),
-                                                ),
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-
-                                      // Estado
-                                      Expanded(
-                                        flex: 1,
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 4,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: disponible
-                                                ? const Color(0xFFECFDF5)
-                                                : const Color(0xFFF1F5F9),
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                          ),
-                                          child: Text(
-                                            disponible
-                                                ? 'Disponible'
-                                                : 'No disponible',
-                                            style: TextStyle(
-                                              fontSize: 11,
-                                              fontWeight: FontWeight.w600,
-                                              color: disponible
-                                                  ? const Color(0xFF059669)
-                                                  : const Color(0xFF94A3B8),
-                                            ),
-                                            textAlign: TextAlign.center,
-                                          ),
-                                        ),
-                                      ),
-
-                                      // Acciones
-                                      Expanded(
-                                        flex: 2,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            // Boton Ver
-                                            OutlinedButton.icon(
-                                              // Excepcion 1: deshabilitar si no disponible
-                                              onPressed:
-                                                  (!disponible ||
-                                                      esPrevisualizando)
-                                                  ? null
-                                                  : () => _previsualizarPDF(
-                                                      liq['id'],
-                                                      liq['nombre_archivo'],
-                                                      disponible,
-                                                    ),
-                                              icon: esPrevisualizando
-                                                  ? const SizedBox(
-                                                      width: 14,
-                                                      height: 14,
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                            strokeWidth: 2,
-                                                            color: Color(
-                                                              0xFF001E42,
-                                                            ),
-                                                          ),
-                                                    )
-                                                  : const Icon(
-                                                      Icons.visibility_outlined,
-                                                      size: 15,
-                                                    ),
-                                              label: Text(
-                                                esPrevisualizando
-                                                    ? '...'
-                                                    : 'Ver',
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                              style: OutlinedButton.styleFrom(
-                                                foregroundColor: disponible
-                                                    ? const Color(0xFF001E42)
-                                                    : const Color(0xFF94A3B8),
-                                                side: BorderSide(
-                                                  color: disponible
-                                                      ? const Color(0xFF001E42)
-                                                      : const Color(0xFFCBD5E1),
-                                                ),
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 8,
-                                                    ),
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(6),
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-
-                                            // Boton Descargar
-                                            ElevatedButton.icon(
-                                              // Excepcion 1: deshabilitar si no disponible
-                                              onPressed:
-                                                  (!disponible || esDescargando)
-                                                  ? null
-                                                  : () => _descargarPDF(
-                                                      liq['id'],
-                                                      liq['nombre_archivo'],
-                                                      disponible,
-                                                    ),
-                                              icon: esDescargando
-                                                  ? const SizedBox(
-                                                      width: 14,
-                                                      height: 14,
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                            strokeWidth: 2,
-                                                            color: Colors.white,
-                                                          ),
-                                                    )
-                                                  : const Icon(
-                                                      Icons
-                                                          .file_download_outlined,
-                                                      size: 15,
-                                                    ),
-                                              label: Text(
-                                                esDescargando
-                                                    ? '...'
-                                                    : 'Descargar',
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                ),
-                                              ),
-                                              style: ElevatedButton.styleFrom(
-                                                backgroundColor: disponible
-                                                    ? const Color(0xFF009A8D)
-                                                    : const Color(0xFF94A3B8),
-                                                foregroundColor: Colors.white,
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 12,
-                                                      vertical: 8,
-                                                    ),
-                                                elevation: 0,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(6),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                          const SizedBox(height: 40),
-                        ],
+                        )
+                      : const Icon(Icons.download_outlined),
+                  label: const Text('Descargar'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: ocupado || !l.disponible ? null : () => _ver(l),
+                  icon: const Icon(Icons.visibility_outlined),
+                  label: const Text('Ver'),
+                ),
+                TextButton.icon(
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => MiDesgloseLiquidacionScreen(
+                        mesInicial: l.mes,
+                        anioInicial: l.anio,
                       ),
                     ),
                   ),
-                );
-              },
-            ),
-    );
-  }
-}
-
-// ── Widgets auxiliares ────────────────────────────────────────
-class _InfoPerfil extends StatelessWidget {
-  final IconData icono;
-  final String etiqueta;
-  final String valor;
-
-  const _InfoPerfil({
-    required this.icono,
-    required this.etiqueta,
-    required this.valor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icono, size: 20, color: const Color(0xFF94A3B8)),
-        const SizedBox(width: 8),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              etiqueta,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
-            ),
-            Text(
-              valor,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF1E293B),
-              ),
+                  icon: const Icon(Icons.receipt_long_outlined),
+                  label: const Text('Ver desglose'),
+                ),
+              ],
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

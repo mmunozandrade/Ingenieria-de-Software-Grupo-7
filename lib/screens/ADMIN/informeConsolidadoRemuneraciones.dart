@@ -3,6 +3,7 @@ import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -69,9 +70,9 @@ class _InformeConsolidadoRemuneracionesScreenState
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Informe Consolidado de Remuneraciones',
@@ -91,13 +92,16 @@ class _InformeConsolidadoRemuneracionesScreenState
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Una fila por cada trabajador activo del período, con el total general de la empresa al final.',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -107,7 +111,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +212,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                               : const Icon(Icons.summarize_outlined, size: 18),
                           label: const Text('Generar Informe'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -227,7 +231,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -238,7 +242,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -254,7 +258,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                             f['rut'] ?? '',
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -268,7 +272,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                                       'Costo Trabajador',
                                       style: TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                     ),
                                     Text(
@@ -289,7 +293,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                                       'Costo Empleador',
                                       style: TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                     ),
                                     Text(
@@ -297,7 +301,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                                       style: const TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
-                                        color: Color(0xFF1D4ED8),
+                                        color: AppColors.info,
                                       ),
                                     ),
                                   ],
@@ -311,7 +315,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                                       'Diferencia',
                                       style: TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                     ),
                                     Text(
@@ -319,7 +323,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                                       style: const TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
-                                        color: Color(0xFF059669),
+                                        color: AppColors.exito,
                                       ),
                                     ),
                                   ],
@@ -336,7 +340,7 @@ class _InformeConsolidadoRemuneracionesScreenState
                     width: double.infinity,
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFECFDF5),
+                      color: AppColors.exitoFondo,
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: const Color(0xFFA7F3D0)),
                     ),

@@ -3,6 +3,7 @@ import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -62,23 +63,23 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
   Color _colorTipo(String tipo) {
     switch (tipo) {
       case 'Sueldo bajo el mínimo legal':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       case 'Descuentos superan el total imponible':
         return const Color(0xFFD97706);
       case 'Horas extra sin aprobación':
         return const Color(0xFF7C3AED);
       case 'Concepto sin clasificación':
-        return const Color(0xFF64748B);
+        return AppColors.textoSecundario;
       case 'Movilización/Colación sin confirmar':
         return const Color(0xFFEA580C);
       case 'IMM sin cargar':
-        return const Color(0xFFB91C1C);
+        return AppColors.error;
       case 'UTM sin cargar':
-        return const Color(0xFFB91C1C);
+        return AppColors.error;
       case 'UF sin cargar':
-        return const Color(0xFFB91C1C);
+        return AppColors.error;
       default:
-        return const Color(0xFF475569);
+        return AppColors.textoSecundario;
     }
   }
 
@@ -109,9 +110,9 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Alertas Pre-Cierre',
@@ -147,13 +148,16 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Detecta sueldos bajo el mínimo, descuentos excesivos, horas extra sin aprobar y conceptos sin clasificar',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 24),
 
@@ -163,7 +167,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -270,7 +274,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                                     ),
                               label: const Text('Revisar Inconsistencias'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -289,7 +293,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFECFDF5),
+                            color: AppColors.exitoFondo,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(color: const Color(0xFFA7F3D0)),
                           ),
@@ -297,7 +301,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                             children: [
                               Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF059669),
+                                color: AppColors.exito,
                                 size: 28,
                               ),
                               SizedBox(width: 12),
@@ -307,7 +311,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF059669),
+                                    color: AppColors.exito,
                                   ),
                                 ),
                               ),
@@ -320,7 +324,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                           style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -390,7 +394,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                                         a['detalle'],
                                         style: const TextStyle(
                                           fontSize: 12,
-                                          color: Color(0xFF475569),
+                                          color: AppColors.textoSecundario,
                                         ),
                                       ),
                                       const SizedBox(height: 4),
@@ -398,7 +402,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
                                         '→ ${a['accion_correctiva']}',
                                         style: const TextStyle(
                                           fontSize: 12,
-                                          color: Color(0xFF1D4ED8),
+                                          color: AppColors.info,
                                           fontStyle: FontStyle.italic,
                                         ),
                                       ),

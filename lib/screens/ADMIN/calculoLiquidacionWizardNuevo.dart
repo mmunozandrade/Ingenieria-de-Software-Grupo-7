@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'calculoLiquidacionTotalNuevo.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -44,24 +45,24 @@ class _CalculoLiquidacionWizardNuevoScreenState
     _DefPaso(
       'Registrar Descuentos',
       Icons.remove_circle_outline,
-      Color(0xFFDC2626),
+      AppColors.error,
     ),
     _DefPaso(
       'Licencias Médicas',
       Icons.medical_services_outlined,
-      Color(0xFF64748B),
+      AppColors.textoSecundario,
     ),
-    _DefPaso('Horas Extras', Icons.access_time, Color(0xFF1D4ED8)),
+    _DefPaso('Horas Extras', Icons.access_time, AppColors.info),
     _DefPaso(
       'Registrar Bonos Imponibles',
       Icons.add_circle_outline,
-      Color(0xFF059669),
+      AppColors.exito,
     ),
-    _DefPaso('Total Haberes', Icons.functions, Color(0xFF1D4ED8)),
+    _DefPaso('Total Haberes', Icons.functions, AppColors.info),
     _DefPaso(
       'Total Imponible, AFP/Salud, AFC',
       Icons.calculate_outlined,
-      Color(0xFF1D4ED8),
+      AppColors.info,
     ),
     _DefPaso(
       'Seguro de Cesantía, AFP/Salud y Total Tributable',
@@ -77,14 +78,14 @@ class _CalculoLiquidacionWizardNuevoScreenState
     _DefPaso(
       'Desglose de Liquidación',
       Icons.summarize_outlined,
-      Color(0xFF059669),
+      AppColors.exito,
     ),
     _DefPaso(
       'RESUMEN COTIZACIONES PREVISIONALES + IMPUESTOS PARA PAGAR ',
       Icons.account_balance_outlined,
-      Color(0xFF001E42),
+      AppColors.navy,
     ),
-    _DefPaso('Cerrar Liquidación', Icons.lock_outline, Color(0xFF001E42)),
+    _DefPaso('Cerrar Liquidación', Icons.lock_outline, AppColors.navy),
   ];
 
   @override
@@ -173,7 +174,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Entendido'),
@@ -243,7 +244,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
               setState(() => _pasoActual = pasoValido);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Continuar donde quedé'),
@@ -418,9 +419,9 @@ class _CalculoLiquidacionWizardNuevoScreenState
     final personaId = _empleadoSeleccionado?['id_empleado'] as int?;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cálculo de Liquidación Total',
@@ -458,13 +459,16 @@ class _CalculoLiquidacionWizardNuevoScreenState
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Elige el trabajador y el período una sola vez, y avanza paso a paso hasta el cierre',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 20),
 
@@ -475,7 +479,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -518,9 +522,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                             Container(
                               margin: const EdgeInsets.only(top: 6),
                               decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               constraints: const BoxConstraints(maxHeight: 200),
@@ -547,14 +549,14 @@ class _CalculoLiquidacionWizardNuevoScreenState
                               margin: const EdgeInsets.only(top: 8),
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: AppColors.infoFondo,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
                                 'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.info,
                                 ),
                               ),
                             ),
@@ -641,7 +643,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                         width: double.infinity,
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFFBEB),
+                          color: AppColors.alertaFondo,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: const Color(0xFFFDE68A)),
                         ),
@@ -658,7 +660,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                         width: double.infinity,
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFECFDF5),
+                          color: AppColors.exitoFondo,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: const Color(0xFFA7F3D0)),
                         ),
@@ -669,7 +671,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                               children: [
                                 Icon(
                                   Icons.check_circle,
-                                  color: Color(0xFF059669),
+                                  color: AppColors.exito,
                                   size: 28,
                                 ),
                                 SizedBox(width: 12),
@@ -679,7 +681,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF059669),
+                                      color: AppColors.exito,
                                     ),
                                   ),
                                 ),
@@ -696,9 +698,9 @@ class _CalculoLiquidacionWizardNuevoScreenState
                                 ),
                                 label: const Text('Buscar Otro Trabajador'),
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: const Color(0xFF059669),
+                                  foregroundColor: AppColors.exito,
                                   side: const BorderSide(
-                                    color: Color(0xFF059669),
+                                    color: AppColors.exito,
                                   ),
                                 ),
                               ),
@@ -715,7 +717,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -734,7 +736,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
                         child: LinearProgressIndicator(
                           value: (_pasoActual + 1) / _pasos.length,
                           minHeight: 6,
-                          backgroundColor: const Color(0xFFE2E8F0),
+                          backgroundColor: AppColors.borde,
                           valueColor: AlwaysStoppedAnimation<Color>(
                             _pasos[_pasoActual].color,
                           ),

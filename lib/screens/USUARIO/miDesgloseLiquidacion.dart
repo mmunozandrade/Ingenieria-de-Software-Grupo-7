@@ -1,14 +1,43 @@
+import 'dart:async';
 import 'dart:convert';
+
+import 'package:aconcagua/auth/session_service.dart';
 import 'package:aconcagua/config.dart';
+import 'package:aconcagua/screens/ADMIN/desgloseLiquidacionWidget.dart';
+import 'package:aconcagua/theme/app_colors.dart';
+import 'package:aconcagua/widgets/indicadores.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../../auth/session_service.dart';
-import '../ADMIN/desgloseLiquidacionWidget.dart';
 
 const String _apiUrl = apiBaseUrl;
 
+const List<String> _meses = [
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
+];
+
+/// "Mi desglose de sueldo": detalle de haberes y descuentos de una liquidación.
+/// Muestra primero lo importante (líquido a pagar, total de haberes y de
+/// descuentos) y debajo el detalle concepto por concepto, con el ícono ⓘ que
+/// explica cada uno.
 class MiDesgloseLiquidacionScreen extends StatefulWidget {
-  const MiDesgloseLiquidacionScreen({super.key});
+  final int? mesInicial;
+  final int? anioInicial;
+  const MiDesgloseLiquidacionScreen({
+    super.key,
+    this.mesInicial,
+    this.anioInicial,
+  });
 
   @override
   State<MiDesgloseLiquidacionScreen> createState() =>
@@ -17,10 +46,10 @@ class MiDesgloseLiquidacionScreen extends StatefulWidget {
 
 class _MiDesgloseLiquidacionScreenState
     extends State<MiDesgloseLiquidacionScreen> {
-  int _mesSeleccionado = DateTime.now().month;
-  int _anioSeleccionado = DateTime.now().year;
+  late int _mes = widget.mesInicial ?? DateTime.now().month;
+  late int _anio = widget.anioInicial ?? DateTime.now().year;
 
-  bool _cargando = false;
+  bool _cargando = true;
   String _error = '';
   Map<String, dynamic>? _resultado;
 
@@ -36,196 +65,234 @@ class _MiDesgloseLiquidacionScreenState
       _error = '';
       _resultado = null;
     });
-
-    final periodo =
-        '${_mesSeleccionado.toString().padLeft(2, '0')}/$_anioSeleccionado';
-
+    final periodo = '${_mes.toString().padLeft(2, '0')}/$_anio';
     try {
       final token = await SessionService.obtenerToken();
-      final response = await http.get(
-        Uri.parse(
-          '$_apiUrl/mi-desglose-liquidacion?periodo=${Uri.encodeComponent(periodo)}',
-        ),
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-      final data = jsonDecode(response.body);
+      final r = await http
+          .get(
+            Uri.parse(
+              '$_apiUrl/mi-desglose-liquidacion?periodo=${Uri.encodeComponent(periodo)}',
+            ),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 20));
+      final data = jsonDecode(r.body);
+      if (!mounted) return;
       if (data['success'] == true) {
         setState(() => _resultado = data);
       } else {
         setState(
-          () => _error = data['mensaje'] ?? 'No hay datos para este período',
+          () => _error = (data['mensaje'] ?? 'No hay datos para este período')
+              .toString(),
         );
       }
+    } on TimeoutException {
+      if (mounted) {
+        setState(() => _error = 'El servidor tardó demasiado en responder.');
+      }
     } catch (_) {
-      setState(() => _error = 'No se pudo conectar al servidor');
+      if (mounted) setState(() => _error = 'No se pudo conectar al servidor.');
     } finally {
-      setState(() => _cargando = false);
+      if (mounted) setState(() => _cargando = false);
     }
+  }
+
+  void _moverMes(int delta) {
+    final d = DateTime(_anio, _mes + delta);
+    setState(() {
+      _mes = d.month;
+      _anio = d.year;
+    });
+    _consultar();
+  }
+
+  /// No hay liquidaciones de meses que aún no llegan: se bloquea la flecha
+  /// "mes siguiente" cuando ya se está en el mes actual (o después).
+  bool get _esFuturo {
+    final h = DateTime.now();
+    return !DateTime(_anio, _mes).isBefore(DateTime(h.year, h.month));
   }
 
   @override
   Widget build(BuildContext context) {
     final anioActual = DateTime.now().year;
     final anios = List<int>.generate(11, (i) => anioActual - i);
+    if (!anios.contains(_anio)) anios.add(_anio);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF009A8D),
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
-          'Mi Desglose de Sueldo',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          'Mi desglose de sueldo',
+          style: TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final ancho = constraints.maxWidth;
-          final bool esEscritorio = ancho >= 1280;
-          final bool esTablet = ancho >= 768 && ancho < 1280;
-          final double paddingHorizontal = esEscritorio
-              ? 40
-              : (esTablet ? 28 : 24);
-          final double maxWidthContenido = esEscritorio
-              ? 900
-              : (esTablet ? 720 : double.infinity);
-
-          return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: paddingHorizontal,
-              vertical: 24,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxWidthContenido),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 860),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              // Selector de periodo: flechas + mes + año
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: AppColors.superficie,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppColors.borde),
+                ),
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 10,
+                  runSpacing: 8,
                   children: [
-                    const Text(
-                      'Mi Desglose de Sueldo',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
-                      ),
+                    IconButton.outlined(
+                      tooltip: 'Mes anterior',
+                      onPressed: _cargando ? null : () => _moverMes(-1),
+                      icon: const Icon(Icons.chevron_left),
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Toca el ícono ⓘ junto a cada concepto para ver qué significa',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
-                    ),
-                    const SizedBox(height: 20),
-
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: DropdownButtonFormField<int>(
-                              initialValue: _mesSeleccionado,
-                              decoration: InputDecoration(
-                                labelText: 'Mes',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              items: List.generate(12, (i) => i + 1)
-                                  .map(
-                                    (m) => DropdownMenuItem(
-                                      value: m,
-                                      child: Text(m.toString().padLeft(2, '0')),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (v) => setState(
-                                () => _mesSeleccionado = v ?? _mesSeleccionado,
-                              ),
+                    SizedBox(
+                      width: 170,
+                      child: DropdownButtonFormField<int>(
+                        initialValue: _mes,
+                        isDense: true,
+                        isExpanded: true,
+                        decoration: const InputDecoration(labelText: 'Mes'),
+                        items: [
+                          for (var i = 0; i < 12; i++)
+                            DropdownMenuItem(
+                              value: i + 1,
+                              child: Text(_meses[i]),
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: DropdownButtonFormField<int>(
-                              initialValue: _anioSeleccionado,
-                              decoration: InputDecoration(
-                                labelText: 'Año',
-                                border: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                              ),
-                              items: anios
-                                  .map(
-                                    (a) => DropdownMenuItem(
-                                      value: a,
-                                      child: Text('$a'),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (v) => setState(
-                                () =>
-                                    _anioSeleccionado = v ?? _anioSeleccionado,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          ElevatedButton(
-                            onPressed: _cargando ? null : _consultar,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF009A8D),
-                              foregroundColor: Colors.white,
-                            ),
-                            child: _cargando
-                                ? const SizedBox(
-                                    height: 16,
-                                    width: 16,
-                                    child: CircularProgressIndicator(
-                                      color: Colors.white,
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : const Icon(Icons.search),
-                          ),
                         ],
+                        onChanged: (v) {
+                          setState(() => _mes = v ?? _mes);
+                          _consultar();
+                        },
                       ),
                     ),
-                    const SizedBox(height: 20),
-
-                    if (_error.isNotEmpty)
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.red[50],
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.red[200]!),
-                        ),
-                        child: Text(
-                          _error,
-                          style: const TextStyle(
-                            color: Colors.red,
-                            fontSize: 13,
-                          ),
-                        ),
+                    SizedBox(
+                      width: 120,
+                      child: DropdownButtonFormField<int>(
+                        initialValue: _anio,
+                        isDense: true,
+                        isExpanded: true,
+                        decoration: const InputDecoration(labelText: 'Año'),
+                        items: [
+                          for (final a in anios)
+                            DropdownMenuItem(value: a, child: Text('$a')),
+                        ],
+                        onChanged: (v) {
+                          setState(() => _anio = v ?? _anio);
+                          _consultar();
+                        },
                       ),
-
-                    if (_resultado != null)
-                      TarjetaDesgloseLiquidacion(resultado: _resultado!),
-                    const SizedBox(height: 30),
+                    ),
+                    IconButton.outlined(
+                      tooltip: 'Mes siguiente',
+                      onPressed: _cargando || _esFuturo
+                          ? null
+                          : () => _moverMes(1),
+                      icon: const Icon(Icons.chevron_right),
+                    ),
                   ],
                 ),
               ),
-            ),
-          );
-        },
+              const SizedBox(height: 16),
+              if (_cargando)
+                const Padding(
+                  padding: EdgeInsets.all(48),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              else if (_error.isNotEmpty)
+                _sinDatos()
+              else if (_resultado != null) ...[
+                _resumen(_resultado!),
+                const SizedBox(height: 16),
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    'Toca el ícono ⓘ junto a cada concepto para ver qué significa y cómo se calculó.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textoSecundario,
+                    ),
+                  ),
+                ),
+                TarjetaDesgloseLiquidacion(resultado: _resultado!),
+              ],
+            ],
+          ),
+        ),
       ),
+    );
+  }
+
+  Widget _sinDatos() => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 32),
+    child: Column(
+      children: [
+        const Icon(
+          Icons.receipt_long_outlined,
+          size: 52,
+          color: AppColors.placeholder,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'No hay desglose para ${_meses[_mes - 1]} $_anio',
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: AppColors.texto,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _error,
+          textAlign: TextAlign.center,
+          style: const TextStyle(color: AppColors.textoSecundario),
+        ),
+        const SizedBox(height: 14),
+        OutlinedButton.icon(
+          onPressed: _consultar,
+          icon: const Icon(Icons.refresh),
+          label: const Text('Reintentar'),
+        ),
+      ],
+    ),
+  );
+
+  int _num(dynamic v) => v is num ? v.round() : (int.tryParse('$v') ?? 0);
+
+  Widget _resumen(Map<String, dynamic> r) {
+    final haberes = _num(r['total_haberes']);
+    final descuentos = _num(r['total_descuentos']);
+    final liquido = _num(r['liquido_a_pagar']);
+    return FilaIndicadores(
+      hijos: [
+        TarjetaIndicador(
+          valor: '\$${formatearMiles(liquido)}',
+          etiqueta: 'Líquido a pagar',
+          detalle: '${_meses[_mes - 1]} $_anio',
+          icono: Icons.payments_outlined,
+          color: AppColors.exito,
+        ),
+        TarjetaIndicador(
+          valor: '\$${formatearMiles(haberes)}',
+          etiqueta: 'Total haberes',
+          detalle: 'lo que se te paga',
+          icono: Icons.add_circle_outline,
+          color: AppColors.info,
+        ),
+        TarjetaIndicador(
+          valor: '\$${formatearMiles(descuentos)}',
+          etiqueta: 'Total descuentos',
+          detalle: 'previsión, salud, impuestos',
+          icono: Icons.remove_circle_outline,
+          color: AppColors.alerta,
+        ),
+      ],
     );
   }
 }

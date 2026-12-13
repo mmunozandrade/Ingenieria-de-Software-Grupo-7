@@ -1,557 +1,448 @@
-import 'package:flutter/material.dart';
-import 'calculoLiquidacionWizardNuevo.dart';
-import 'liquidacionHonorario.dart';
-import 'informeRemuneraciones.dart';
-import 'informeConsolidadoRemuneraciones.dart';
-import 'informeConsolidadoCostos.dart';
-import 'cargaArchivos.dart';
-import 'alertasPreCierre.dart';
+import 'dart:async';
+import 'dart:convert';
 
-/// Pantalla "libro" de Liquidaciones — punto de entrada unico a los
-/// 2 flujos de calculo (planilla e honorarios), la descarga de
-/// informes, la carga masiva de archivos y las alertas pre-cierre.
-/// Mismo formato de tarjetas grandes y centrado que Parametros del
-/// Sistema, para mantener consistencia visual en toda la app.
-class LiquidacionesScreen extends StatelessWidget {
+import 'package:aconcagua/auth/session_service.dart';
+import 'package:aconcagua/config.dart';
+import 'package:aconcagua/screens/ADMIN/alertasPreCierre.dart';
+import 'package:aconcagua/screens/ADMIN/calculoLiquidacionWizardNuevo.dart';
+import 'package:aconcagua/screens/ADMIN/cargaArchivos.dart';
+import 'package:aconcagua/screens/ADMIN/informeConsolidadoCostos.dart';
+import 'package:aconcagua/screens/ADMIN/informeConsolidadoRemuneraciones.dart';
+import 'package:aconcagua/screens/ADMIN/informeRemuneraciones.dart';
+import 'package:aconcagua/screens/ADMIN/liquidacionHonorario.dart';
+import 'package:aconcagua/theme/app_colors.dart';
+import 'package:aconcagua/widgets/indicadores.dart';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+const String _apiUrl = apiBaseUrl;
+
+const List<String> _meses = [
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
+];
+
+/// Liquidaciones: el recorrido mensual de RR. HH. en 4 pasos.
+///
+/// 1) Revisar las alertas del periodo → 2) Calcular (planilla u honorarios; el
+/// asistente termina en el cierre) → 3) Generar los informes → 4) Publicar los
+/// archivos. Arriba se ve el estado del periodo (alertas pendientes) para saber
+/// si se puede cerrar.
+class LiquidacionesScreen extends StatefulWidget {
   const LiquidacionesScreen({super.key});
+
+  @override
+  State<LiquidacionesScreen> createState() => _LiquidacionesScreenState();
+}
+
+class _LiquidacionesScreenState extends State<LiquidacionesScreen> {
+  DateTime _periodo = DateTime(DateTime.now().year, DateTime.now().month);
+  bool _cargandoAlertas = true;
+  int? _alertas; // null = no se pudo leer
+
+  @override
+  void initState() {
+    super.initState();
+    _cargarAlertas();
+  }
+
+  Future<void> _cargarAlertas() async {
+    setState(() {
+      _cargandoAlertas = true;
+      _alertas = null;
+    });
+    final periodo =
+        '${_periodo.month.toString().padLeft(2, '0')}/${_periodo.year}';
+    try {
+      final token = await SessionService.obtenerToken();
+      final r = await http
+          .get(
+            Uri.parse(
+              '$_apiUrl/admin/alertas-pre-cierre?periodo=${Uri.encodeComponent(periodo)}',
+            ),
+            headers: {'Authorization': 'Bearer $token'},
+          )
+          .timeout(const Duration(seconds: 25));
+      final data = jsonDecode(r.body);
+      if (!mounted) return;
+      setState(() {
+        _alertas = data['success'] == true
+            ? ((data['total_alertas'] ??
+                          (data['alertas'] as List?)?.length ??
+                          0)
+                      as num)
+                  .toInt()
+            : null;
+      });
+    } on TimeoutException {
+      // sin dato: se muestra "no disponible"
+    } catch (_) {
+      // sin dato
+    } finally {
+      if (mounted) setState(() => _cargandoAlertas = false);
+    }
+  }
+
+  void _moverMes(int delta) {
+    setState(() => _periodo = DateTime(_periodo.year, _periodo.month + delta));
+    _cargarAlertas();
+  }
+
+  void _abrir(Widget pantalla) => Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => pantalla),
+  ).then((_) => _cargarAlertas());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Liquidaciones',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final ancho = constraints.maxWidth;
-          final bool esEscritorio = ancho >= 1280;
-          final bool esTablet = ancho >= 768 && ancho < 1280;
-          final double maxWidthContenido = esEscritorio
-              ? 1180
-              : double.infinity;
-          final double paddingHorizontal = esEscritorio
-              ? 40
-              : (esTablet ? 28 : 16);
-          final bool dosColumnas = ancho >= 768;
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1000),
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              _estadoPeriodo(),
+              const SizedBox(height: 22),
+              _paso(
+                1,
+                'Revisa las alertas',
+                'Detecta trabajadores sin liquidación calculada, montos inusuales y otras inconsistencias antes de cerrar.',
+                [
+                  _TarjetaAccion(
+                    icono: Icons.fact_check_outlined,
+                    titulo: 'Alertas pre-cierre',
+                    descripcion:
+                        'Validaciones del periodo con la acción correctiva sugerida.',
+                    etiqueta: _etiquetaAlertas(),
+                    onTap: () => _abrir(const AlertasPreCierreScreen()),
+                  ),
+                ],
+              ),
+              _paso(
+                2,
+                'Calcula las liquidaciones',
+                'Elige según el tipo de contrato. El asistente guía el registro paso a paso y termina en el cierre del periodo.',
+                [
+                  _TarjetaAccion(
+                    icono: Icons.calculate_outlined,
+                    titulo: 'Liquidación de planilla',
+                    descripcion:
+                        'Contrato Indefinido, Plazo Fijo o Por Obra: registro completo paso a paso hasta el cierre.',
+                    onTap: () =>
+                        _abrir(const CalculoLiquidacionWizardNuevoScreen()),
+                  ),
+                  _TarjetaAccion(
+                    icono: Icons.receipt_outlined,
+                    titulo: 'Liquidación de honorarios',
+                    descripcion:
+                        'Contrato Honorario (boleta): honorario bruto menos la retención de impuesto.',
+                    onTap: () => _abrir(const LiquidacionHonorarioScreen()),
+                  ),
+                ],
+              ),
+              _paso(
+                3,
+                'Genera los informes',
+                'Exporta lo que necesitas para contabilidad y gerencia.',
+                [
+                  _TarjetaAccion(
+                    icono: Icons.description_outlined,
+                    titulo: 'Informe de remuneraciones',
+                    descripcion: 'Por trabajador y periodo (Excel o PDF).',
+                    onTap: () => _abrir(const InformeRemuneracionesScreen()),
+                  ),
+                  _TarjetaAccion(
+                    icono: Icons.groups_outlined,
+                    titulo: 'Consolidado de remuneraciones',
+                    descripcion:
+                        'Costo trabajador vs. costo empleador de todos, con el total del periodo.',
+                    onTap: () =>
+                        _abrir(const InformeConsolidadoRemuneracionesScreen()),
+                  ),
+                  _TarjetaAccion(
+                    icono: Icons.account_balance_outlined,
+                    titulo: 'Consolidado de costos',
+                    descripcion: 'Costo total del empleador del periodo.',
+                    onTap: () => _abrir(const InformeConsolidadoCostosScreen()),
+                  ),
+                ],
+              ),
+              _paso(
+                4,
+                'Publica los archivos',
+                'Sube las liquidaciones para que cada trabajador las vea en "Mis liquidaciones".',
+                [
+                  _TarjetaAccion(
+                    icono: Icons.upload_file_outlined,
+                    titulo: 'Carga de archivos',
+                    descripcion:
+                        'Importar liquidaciones masivamente (PDF o Excel).',
+                    onTap: () => _abrir(const CargaMasivaArchivosPage()),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
-          return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: paddingHorizontal,
-              vertical: 28,
-            ),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxWidthContenido),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // ── 1. Alertas Pre-Cierre (primero) ─────────
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      margin: const EdgeInsets.only(bottom: 24),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFEF2F2),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFFECACA)),
-                      ),
-                      child: const Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.warning_amber_outlined,
-                            color: Color(0xFFDC2626),
-                            size: 24,
-                          ),
-                          SizedBox(width: 14),
-                          Expanded(
-                            child: Text(
-                              'Antes de cerrar el período, revisa las alertas pendientes: trabajadores sin liquidación calculada, '
-                              'montos inusuales u otras validaciones que requieran tu atención.',
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                color: Color(0xFF991B1B),
-                                height: 1.5,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+  String? _etiquetaAlertas() {
+    if (_cargandoAlertas) return null;
+    if (_alertas == null) return 'No disponible';
+    return _alertas == 0 ? 'Sin alertas' : '$_alertas por revisar';
+  }
 
-                    _TarjetaLiquidacion(
-                      icono: Icons.warning_amber_outlined,
-                      color: const Color(0xFFDC2626),
-                      titulo: 'Alertas Pre-Cierre',
-                      descripcion:
-                          'Revisión previa al cierre mensual de todas las liquidaciones del período.',
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AlertasPreCierreScreen(),
-                        ),
-                      ),
-                      ancho: true,
-                    ),
-
-                    const SizedBox(height: 28),
-
-                    // ── 2. Iniciar el calculo de liquidaciones ──
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      margin: const EdgeInsets.only(bottom: 24),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
-                      ),
-                      child: const Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.info_outline,
-                            color: Color(0xFF1D4ED8),
-                            size: 24,
-                          ),
-                          SizedBox(width: 14),
-                          Expanded(
-                            child: Text(
-                              'A continuación puedes iniciar el proceso de cálculo de liquidaciones para los trabajadores. '
-                              'Si seleccionas la opción de la derecha, corresponde a la liquidación para trabajadores con '
-                              'contrato Indefinido, Plazo Fijo o Por Obra. Si eliges la opción de la izquierda, se calculará '
-                              'la liquidación para los trabajadores con contrato Honorario.',
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                color: Color(0xFF1E40AF),
-                                height: 1.5,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    // Las 2 tarjetas de calculo, mas al centro y
-                    // mas separadas entre si que el resto de la grilla.
-                    Center(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: esEscritorio ? 760 : 520,
-                        ),
-                        child: dosColumnas
-                            ? Row(
-                                children: [
-                                  Expanded(
-                                    child: _TarjetaLiquidacion(
-                                      icono: Icons.receipt_outlined,
-                                      color: const Color(0xFFF59E0B),
-                                      titulo: 'Liquidación Honorarios',
-                                      descripcion:
-                                          'Trabajadores con contrato Honorario (boleta): honorario bruto menos retención de impuesto.',
-                                      onTap: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              const LiquidacionHonorarioScreen(),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 36),
-                                  Expanded(
-                                    child: _TarjetaLiquidacion(
-                                      icono: Icons.playlist_add_check,
-                                      color: const Color(0xFF1D4ED8),
-                                      titulo: 'Cálculo de Liquidación Total',
-                                      descripcion:
-                                          'Trabajadores con contrato Indefinido, Plazo Fijo o Por Obra: registro completo paso a paso.',
-                                      onTap: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              const CalculoLiquidacionWizardNuevoScreen(),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Column(
-                                children: [
-                                  _TarjetaLiquidacion(
-                                    icono: Icons.receipt_outlined,
-                                    color: const Color(0xFFF59E0B),
-                                    titulo: 'Liquidación Honorarios',
-                                    descripcion:
-                                        'Trabajadores con contrato Honorario (boleta): honorario bruto menos retención de impuesto.',
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            const LiquidacionHonorarioScreen(),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
-                                  _TarjetaLiquidacion(
-                                    icono: Icons.playlist_add_check,
-                                    color: const Color(0xFF1D4ED8),
-                                    titulo: 'Cálculo de Liquidación Total',
-                                    descripcion:
-                                        'Trabajadores con contrato Indefinido, Plazo Fijo o Por Obra: registro completo paso a paso.',
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            const CalculoLiquidacionWizardNuevoScreen(),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 28),
-
-                    // ── 3. Informe de Remuneraciones ────────────
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      margin: const EdgeInsets.only(bottom: 24),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
-                      ),
-                      child: const Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.info_outline,
-                            color: Color(0xFF1D4ED8),
-                            size: 24,
-                          ),
-                          SizedBox(width: 14),
-                          Expanded(
-                            child: Text(
-                              'Una vez realizadas todas las liquidaciones correspondientes, puedes descargar los PDF o Excel a continuación.',
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                color: Color(0xFF1E40AF),
-                                height: 1.5,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Center(
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: esEscritorio ? 1120 : 520,
-                        ),
-                        child: dosColumnas
-                            ? Row(
-                                children: [
-                                  Expanded(
-                                    child: _TarjetaLiquidacion(
-                                      icono: Icons.description_outlined,
-                                      color: const Color(0xFF64748B),
-                                      titulo: 'Informe de Remuneraciones',
-                                      descripcion:
-                                          'Generar y exportar el informe por trabajador y período (Excel / PDF).',
-                                      onTap: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              const InformeRemuneracionesScreen(),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 28),
-                                  Expanded(
-                                    child: _TarjetaLiquidacion(
-                                      icono: Icons.summarize_outlined,
-                                      color: const Color(0xFF059669),
-                                      titulo:
-                                          'Informe Consolidado de Remuneraciones',
-                                      descripcion:
-                                          'Costo trabajador vs. costo empleador de todos los trabajadores, con el total general del período.',
-                                      onTap: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              const InformeConsolidadoRemuneracionesScreen(),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 28),
-                                  Expanded(
-                                    child: _TarjetaLiquidacion(
-                                      icono: Icons.account_balance_outlined,
-                                      color: const Color(0xFF7C3AED),
-                                      titulo: 'Informe Consolidado de Costos',
-                                      descripcion:
-                                          'Costo total para el empleador, sueldos base, bonos, descuentos previsionales e impuesto único, sumados de toda la clínica.',
-                                      onTap: () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              const InformeConsolidadoCostosScreen(),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : Column(
-                                children: [
-                                  _TarjetaLiquidacion(
-                                    icono: Icons.description_outlined,
-                                    color: const Color(0xFF64748B),
-                                    titulo: 'Informe de Remuneraciones',
-                                    descripcion:
-                                        'Generar y exportar el informe por trabajador y período (Excel / PDF).',
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            const InformeRemuneracionesScreen(),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
-                                  _TarjetaLiquidacion(
-                                    icono: Icons.summarize_outlined,
-                                    color: const Color(0xFF059669),
-                                    titulo:
-                                        'Informe Consolidado de Remuneraciones',
-                                    descripcion:
-                                        'Costo trabajador vs. costo empleador de todos los trabajadores, con el total general del período.',
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            const InformeConsolidadoRemuneracionesScreen(),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 24),
-                                  _TarjetaLiquidacion(
-                                    icono: Icons.account_balance_outlined,
-                                    color: const Color(0xFF7C3AED),
-                                    titulo: 'Informe Consolidado de Costos',
-                                    descripcion:
-                                        'Costo total para el empleador, sueldos base, bonos, descuentos previsionales e impuesto único, sumados de toda la clínica.',
-                                    onTap: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) =>
-                                            const InformeConsolidadoCostosScreen(),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 28),
-
-                    // ── 4. Carga de Archivos (ultimo) ───────────
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      margin: const EdgeInsets.only(bottom: 24),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
-                      ),
-                      child: const Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            Icons.info_outline,
-                            color: Color(0xFF1D4ED8),
-                            size: 24,
-                          ),
-                          SizedBox(width: 14),
-                          Expanded(
-                            child: Text(
-                              'En este apartado puedes subir de forma masiva las liquidaciones ya generadas de los trabajadores, '
-                              'en formato PDF o Excel, para dejarlas disponibles en el sistema.',
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                color: Color(0xFF1E40AF),
-                                height: 1.5,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    _TarjetaLiquidacion(
-                      icono: Icons.upload_file_outlined,
-                      color: const Color(0xFF0D9488),
-                      titulo: 'Carga de Archivos',
-                      descripcion:
-                          'Importar liquidaciones masivamente (PDF o Excel).',
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CargaMasivaArchivosPage(),
-                        ),
-                      ),
-                      ancho: true,
-                    ),
-                  ],
+  Widget _estadoPeriodo() {
+    final listo = _alertas == 0;
+    final nombre = '${_meses[_periodo.month - 1]} ${_periodo.year}';
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppColors.superficie,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borde),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.event_note_outlined, color: AppColors.tealTexto),
+              const SizedBox(width: 10),
+              const Expanded(
+                child: Text(
+                  'Estado del periodo',
+                  style: TextStyle(
+                    fontSize: 16.5,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.texto,
+                  ),
                 ),
               ),
+              IconButton(
+                tooltip: 'Mes anterior',
+                onPressed: () => _moverMes(-1),
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  nombre,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.texto,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Mes siguiente',
+                onPressed: () => _moverMes(1),
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (_cargandoAlertas)
+            const LinearProgressIndicator()
+          else
+            AvisoPanel(
+              texto: _alertas == null
+                  ? 'No se pudo consultar el estado de $nombre. Puedes seguir trabajando; vuelve a intentarlo más tarde.'
+                  : listo
+                  ? 'Sin alertas pendientes en $nombre: se puede proceder con el cierre.'
+                  : '$_alertas alerta${_alertas == 1 ? '' : 's'} pendiente${_alertas == 1 ? '' : 's'} en $nombre. Revísalas antes de cerrar el periodo.',
+              icono: _alertas == null
+                  ? Icons.help_outline
+                  : (listo
+                        ? Icons.check_circle_outline
+                        : Icons.warning_amber_rounded),
+              color: _alertas == null
+                  ? AppColors.textoSecundario
+                  : (listo ? AppColors.exito : AppColors.alerta),
+              fondo: _alertas == null
+                  ? AppColors.campo
+                  : (listo ? AppColors.exitoFondo : AppColors.alertaFondo),
             ),
-          );
-        },
+        ],
+      ),
+    );
+  }
+
+  Widget _paso(int n, String titulo, String ayuda, List<Widget> tarjetas) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 22),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 30,
+                height: 30,
+                decoration: const BoxDecoration(
+                  color: AppColors.navy,
+                  shape: BoxShape.circle,
+                ),
+                child: Center(
+                  child: Text(
+                    '$n',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    'Paso $n · $titulo',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.texto,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 40, top: 4, bottom: 12),
+            child: Text(
+              ayuda,
+              style: const TextStyle(
+                fontSize: 13.5,
+                color: AppColors.textoSecundario,
+                height: 1.4,
+              ),
+            ),
+          ),
+          Wrap(spacing: 14, runSpacing: 14, children: tarjetas),
+        ],
       ),
     );
   }
 }
 
-class _TarjetaLiquidacion extends StatelessWidget {
+class _TarjetaAccion extends StatelessWidget {
   final IconData icono;
-  final Color color;
   final String titulo;
   final String descripcion;
+  final String? etiqueta;
   final VoidCallback onTap;
-  final bool ancho;
-
-  const _TarjetaLiquidacion({
+  const _TarjetaAccion({
     required this.icono,
-    required this.color,
     required this.titulo,
     required this.descripcion,
     required this.onTap,
-    this.ancho = false,
+    this.etiqueta,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(22),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
+    return SizedBox(
+      width: 316,
+      child: Semantics(
+        button: true,
+        label: '$titulo. $descripcion${etiqueta != null ? '. $etiqueta' : ''}',
+        excludeSemantics: true,
+        child: Material(
+          color: AppColors.superficie,
+          borderRadius: BorderRadius.circular(14),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 120),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: AppColors.borde),
               ),
-            ],
-          ),
-          child: ancho
-              ? Row(
-                  children: [
-                    _icono(),
-                    const SizedBox(width: 18),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            titulo,
-                            style: const TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF0F172A),
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            descripcion,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: Color(0xFF64748B),
-                              height: 1.4,
-                            ),
-                          ),
-                        ],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: AppColors.teal.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(icono, color: AppColors.tealTexto),
                       ),
-                    ),
-                    Icon(Icons.arrow_forward, size: 18, color: color),
-                  ],
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _icono(),
-                    const SizedBox(height: 16),
-                    Text(
-                      titulo,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      descripcion,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: Color(0xFF64748B),
-                        height: 1.4,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Text(
-                          'Ingresar',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                            color: color,
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          titulo,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
+                            color: AppColors.texto,
                           ),
                         ),
-                        const SizedBox(width: 6),
-                        Icon(Icons.arrow_forward, size: 15, color: color),
-                      ],
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppColors.textoSecundario,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    descripcion,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.textoSecundario,
+                      height: 1.35,
+                    ),
+                  ),
+                  if (etiqueta != null) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      etiqueta!,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                        color: etiqueta == 'Sin alertas'
+                            ? AppColors.exito
+                            : (etiqueta == 'No disponible'
+                                  ? AppColors.textoSecundario
+                                  : AppColors.alerta),
+                      ),
                     ),
                   ],
-                ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
-    );
-  }
-
-  Widget _icono() {
-    return Container(
-      width: 52,
-      height: 52,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Icon(icono, color: color, size: 26),
     );
   }
 }

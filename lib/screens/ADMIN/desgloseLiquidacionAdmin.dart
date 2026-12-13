@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'desgloseLiquidacionWidget.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -128,9 +129,9 @@ class _DesgloseLiquidacionAdminScreenState
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Desglose de Liquidación',
@@ -150,13 +151,16 @@ class _DesgloseLiquidacionAdminScreenState
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Toca el ícono ⓘ junto a cada concepto para ver su descripción',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -166,7 +170,7 @@ class _DesgloseLiquidacionAdminScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,7 +213,7 @@ class _DesgloseLiquidacionAdminScreenState
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -234,14 +238,14 @@ class _DesgloseLiquidacionAdminScreenState
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.infoFondo,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']}',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF1D4ED8),
+                              color: AppColors.info,
                             ),
                           ),
                         ),
@@ -253,7 +257,7 @@ class _DesgloseLiquidacionAdminScreenState
                           'O ingresar el ID del trabajador manualmente',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         childrenPadding: const EdgeInsets.only(bottom: 8),
@@ -374,7 +378,7 @@ class _DesgloseLiquidacionAdminScreenState
                               : const Icon(Icons.receipt_long, size: 18),
                           label: const Text('Ver Desglose'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
