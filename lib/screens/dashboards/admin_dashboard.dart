@@ -7,6 +7,7 @@ import 'package:aconcagua/screens/ADMIN/cuentasPendientes.dart';
 import 'package:aconcagua/screens/ADMIN/gestionPersonal.dart';
 import 'package:aconcagua/screens/ADMIN/liquidaciones.dart';
 import 'package:aconcagua/screens/ADMIN/parametrosSistema.dart';
+import 'package:aconcagua/screens/ADMIN/personas.dart';
 import 'package:aconcagua/widgets/dashboard_shell.dart';
 import 'package:aconcagua/widgets/notificaciones_admin.dart';
 import 'package:aconcagua/widgets/resumen_admin.dart';
@@ -40,6 +41,14 @@ class AdminDashboard extends StatelessWidget {
         NotificacionesArticulo70(),
       ],
       modulos: [
+        ModuloPanel(
+          seccion: 'Personas',
+          titulo: 'Personas',
+          descripcion:
+              'Todo el personal, el estado de sus cuentas, roles y contraseñas',
+          icono: Icons.people_alt_outlined,
+          destino: (_) => const PersonasScreen(),
+        ),
         ModuloPanel(
           seccion: 'Aprobaciones',
           titulo: 'Solicitudes de vacaciones',
@@ -92,14 +101,14 @@ class AdminDashboard extends StatelessWidget {
           destino: (_) => const ConceptosYBonosScreen(),
         ),
         ModuloPanel(
-          seccion: 'Personal y parámetros',
+          seccion: 'Personas',
           titulo: 'Gestión de personal',
           descripcion: 'Fichas, búsqueda de empleados, asistencia y finiquitos',
           icono: Icons.groups_outlined,
           destino: (_) => const GestionPersonalScreen(),
         ),
         ModuloPanel(
-          seccion: 'Personal y parámetros',
+          seccion: 'Configuración',
           titulo: 'Parámetros del sistema',
           descripcion:
               'UTM, UF, topes, tasas de AFP y salud, aportes e Impuesto Único',

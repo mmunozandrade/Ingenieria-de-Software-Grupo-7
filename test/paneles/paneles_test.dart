@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:aconcagua/auth/iniciosesion.dart';
 import 'package:aconcagua/theme/app_theme.dart';
+import 'package:aconcagua/widgets/resumen_admin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -231,9 +232,13 @@ void main() {
         'admin',
       );
       expect(find.text('Por atender'), findsOneWidget);
-      expect(find.text('3'), findsOneWidget); // vacaciones
-      expect(find.text('1'), findsOneWidget); // anticipos
-      expect(find.text('al día'), findsNWidgets(2)); // cuentas y horas = 0
+      Finder enResumen(String t) => find.descendant(
+        of: find.byType(ResumenAdmin),
+        matching: find.text(t),
+      );
+      expect(enResumen('3'), findsOneWidget); // vacaciones
+      expect(enResumen('1'), findsOneWidget); // anticipos
+      expect(enResumen('al día'), findsNWidgets(2)); // cuentas y horas = 0
       expect(find.text('Solicitudes de vacaciones'), findsWidgets);
     });
 
