@@ -1,4 +1,5 @@
 import 'package:aconcagua/theme/app_colors.dart';
+import 'package:aconcagua/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 /// Tarjeta de un indicador numérico (saldo, pendientes, etc.).
@@ -30,25 +31,26 @@ class TarjetaIndicador extends StatelessWidget {
       excludeSemantics: true,
       child: Material(
         color: AppColors.superficie,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           onTap: onTap,
+          hoverColor: AppColors.azulSuave.withValues(alpha: 0.6),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 96),
+            constraints: const BoxConstraints(minHeight: 100),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.borde),
             ),
             child: Row(
               children: [
                 Container(
-                  width: 44,
-                  height: 44,
+                  width: 48,
+                  height: 48,
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppTheme.formaMarca(15),
                   ),
                   child: Icon(icono, color: color),
                 ),
@@ -61,7 +63,7 @@ class TarjetaIndicador extends StatelessWidget {
                       Text(
                         valor,
                         style: TextStyle(
-                          fontSize: 26,
+                          fontSize: 28,
                           fontWeight: FontWeight.w800,
                           color: color,
                           height: 1.1,
@@ -70,8 +72,8 @@ class TarjetaIndicador extends StatelessWidget {
                       Text(
                         etiqueta,
                         style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
                           color: AppColors.textoEtiqueta,
                         ),
                       ),
@@ -79,7 +81,7 @@ class TarjetaIndicador extends StatelessWidget {
                         Text(
                           detalle!,
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: 13.5,
                             color: AppColors.textoSecundario,
                           ),
                         ),
@@ -112,6 +114,20 @@ class FilaIndicadores extends StatelessWidget {
         final columnas = c.maxWidth >= 760
             ? hijos.length.clamp(1, 4)
             : (c.maxWidth >= 480 ? 2 : 1);
+        // En una sola fila, todas las tarjetas quedan del mismo alto.
+        if (columnas == hijos.length && columnas > 1) {
+          return IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var i = 0; i < hijos.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 14),
+                  Expanded(child: hijos[i]),
+                ],
+              ],
+            ),
+          );
+        }
         final ancho = (c.maxWidth - (columnas - 1) * 14) / columnas;
         return Wrap(
           spacing: 14,
@@ -155,7 +171,7 @@ class AvisoPanel extends StatelessWidget {
           Expanded(
             child: Text(
               texto,
-              style: TextStyle(color: color, fontSize: 13.5, height: 1.35),
+              style: TextStyle(color: color, fontSize: 15, height: 1.4),
             ),
           ),
         ],

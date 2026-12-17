@@ -53,6 +53,10 @@ class SessionService {
   // Cerrar sesión (borrar todo)
   static Future<void> cerrarSesion() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    // Se borran solo los datos de la sesión: las preferencias de lectura
+    // (p. ej. texto grande) se conservan para la próxima vez.
+    for (final k in [_tokenKey, _rolKey, _nombreKey, _cargoKey, _idKey]) {
+      await prefs.remove(k);
+    }
   }
 }

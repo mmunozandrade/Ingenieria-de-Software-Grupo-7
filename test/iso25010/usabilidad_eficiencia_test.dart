@@ -58,7 +58,38 @@ void main() {
       'título': (AppColors.texto, fondo),
       'texto secundario': (AppColors.textoSecundario, fondo),
       'etiquetas': (AppColors.textoEtiqueta, fondo),
-      'botón Ingresar (blanco sobre navy)': (Colors.white, AppColors.navy),
+      'botón Ingresar (blanco sobre azul corporativo)': (
+        Colors.white,
+        AppColors.azul,
+      ),
+      'botón al pasar el mouse (blanco sobre azul oscuro)': (
+        Colors.white,
+        AppColors.azulHover,
+      ),
+      'barra de pantallas internas (blanco sobre navy)': (
+        Colors.white,
+        AppColors.navy,
+      ),
+      'enlaces y botones de texto (azul sobre blanco)': (
+        AppColors.azul,
+        AppColors.superficie,
+      ),
+      'insignia de rol (navy sobre azul suave)': (
+        AppColors.navy,
+        AppColors.azulSuave,
+      ),
+      'insignia por habilitar (info sobre su fondo)': (
+        AppColors.info,
+        AppColors.infoFondo,
+      ),
+      'fecha del saludo (celeste sobre navy)': (
+        Color(0xFF9FD8F2),
+        AppColors.navy,
+      ),
+      'cargo del saludo (gris claro sobre navy)': (
+        Color(0xFFDCE8F3),
+        AppColors.navy,
+      ),
       'mensaje de error sobre su fondo': (
         AppColors.error,
         AppColors.errorFondo,
@@ -68,7 +99,7 @@ void main() {
         AppColors.alerta,
         AppColors.alertaFondo,
       ),
-      'enlaces y "BIENVENIDO" (turquesa de texto)': (
+      '"Te damos la bienvenida" (turquesa de texto)': (
         AppColors.tealTexto,
         fondo,
       ),
