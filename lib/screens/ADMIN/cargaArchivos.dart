@@ -175,13 +175,11 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Clinica Aconcagua',
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -267,7 +265,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.navy,
+                          backgroundColor: AppColors.azul,
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -422,7 +420,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
               ElevatedButton(
                 onPressed: onSeleccionar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.teal,
+                  backgroundColor: AppColors.azul,
                   foregroundColor: Colors.white,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(horizontal: 28),

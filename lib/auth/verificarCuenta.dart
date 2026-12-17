@@ -123,7 +123,7 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
                           (route) => false,
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.navy,
+                          backgroundColor: AppColors.azul,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),

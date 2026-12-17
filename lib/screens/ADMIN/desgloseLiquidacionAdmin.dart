@@ -131,11 +131,9 @@ class _DesgloseLiquidacionAdminScreenState
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Desglose de Liquidación',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -378,7 +376,7 @@ class _DesgloseLiquidacionAdminScreenState
                               : const Icon(Icons.receipt_long, size: 18),
                           label: const Text('Ver Desglose'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

@@ -300,12 +300,10 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           _esEdicion ? 'Editar Empleado' : 'Registrar Nuevo Empleado',
           style: const TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -875,7 +873,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.navy,
+                        backgroundColor: AppColors.azul,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

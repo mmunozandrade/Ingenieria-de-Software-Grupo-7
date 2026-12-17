@@ -237,11 +237,9 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registrar Bonos Imponibles',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -578,7 +576,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                               : const Icon(Icons.add_circle_outline, size: 18),
                           label: const Text('Registrar Bono'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

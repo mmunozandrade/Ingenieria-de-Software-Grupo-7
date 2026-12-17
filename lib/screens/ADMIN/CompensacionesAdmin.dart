@@ -287,15 +287,13 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Compensaciones Progresivas',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            icon: const Icon(Icons.refresh, color: AppColors.navy),
             onPressed: _cargarCompensaciones,
             tooltip: 'Actualizar',
           ),

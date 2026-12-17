@@ -77,18 +77,16 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           'Panel - $_departamento',
           style: const TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontWeight: FontWeight.bold,
           ),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            icon: const Icon(Icons.refresh, color: AppColors.navy),
             tooltip: 'Actualizar',
             onPressed: _cargarDatos,
           ),
@@ -133,7 +131,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                     icon: const Icon(Icons.arrow_back),
                     label: const Text('Volver al Inicio'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.navy,
+                      backgroundColor: AppColors.azul,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 24,
@@ -361,7 +359,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                                   style: TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.tealTexto,
+                                  backgroundColor: AppColors.azul,
                                   foregroundColor: Colors.white,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(

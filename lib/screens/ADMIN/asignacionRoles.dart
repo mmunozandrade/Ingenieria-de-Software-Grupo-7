@@ -116,13 +116,11 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
 
       // --- LA BARRA SUPERIOR AZUL ---
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           "Clínica Aconcagua",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -535,7 +533,7 @@ class _TrabajadorCard extends StatelessWidget {
             icon: const Icon(Icons.edit_outlined, size: 16),
             label: const Text('Asignar Rol'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.tealTexto,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),

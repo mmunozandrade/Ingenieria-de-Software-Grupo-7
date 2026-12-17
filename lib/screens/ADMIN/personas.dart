@@ -34,6 +34,7 @@ class _PersonasScreenState extends State<PersonasScreen> {
   String _busqueda = '';
   String _rol = 'todos';
   _Filtro _filtro = _Filtro.todas;
+  dynamic _idSeleccionado;
   final _busquedaCtrl = TextEditingController();
 
   @override
@@ -309,7 +310,16 @@ class _PersonasScreenState extends State<PersonasScreen> {
     return LayoutBuilder(
       builder: (context, c) {
         final ancho = c.maxWidth >= 760;
-        return ListView(
+        // Pantallas anchas: lista + panel de detalle (patrón de herramienta
+        // interna). En pantallas angostas, tocar una persona abre su ficha.
+        final conPanel = c.maxWidth >= 1200;
+        Map<String, dynamic>? seleccionada;
+        if (conPanel) {
+          for (final p in _personas) {
+            if (p['id_empleado'] == _idSeleccionado) seleccionada = p;
+          }
+        }
+        final lista = ListView(
           padding: EdgeInsets.fromLTRB(
             ancho ? 32 : 16,
             24,
@@ -351,12 +361,47 @@ class _PersonasScreenState extends State<PersonasScreen> {
                             persona: p,
                             rol: _rolDe(p),
                             ancho: ancho,
+                            seleccionada:
+                                conPanel && p['id_empleado'] == _idSeleccionado,
+                            onSeleccionar: conPanel
+                                ? () => setState(
+                                    () => _idSeleccionado = p['id_empleado'],
+                                  )
+                                : () => _abrirFicha(p),
                             onFicha: () => _abrirFicha(p),
                             onRestablecer: () => _restablecerClave(p),
                           ),
                         ),
                   ],
                 ),
+              ),
+            ),
+          ],
+        );
+        if (!conPanel) return lista;
+        final animar = !MediaQuery.disableAnimationsOf(context);
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: lista),
+            Container(
+              width: 400,
+              decoration: const BoxDecoration(
+                color: AppColors.superficie,
+                border: Border(left: BorderSide(color: AppColors.borde)),
+              ),
+              child: AnimatedSwitcher(
+                duration: Duration(milliseconds: animar ? 220 : 0),
+                child: seleccionada == null
+                    ? const _PanelVacio()
+                    : _PanelPersona(
+                        key: ValueKey(seleccionada['id_empleado']),
+                        persona: seleccionada,
+                        rol: _rolDe(seleccionada),
+                        onFicha: () => _abrirFicha(seleccionada!),
+                        onRestablecer: () => _restablecerClave(seleccionada!),
+                        onCerrar: () => setState(() => _idSeleccionado = null),
+                      ),
               ),
             ),
           ],
@@ -643,6 +688,8 @@ class _FilaPersona extends StatefulWidget {
   final Map<String, dynamic> persona;
   final String rol;
   final bool ancho;
+  final bool seleccionada;
+  final VoidCallback onSeleccionar;
   final VoidCallback onFicha;
   final VoidCallback onRestablecer;
 
@@ -650,6 +697,8 @@ class _FilaPersona extends StatefulWidget {
     required this.persona,
     required this.rol,
     required this.ancho,
+    required this.seleccionada,
+    required this.onSeleccionar,
     required this.onFicha,
     required this.onRestablecer,
   });
@@ -661,19 +710,7 @@ class _FilaPersona extends StatefulWidget {
 class _FilaPersonaState extends State<_FilaPersona> {
   bool _sobre = false;
 
-  static const _etiquetasRol = {
-    'usuario': 'Trabajador',
-    'jefe': 'Jefatura',
-    'admin': 'Administración',
-  };
-
-  String get _iniciales {
-    final p = widget.persona;
-    final a = (p['primer_nombre'] ?? p['nombres'] ?? '').toString().trim();
-    final b = (p['apellido_paterno'] ?? p['apellidos'] ?? '').toString().trim();
-    return '${a.isNotEmpty ? a[0] : ''}${b.isNotEmpty ? b[0] : ''}'
-        .toUpperCase();
-  }
+  String get _iniciales => _inicialesDe(widget.persona);
 
   @override
   Widget build(BuildContext context) {
@@ -683,34 +720,7 @@ class _FilaPersonaState extends State<_FilaPersona> {
     final departamento = estado['departamento'];
     final ultimo = estado['ultimo_acceso'];
 
-    final insignias = <Widget>[
-      _Insignia(
-        texto: _etiquetasRol[widget.rol] ?? widget.rol,
-        color: AppColors.navy,
-        fondo: AppColors.azulSuave,
-      ),
-      if ((estado['estado_cuenta'] ?? 'activa') != 'activa')
-        const _Insignia(
-          texto: 'Por habilitar',
-          color: AppColors.info,
-          fondo: AppColors.infoFondo,
-          icono: Icons.hourglass_empty,
-        ),
-      if (estado['bloqueada'] == true)
-        const _Insignia(
-          texto: 'Bloqueada',
-          color: AppColors.error,
-          fondo: AppColors.errorFondo,
-          icono: Icons.lock_outline,
-        ),
-      if (estado['clave_temporal'] == true)
-        const _Insignia(
-          texto: 'Clave temporal',
-          color: AppColors.alerta,
-          fondo: AppColors.alertaFondo,
-          icono: Icons.key_outlined,
-        ),
-    ];
+    final insignias = _insigniasDe(estado, widget.rol);
 
     final datos = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -785,14 +795,19 @@ class _FilaPersonaState extends State<_FilaPersona> {
     return MouseRegion(
       onEnter: (_) => setState(() => _sobre = true),
       onExit: (_) => setState(() => _sobre = false),
+      cursor: SystemMouseCursors.click,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
+        duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: AppColors.superficie,
+          color: widget.seleccionada
+              ? AppColors.azulSuave
+              : AppColors.superficie,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: _sobre ? AppColors.azul : AppColors.borde,
-            width: _sobre ? 1.5 : 1,
+            color: widget.seleccionada || _sobre
+                ? AppColors.azul
+                : AppColors.borde,
+            width: widget.seleccionada ? 2 : (_sobre ? 1.5 : 1),
           ),
           boxShadow: [
             BoxShadow(
@@ -802,32 +817,44 @@ class _FilaPersonaState extends State<_FilaPersona> {
             ),
           ],
         ),
-        padding: const EdgeInsets.all(16),
-        child: widget.ancho
-            ? Row(
-                children: [
-                  _avatar(),
-                  const SizedBox(width: 16),
-                  Expanded(child: datos),
-                  const SizedBox(width: 12),
-                  acciones,
-                ],
-              )
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _avatar(),
-                      const SizedBox(width: 12),
-                      Expanded(child: datos),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Align(alignment: Alignment.centerRight, child: acciones),
-                ],
-              ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: widget.onSeleccionar,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: widget.ancho
+                  ? Row(
+                      children: [
+                        _avatar(),
+                        const SizedBox(width: 16),
+                        Expanded(child: datos),
+                        const SizedBox(width: 12),
+                        acciones,
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _avatar(),
+                            const SizedBox(width: 12),
+                            Expanded(child: datos),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: acciones,
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -838,13 +865,15 @@ class _FilaPersonaState extends State<_FilaPersona> {
       height: 52,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: _sobre ? AppColors.azul : AppColors.azulSuave,
+        color: _sobre || widget.seleccionada
+            ? AppColors.azul
+            : AppColors.azulSuave,
         borderRadius: AppTheme.formaMarca(16),
       ),
       child: Text(
         _iniciales,
         style: TextStyle(
-          color: _sobre ? Colors.white : AppColors.azul,
+          color: _sobre || widget.seleccionada ? Colors.white : AppColors.azul,
           fontWeight: FontWeight.w800,
           fontSize: 17,
         ),
@@ -888,6 +917,297 @@ class _Insignia extends StatelessWidget {
               fontWeight: FontWeight.w700,
               fontSize: 13.5,
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+const _etiquetasRol = {
+  'usuario': 'Trabajador',
+  'jefe': 'Jefatura',
+  'admin': 'Administración',
+};
+
+String _inicialesDe(Map<String, dynamic> p) {
+  final a = (p['primer_nombre'] ?? p['nombres'] ?? '').toString().trim();
+  final b = (p['apellido_paterno'] ?? p['apellidos'] ?? '').toString().trim();
+  return '${a.isNotEmpty ? a[0] : ''}${b.isNotEmpty ? b[0] : ''}'.toUpperCase();
+}
+
+List<Widget> _insigniasDe(Map<String, dynamic> estado, String rol) => [
+  _Insignia(
+    texto: _etiquetasRol[rol] ?? rol,
+    color: AppColors.navy,
+    fondo: AppColors.azulSuave,
+  ),
+  if ((estado['estado_cuenta'] ?? 'activa') != 'activa')
+    const _Insignia(
+      texto: 'Por habilitar',
+      color: AppColors.info,
+      fondo: AppColors.infoFondo,
+      icono: Icons.hourglass_empty,
+    ),
+  if (estado['bloqueada'] == true)
+    const _Insignia(
+      texto: 'Bloqueada',
+      color: AppColors.error,
+      fondo: AppColors.errorFondo,
+      icono: Icons.lock_outline,
+    ),
+  if (estado['clave_temporal'] == true)
+    const _Insignia(
+      texto: 'Clave temporal',
+      color: AppColors.alerta,
+      fondo: AppColors.alertaFondo,
+      icono: Icons.key_outlined,
+    ),
+];
+
+class _PanelVacio extends StatelessWidget {
+  const _PanelVacio();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.touch_app_outlined,
+              size: 44,
+              color: AppColors.textoSecundario,
+            ),
+            SizedBox(height: 12),
+            Text(
+              'Selecciona a una persona para ver su detalle',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: AppColors.navy,
+              ),
+            ),
+            SizedBox(height: 6),
+            Text(
+              'Aquí verás sus datos, el estado de su cuenta y las acciones disponibles.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.textoSecundario),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Panel de detalle de la persona seleccionada (pantallas anchas).
+class _PanelPersona extends StatelessWidget {
+  final Map<String, dynamic> persona;
+  final String rol;
+  final VoidCallback onFicha;
+  final VoidCallback onRestablecer;
+  final VoidCallback onCerrar;
+
+  const _PanelPersona({
+    super.key,
+    required this.persona,
+    required this.rol,
+    required this.onFicha,
+    required this.onRestablecer,
+    required this.onCerrar,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = persona;
+    final estado = Map<String, dynamic>.from(p['estado'] ?? const {});
+    final nombre = '${p['nombres'] ?? ''} ${p['apellidos'] ?? ''}'.trim();
+    String texto(dynamic v) =>
+        (v == null || '$v'.trim().isEmpty || v == '—') ? 'Sin dato' : '$v';
+
+    final avisos = <Widget>[
+      if (estado['bloqueada'] == true)
+        const _AvisoCuenta(
+          icono: Icons.lock_outline,
+          color: AppColors.error,
+          fondo: AppColors.errorFondo,
+          texto:
+              'La cuenta está bloqueada por intentos fallidos. Restablecer la contraseña la desbloquea.',
+        ),
+      if (estado['clave_temporal'] == true)
+        const _AvisoCuenta(
+          icono: Icons.key_outlined,
+          color: AppColors.alerta,
+          fondo: AppColors.alertaFondo,
+          texto:
+              'Todavía usa la contraseña temporal; deberá cambiarla al ingresar.',
+        ),
+      if ((estado['estado_cuenta'] ?? 'activa') != 'activa')
+        const _AvisoCuenta(
+          icono: Icons.hourglass_empty,
+          color: AppColors.info,
+          fondo: AppColors.infoFondo,
+          texto: 'La cuenta aún no está habilitada.',
+        ),
+    ];
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+      children: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: IconButton(
+            tooltip: 'Cerrar detalle',
+            onPressed: onCerrar,
+            icon: const Icon(Icons.close),
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Container(
+            width: 72,
+            height: 72,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.azul,
+              borderRadius: AppTheme.formaMarca(22),
+            ),
+            child: Text(
+              _inicialesDe(p),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Semantics(
+          header: true,
+          child: Text(
+            nombre,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              color: AppColors.navy,
+            ),
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          texto(p['cargo']),
+          style: const TextStyle(color: AppColors.textoEtiqueta),
+        ),
+        const SizedBox(height: 10),
+        Wrap(spacing: 6, runSpacing: 6, children: _insigniasDe(estado, rol)),
+        if (avisos.isNotEmpty) ...[const SizedBox(height: 16), ...avisos],
+        const SizedBox(height: 20),
+        const Divider(height: 1),
+        const SizedBox(height: 8),
+        _Dato('Área', texto(estado['departamento'])),
+        _Dato('RUT', texto(p['rut'])),
+        _Dato('Correo', texto(p['correo'])),
+        _Dato('Ingreso', texto(p['fecha_ingreso'])),
+        _Dato('Contrato', texto(p['tipo_contrato'])),
+        _Dato('Turno', texto(p['turno'])),
+        _Dato(
+          'Último ingreso',
+          estado['ultimo_acceso'] ?? 'Nunca ha ingresado',
+        ),
+        const SizedBox(height: 20),
+        FilledButton.icon(
+          onPressed: onFicha,
+          icon: const Icon(Icons.badge_outlined),
+          label: const Text('Abrir ficha completa'),
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: onFicha,
+          icon: const Icon(Icons.manage_accounts_outlined),
+          label: const Text('Cambiar rol o equipo'),
+        ),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: onRestablecer,
+          icon: const Icon(Icons.lock_reset),
+          label: const Text('Restablecer contraseña'),
+        ),
+      ],
+    );
+  }
+}
+
+class _Dato extends StatelessWidget {
+  final String etiqueta;
+  final String valor;
+  const _Dato(this.etiqueta, this.valor);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 120,
+            child: Text(
+              etiqueta,
+              style: const TextStyle(
+                color: AppColors.textoSecundario,
+                fontSize: 15,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              valor,
+              style: const TextStyle(
+                color: AppColors.texto,
+                fontWeight: FontWeight.w600,
+                fontSize: 15,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AvisoCuenta extends StatelessWidget {
+  final IconData icono;
+  final Color color;
+  final Color fondo;
+  final String texto;
+  const _AvisoCuenta({
+    required this.icono,
+    required this.color,
+    required this.fondo,
+    required this.texto,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: fondo,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icono, color: color, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(texto, style: TextStyle(color: color, fontSize: 15)),
           ),
         ],
       ),

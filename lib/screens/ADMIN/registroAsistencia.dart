@@ -301,11 +301,9 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registro de Asistencia',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -384,7 +382,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                 child: ElevatedButton(
                   onPressed: _buscando ? null : _buscarTrabajador,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.navy,
+                    backgroundColor: AppColors.azul,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),

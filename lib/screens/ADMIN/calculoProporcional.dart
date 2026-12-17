@@ -1,3 +1,4 @@
+import 'package:aconcagua/utils/formato.dart';
 import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
@@ -193,11 +194,9 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cálculo Proporcional',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -315,7 +314,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                               Expanded(
                                 child: Text(
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})'
-                                  '${_sueldoBaseSeleccionado != null ? " · Sueldo base: \$${_sueldoBaseSeleccionado!.toStringAsFixed(0)}" : ""}',
+                                  '${_sueldoBaseSeleccionado != null ? ", sueldo base: \$${formatearMiles(_sueldoBaseSeleccionado)}" : ""}',
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.azul,
@@ -489,7 +488,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Sueldo diario: \$${_sueldoBaseSeleccionado!.toStringAsFixed(0)} ÷ 30 = \$${_sueldoDiario.toStringAsFixed(4)}',
+                                'Sueldo diario: \$${formatearMiles(_sueldoBaseSeleccionado)} ÷ 30 = \$${_sueldoDiario.toStringAsFixed(4)}',
                                 style: const TextStyle(
                                   fontSize: 12,
                                   color: AppColors.azul,
@@ -563,7 +562,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                               : const Icon(Icons.calculate_outlined, size: 18),
                           label: const Text('Registrar Cálculo'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

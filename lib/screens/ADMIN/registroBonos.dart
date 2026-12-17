@@ -14,13 +14,11 @@ class _RegistrarBonosState extends State<RegistrarBonos> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registro de Bonos Imponibles',
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -291,7 +289,7 @@ class _RegistrarBonoCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.tealTexto,
+                backgroundColor: AppColors.azul,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(

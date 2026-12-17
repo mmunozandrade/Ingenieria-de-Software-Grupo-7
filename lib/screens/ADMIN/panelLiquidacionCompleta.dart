@@ -120,11 +120,9 @@ class _PanelLiquidacionCompletaScreenState
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Panel de Liquidación',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -336,7 +334,7 @@ class _PanelLiquidacionCompletaScreenState
                               : const Icon(Icons.dashboard_outlined, size: 18),
                           label: const Text('Cargar Panel Completo'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -615,7 +613,7 @@ class _SeccionItemizado extends StatelessWidget {
               horasExtras
                   .map(
                     (h) =>
-                        '${h['cantidad_horas']} hrs · valor hora extra \$${h['valor_hora_extra']}',
+                        '${h['cantidad_horas']} hrs · valor hora extra \$${formatearMiles(h['valor_hora_extra'])}',
                   )
                   .toList(),
               AppColors.azul,
@@ -637,7 +635,7 @@ class _SeccionItemizado extends StatelessWidget {
               movilizacion
                   .map(
                     (m) =>
-                        '${m['concepto']} · Total \$${m['monto_total']} (exento \$${m['exento']}, excedente \$${m['excedente']})',
+                        '${m['concepto']} · Total \$${formatearMiles(m['monto_total'])} (exento \$${formatearMiles(m['exento'])}, excedente \$${formatearMiles(m['excedente'])})',
                   )
                   .toList(),
               const Color(0xFFEA580C),

@@ -141,15 +141,13 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Mis Compensaciones',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            icon: const Icon(Icons.refresh, color: AppColors.navy),
             onPressed: _cargarCompensaciones,
             tooltip: 'Actualizar',
           ),
@@ -541,7 +539,7 @@ class _TarjetaCompensacion extends StatelessWidget {
                     icon: const Icon(Icons.download_outlined, size: 18),
                     label: const Text('Descargar'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.navy,
+                      backgroundColor: AppColors.azul,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),

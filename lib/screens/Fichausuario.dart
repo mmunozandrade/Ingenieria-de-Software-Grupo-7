@@ -128,11 +128,9 @@ class _FichaUsuarioState extends State<FichaUsuario> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Mi Ficha Personal',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(
@@ -449,7 +447,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                             child: ElevatedButton(
                               onPressed: _guardando ? null : _guardarCambios,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.navy,
+                                backgroundColor: AppColors.azul,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 ),

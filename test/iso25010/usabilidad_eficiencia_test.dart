@@ -66,9 +66,9 @@ void main() {
         Colors.white,
         AppColors.azulHover,
       ),
-      'barra de pantallas internas (blanco sobre navy)': (
-        Colors.white,
+      'títulos de las barras (navy sobre blanco)': (
         AppColors.navy,
+        AppColors.superficie,
       ),
       'enlaces y botones de texto (azul sobre blanco)': (
         AppColors.azul,

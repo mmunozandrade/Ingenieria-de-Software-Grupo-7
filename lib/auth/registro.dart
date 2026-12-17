@@ -240,7 +240,7 @@ class _RegistroPageState extends State<RegistroPage> {
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             child: const Text('Entendido'),
@@ -832,7 +832,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
           child: ElevatedButton(
             onPressed: cargando ? null : onRegistrar,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),

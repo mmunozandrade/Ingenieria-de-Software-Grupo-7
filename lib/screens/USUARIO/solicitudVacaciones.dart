@@ -320,10 +320,10 @@ class _SolicitudVacacionesState extends State<SolicitudVacaciones> {
               context,
               MaterialPageRoute(builder: (_) => const HistorialVacaciones()),
             ),
-            icon: const Icon(Icons.history, color: Colors.white),
+            icon: const Icon(Icons.history, color: AppColors.navy),
             label: const Text(
               'Mi historial',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: AppColors.navy),
             ),
           ),
         ],

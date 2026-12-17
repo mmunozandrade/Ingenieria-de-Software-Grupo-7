@@ -161,7 +161,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
               Navigator.pop(ctx, {'concepto': concepto, 'monto': monto});
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             child: const Text('Agregar'),
@@ -312,11 +312,9 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registrar Finiquito',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -692,7 +690,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                               : const Icon(Icons.calculate_outlined, size: 18),
                           label: const Text('Calcular Desglose'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

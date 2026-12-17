@@ -192,11 +192,9 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Bono Excepcional',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(
@@ -488,7 +486,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                                   : const Icon(Icons.star_outline, size: 18),
                               label: const Text('Registrar Bono Excepcional'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.navy,
+                                backgroundColor: AppColors.azul,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),

@@ -107,16 +107,24 @@ abstract final class AppTheme {
       textTheme: texto,
       scaffoldBackgroundColor: AppColors.fondo,
       visualDensity: VisualDensity.standard,
+      // Barras de las pantallas internas: blancas con título azul marino,
+      // igual que el panel principal. El color fuerte queda para el saludo.
       appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.navy,
-        foregroundColor: Colors.white,
+        backgroundColor: AppColors.superficie,
+        foregroundColor: AppColors.navy,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 64,
         centerTitle: false,
+        shape: Border(bottom: BorderSide(color: AppColors.borde)),
+        iconTheme: IconThemeData(color: AppColors.navy),
+        actionsIconTheme: IconThemeData(color: AppColors.navy),
         titleTextStyle: TextStyle(
           fontFamily: fuente,
-          fontSize: 19,
+          fontSize: 20,
           fontWeight: FontWeight.w800,
-          color: Colors.white,
+          color: AppColors.navy,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(

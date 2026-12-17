@@ -288,11 +288,9 @@ class _CalculoAfpSaludScreenState extends State<CalculoAfpSaludScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'AFP y Salud',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(
@@ -703,7 +701,7 @@ class _CalculoAfpSaludScreenState extends State<CalculoAfpSaludScreen> {
                                     ),
                               label: const Text('Calcular AFP y Salud'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.navy,
+                                backgroundColor: AppColors.azul,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),

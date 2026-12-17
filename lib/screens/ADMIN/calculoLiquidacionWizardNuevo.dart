@@ -174,7 +174,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             child: const Text('Entendido'),
@@ -244,7 +244,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
               setState(() => _pasoActual = pasoValido);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             child: const Text('Continuar donde quedé'),
@@ -421,11 +421,9 @@ class _CalculoLiquidacionWizardNuevoScreenState
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cálculo de Liquidación Total',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(

@@ -210,11 +210,9 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Gratificación Legal',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(
@@ -358,7 +356,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                         ? null
                                         : _guardarModalidad,
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: AppColors.navy,
+                                      backgroundColor: AppColors.azul,
                                       foregroundColor: Colors.white,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(8),
@@ -526,7 +524,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                               child: ElevatedButton(
                                 onPressed: _guardandoImm ? null : _guardarImm,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.navy,
+                                  backgroundColor: AppColors.azul,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),

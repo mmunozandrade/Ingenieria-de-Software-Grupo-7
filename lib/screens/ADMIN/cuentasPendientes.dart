@@ -102,7 +102,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
       backgroundColor: AppColors.fondo,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _abrirFormularioNuevo,
-        backgroundColor: AppColors.navy,
+        backgroundColor: AppColors.azul,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.person_add_alt_1_outlined),
         label: const Text(
@@ -111,15 +111,13 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
         ),
       ),
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cuentas Pendientes',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Colors.white),
+            icon: const Icon(Icons.refresh, color: AppColors.navy),
             onPressed: _cargarCuentas,
           ),
         ],
@@ -667,7 +665,7 @@ class _FormularioCompletarCuentaState
                 ElevatedButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.navy,
+                    backgroundColor: AppColors.azul,
                     foregroundColor: Colors.white,
                   ),
                   child: const Text('Entendido'),
@@ -696,14 +694,12 @@ class _FormularioCompletarCuentaState
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           _esNuevo
               ? 'Crear trabajador nuevo'
               : 'Completar: ${widget.cuenta['correo'] ?? ''}',
           style: const TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontWeight: FontWeight.bold,
             fontSize: 15,
           ),
@@ -1335,7 +1331,7 @@ class _FormularioCompletarCuentaState
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.navy,
+                        backgroundColor: AppColors.azul,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

@@ -1,3 +1,4 @@
+import 'package:aconcagua/utils/formato.dart';
 import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
@@ -217,11 +218,9 @@ class _CostoTotalEmpleadorScreenState extends State<CostoTotalEmpleadorScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Costo Total Empleador',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -534,7 +533,7 @@ class _CostoTotalEmpleadorScreenState extends State<CostoTotalEmpleadorScreen> {
                                 ),
                           label: const Text('Calcular Costo Total'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -730,7 +729,7 @@ class _TarjetaResultado extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '\$${f.valor}',
+                    '\$${formatearMiles(f.valor)}',
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,

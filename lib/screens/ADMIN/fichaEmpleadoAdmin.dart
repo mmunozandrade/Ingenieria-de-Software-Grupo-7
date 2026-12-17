@@ -1,3 +1,4 @@
+import 'package:aconcagua/utils/formato.dart';
 import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
@@ -1217,12 +1218,10 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           '${e['nombres'] ?? ''} ${e['apellidos'] ?? ''}',
           style: const TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -1288,7 +1287,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                       _FilaDato(
                         label: 'Sueldo base',
                         valor: e['sueldo_base'] != null
-                            ? '\$${e['sueldo_base']}'
+                            ? '\$${formatearMiles(e['sueldo_base'])}'
                             : '—',
                       ),
                       _FilaDato(
@@ -1642,7 +1641,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                     ),
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: AppColors.navy,
+                                    backgroundColor: AppColors.azul,
                                     foregroundColor: Colors.white,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
@@ -2065,7 +2064,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -2287,12 +2286,14 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             size: 20,
                           ),
                           SizedBox(width: 8),
-                          Text(
-                            'Cotizaciones Previas (Art. 68)',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.navy,
+                          Flexible(
+                            child: Text(
+                              'Cotizaciones Previas (Art. 68)',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.navy,
+                              ),
                             ),
                           ),
                         ],
@@ -2393,14 +2394,18 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Text(
-                                  'Meses previos (máx. 120):',
-                                  style: TextStyle(fontSize: 13),
+                                Flexible(
+                                  child: const Text(
+                                    'Meses previos (máx. 120):',
+                                    style: TextStyle(fontSize: 13),
+                                  ),
                                 ),
-                                Text(
-                                  '${(int.tryParse(_mesesCtrl.text) ?? 0).clamp(0, 120)} meses',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
+                                Flexible(
+                                  child: Text(
+                                    '${(int.tryParse(_mesesCtrl.text) ?? 0).clamp(0, 120)} meses',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -2409,14 +2414,18 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Text(
-                                  'Meses en la clínica:',
-                                  style: TextStyle(fontSize: 13),
+                                Flexible(
+                                  child: const Text(
+                                    'Meses en la clínica:',
+                                    style: TextStyle(fontSize: 13),
+                                  ),
                                 ),
-                                Text(
-                                  '$_mesesClinica meses',
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
+                                Flexible(
+                                  child: Text(
+                                    '$_mesesClinica meses',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -2508,12 +2517,14 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             size: 20,
                           ),
                           SizedBox(width: 8),
-                          Text(
-                            'AFP del Trabajador',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.navy,
+                          Flexible(
+                            child: Text(
+                              'AFP del Trabajador',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.navy,
+                              ),
                             ),
                           ),
                         ],
@@ -2616,7 +2627,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.navy,
+                      backgroundColor: AppColors.azul,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -2647,12 +2658,14 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             size: 20,
                           ),
                           SizedBox(width: 8),
-                          Text(
-                            'Asignación de Rol',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.navy,
+                          Flexible(
+                            child: Text(
+                              'Asignación de Rol',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.navy,
+                              ),
                             ),
                           ),
                         ],

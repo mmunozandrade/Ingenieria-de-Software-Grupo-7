@@ -114,11 +114,9 @@ class _ConfigRetencionHonorarioScreenState
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           '% de Retención de Impuesto (Honorarios)',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -236,7 +234,7 @@ class _ConfigRetencionHonorarioScreenState
                                 ? null
                                 : _guardarTasaRetencion,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.navy,
+                              backgroundColor: AppColors.azul,
                               foregroundColor: Colors.white,
                             ),
                             child: Text(

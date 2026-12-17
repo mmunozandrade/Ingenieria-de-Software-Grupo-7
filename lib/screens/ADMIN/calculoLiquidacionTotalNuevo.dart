@@ -304,11 +304,9 @@ class _CalculoLiquidacionTotalNuevoScreenState
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cálculo de Liquidación Total',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -3122,7 +3120,7 @@ class _SeccionCalculoProporcionalState
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.tealTexto,
+                  backgroundColor: AppColors.azul,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -5329,7 +5327,7 @@ class _SeccionCotizacionesPrevisionalesState
               child: ElevatedButton(
                 onPressed: _cargando ? null : _calcular,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.navy,
+                  backgroundColor: AppColors.azul,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -5560,7 +5558,7 @@ class _SeccionCerrarLiquidacionState extends State<SeccionCerrarLiquidacion> {
             onPressed: (_enviando || _exito) ? null : _cerrar,
             icon: const Icon(Icons.lock_outline, size: 18),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             label: Text(

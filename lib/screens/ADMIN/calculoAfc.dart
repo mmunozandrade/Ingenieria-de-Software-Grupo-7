@@ -119,11 +119,9 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Seguro de Cesantía (AFC)',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -362,7 +360,7 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                               : const Icon(Icons.shield_outlined, size: 18),
                           label: const Text('Calcular AFC'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

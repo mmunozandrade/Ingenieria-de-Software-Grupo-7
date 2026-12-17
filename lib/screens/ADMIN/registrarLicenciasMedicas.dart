@@ -1,3 +1,4 @@
+import 'package:aconcagua/utils/formato.dart';
 import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
@@ -258,11 +259,9 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Licencias Médicas',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -380,7 +379,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                               Expanded(
                                 child: Text(
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})'
-                                  '${_sueldoBaseSeleccionado != null ? " · Sueldo base: \$${_sueldoBaseSeleccionado!.toStringAsFixed(0)}" : ""}',
+                                  '${_sueldoBaseSeleccionado != null ? ", sueldo base: \$${formatearMiles(_sueldoBaseSeleccionado)}" : ""}',
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.azul,
@@ -646,7 +645,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                 ),
                           label: const Text('Registrar Licencia'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

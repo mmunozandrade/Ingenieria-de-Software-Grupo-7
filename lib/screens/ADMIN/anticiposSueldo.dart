@@ -1,3 +1,4 @@
+import 'package:aconcagua/utils/formato.dart';
 import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
@@ -156,7 +157,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
       setState(() {
         _exito = data['success'] == true;
         _mensaje = _exito
-            ? 'Anticipo registrado. Límite 15%: \$${data['limite_15_por_ciento']} · Deducciones totales: \$${data['total_deducciones_con_anticipo']}'
+            ? 'Anticipo registrado. Límite 15 %: \$${formatearMiles(data['limite_15_por_ciento'])}. Deducciones totales: \$${formatearMiles(data['total_deducciones_con_anticipo'])}'
             : (data['mensaje'] ?? 'Error al registrar el anticipo');
       });
       if (_exito) {
@@ -197,11 +198,9 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Anticipos de Sueldo',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -487,7 +486,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                                 ),
                           label: const Text('Registrar Anticipo'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

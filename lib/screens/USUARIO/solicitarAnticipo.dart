@@ -237,11 +237,9 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.tealTexto,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Anticipo de Sueldo',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -374,7 +372,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                             _guardando ? 'Enviando...' : 'Solicitar Anticipo',
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.tealTexto,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

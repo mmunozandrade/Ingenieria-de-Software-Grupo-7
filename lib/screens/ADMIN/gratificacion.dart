@@ -315,11 +315,9 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Gratificación Legal',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -463,7 +461,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                                     ? null
                                     : _guardarConfig,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.navy,
+                                  backgroundColor: AppColors.azul,
                                   foregroundColor: Colors.white,
                                 ),
                                 child: Text(
@@ -891,7 +889,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                                 ),
                           label: const Text('Calcular Gratificación'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.navy,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

@@ -674,7 +674,7 @@ class _ItemMenu extends StatelessWidget {
             child: Row(
               children: [
                 AnimatedContainer(
-                  duration: const Duration(milliseconds: 160),
+                  duration: _duracion(context),
                   width: 4,
                   height: 24,
                   margin: const EdgeInsets.only(right: 12),
@@ -749,7 +749,7 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
         onEnter: (_) => setState(() => _sobre = true),
         onExit: (_) => setState(() => _sobre = false),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
+          duration: _duracion(context),
           curve: Curves.easeOut,
           transform: Matrix4.translationValues(0, _sobre ? -2 : 0, 0),
           decoration: BoxDecoration(
@@ -783,7 +783,7 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
                 child: Row(
                   children: [
                     AnimatedContainer(
-                      duration: const Duration(milliseconds: 160),
+                      duration: _duracion(context),
                       width: 52,
                       height: 52,
                       decoration: BoxDecoration(
@@ -827,7 +827,7 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
                     ),
                     const SizedBox(width: 8),
                     AnimatedSlide(
-                      duration: const Duration(milliseconds: 160),
+                      duration: _duracion(context),
                       offset: Offset(activo ? 0.15 : 0, 0),
                       child: Icon(
                         Icons.chevron_right,
@@ -846,3 +846,10 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
     );
   }
 }
+
+/// Duración de las animaciones del panel: 220 ms, o ninguna si la persona
+/// pidió reducir el movimiento en su sistema.
+Duration _duracion(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context)
+    ? Duration.zero
+    : const Duration(milliseconds: 220);

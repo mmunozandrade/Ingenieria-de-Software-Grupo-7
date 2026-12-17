@@ -257,6 +257,49 @@ void main() {
       expect(find.byType(FichaEmpleadoAdmin), findsOneWidget);
     });
 
+    testWidgets(
+      'en pantalla ancha, elegir una persona abre su detalle al lado',
+      (tester) async {
+        await http.runWithClient(() async {
+          await _montar(tester, const PersonasScreen());
+        }, _backend);
+        expect(
+          find.text('Selecciona a una persona para ver su detalle'),
+          findsOneWidget,
+        );
+        await tester.tap(find.text('Ana Pérez Soto'));
+        await tester.pumpAndSettle();
+        expect(find.text('Abrir ficha completa'), findsOneWidget);
+        expect(
+          find.textContaining('bloqueada por intentos fallidos'),
+          findsOneWidget,
+        );
+        expect(find.text('Pabellón'), findsOneWidget); // área en el panel
+        await tester.tap(find.byTooltip('Cerrar detalle'));
+        await tester.pumpAndSettle();
+        expect(find.text('Abrir ficha completa'), findsNothing);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets('en el celular, tocar a una persona abre su ficha', (
+      tester,
+    ) async {
+      await http.runWithClient(() async {
+        await _montar(
+          tester,
+          const PersonasScreen(),
+          tam: const Size(390, 900),
+        );
+        await tester.ensureVisible(find.text('Diego Toro Lagos'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Diego Toro Lagos'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }, _backend);
+      expect(find.byType(FichaEmpleadoAdmin), findsOneWidget);
+    });
+
     testWidgets('en el celular no se desborda', (tester) async {
       await http.runWithClient(() async {
         await _montar(

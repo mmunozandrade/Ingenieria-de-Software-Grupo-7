@@ -142,11 +142,9 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.tealTexto,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Mis Documentos',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
@@ -244,7 +242,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                                 : 'Generar Certificado de Antigüedad',
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.tealTexto,
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),

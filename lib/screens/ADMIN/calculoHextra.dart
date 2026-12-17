@@ -74,13 +74,11 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
       backgroundColor: AppColors.fondo,
 
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           "Clínica Aconcagua",
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.navy,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -268,7 +266,7 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.tealTexto,
+                      backgroundColor: AppColors.azul,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 32,

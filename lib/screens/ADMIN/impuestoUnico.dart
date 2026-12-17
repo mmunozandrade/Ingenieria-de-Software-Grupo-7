@@ -207,7 +207,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             child: const Text('Sí'),
@@ -378,11 +378,9 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Impuesto Único',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(
@@ -926,7 +924,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                                     ),
                               label: const Text('Calcular Impuesto Único'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.navy,
+                                backgroundColor: AppColors.azul,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),

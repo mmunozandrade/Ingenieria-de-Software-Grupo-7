@@ -128,11 +128,9 @@ class _SisAportesEmpleadorScreenState extends State<SisAportesEmpleadorScreen> {
     return Scaffold(
       backgroundColor: AppColors.fondo,
       appBar: AppBar(
-        backgroundColor: AppColors.navy,
-        iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'SIS y Aportes del Empleador',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: AppColors.navy, fontWeight: FontWeight.bold),
         ),
       ),
       body: LayoutBuilder(
@@ -235,7 +233,7 @@ class _TarjetaAporte extends StatelessWidget {
           final boton = ElevatedButton(
             onPressed: onGuardar,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.navy,
+              backgroundColor: AppColors.azul,
               foregroundColor: Colors.white,
             ),
             child: const Text('Guardar'),
