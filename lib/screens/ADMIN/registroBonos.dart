@@ -12,7 +12,7 @@ class _RegistrarBonosState extends State<RegistrarBonos> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         elevation: 0,

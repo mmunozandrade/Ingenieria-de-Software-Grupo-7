@@ -71,7 +71,7 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
     final trabajadoresMostrados = personalFiltrado;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.fondo,
 
       appBar: AppBar(
         backgroundColor: AppColors.navy,

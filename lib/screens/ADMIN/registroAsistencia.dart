@@ -299,7 +299,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

@@ -235,7 +235,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
     ); // 2000..anioActual seria mucho, limitamos a ultimos 11
 
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

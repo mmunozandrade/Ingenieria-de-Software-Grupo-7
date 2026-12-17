@@ -222,7 +222,7 @@ class _SolicitarHorasExtrasScreenState
     final filtradas = _solicitudesFiltradas();
 
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.tealTexto,
         iconTheme: const IconThemeData(color: Colors.white),

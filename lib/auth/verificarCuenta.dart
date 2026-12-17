@@ -54,7 +54,7 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),

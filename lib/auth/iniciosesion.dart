@@ -281,7 +281,7 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.superficie,
+      backgroundColor: AppColors.fondo,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool esAncho = constraints.maxWidth >= 920;

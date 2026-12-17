@@ -112,7 +112,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
     final listaTrabajadores = trabajadoresFiltrados;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.fondo,
 
       // --- LA BARRA SUPERIOR AZUL ---
       appBar: AppBar(

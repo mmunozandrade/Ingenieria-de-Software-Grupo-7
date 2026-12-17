@@ -285,7 +285,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
     final lista = _compensacionesFiltradas;
 
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

@@ -139,7 +139,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
         .toList();
 
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

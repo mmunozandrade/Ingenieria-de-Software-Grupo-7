@@ -126,7 +126,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

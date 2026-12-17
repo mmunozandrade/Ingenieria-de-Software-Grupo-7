@@ -22,7 +22,7 @@ abstract final class AppColors {
   static const Color celeste = Color(0xFF6FC3D8);
 
   // Superficies
-  static const Color fondo = Color(0xFFF3F8FA);
+  static const Color fondo = Color(0xFFEDF4F9); // celeste claro de la marca
   static const Color superficie = Color(0xFFFFFFFF);
   static const Color campo = Color(0xFFF8FAFC);
   static const Color borde = Color(0xFFDCE8EE);

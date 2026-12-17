@@ -99,7 +99,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _abrirFormularioNuevo,
         backgroundColor: AppColors.navy,
@@ -694,7 +694,7 @@ class _FormularioCompletarCuentaState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

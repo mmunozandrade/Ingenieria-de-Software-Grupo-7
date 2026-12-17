@@ -173,7 +173,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFFFFFF),
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         elevation: 0,

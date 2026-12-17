@@ -190,7 +190,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
   Widget build(BuildContext context) {
     final lista = _anticiposFiltrados();
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

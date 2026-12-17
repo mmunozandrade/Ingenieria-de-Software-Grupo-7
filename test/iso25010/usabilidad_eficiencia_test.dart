@@ -82,6 +82,19 @@ void main() {
         AppColors.info,
         AppColors.infoFondo,
       ),
+      'texto secundario sobre el fondo celeste': (
+        AppColors.textoSecundario,
+        AppColors.fondo,
+      ),
+      'enlaces azules sobre el fondo celeste': (
+        AppColors.azul,
+        AppColors.fondo,
+      ),
+      'turquesa de texto sobre el fondo celeste': (
+        AppColors.tealTexto,
+        AppColors.fondo,
+      ),
+      'alerta sobre el fondo celeste': (AppColors.alerta, AppColors.fondo),
       'fecha del saludo (celeste sobre navy)': (
         Color(0xFF9FD8F2),
         AppColors.navy,

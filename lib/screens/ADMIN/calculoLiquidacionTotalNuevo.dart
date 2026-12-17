@@ -302,7 +302,7 @@ class _CalculoLiquidacionTotalNuevoScreenState
     final personaId = _empleadoSeleccionado?['id_empleado'] as int?;
 
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),

@@ -261,7 +261,7 @@ class _RegistroPageState extends State<RegistroPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool esAncho = constraints.maxWidth >= 920;

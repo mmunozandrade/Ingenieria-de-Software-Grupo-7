@@ -235,7 +235,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
   Widget build(BuildContext context) {
     final filtradas = _solicitudesFiltradas();
     return Scaffold(
-      backgroundColor: AppColors.campo,
+      backgroundColor: AppColors.fondo,
       appBar: AppBar(
         backgroundColor: AppColors.tealTexto,
         iconTheme: const IconThemeData(color: Colors.white),
