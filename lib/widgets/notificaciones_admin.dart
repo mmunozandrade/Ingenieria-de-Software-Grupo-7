@@ -1,4 +1,5 @@
 import 'package:aconcagua/config.dart';
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -77,7 +78,7 @@ class _NotificacionesArticulo70State extends State<NotificacionesArticulo70> {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          icon: const Icon(Icons.notifications_outlined, color: Colors.white),
+          icon: const Icon(Icons.notifications_outlined, color: AppColors.navy),
           tooltip: 'Alertas Art. 70 (feriado acumulado)',
           onPressed: _abrirPanel,
         ),
@@ -88,7 +89,7 @@ class _NotificacionesArticulo70State extends State<NotificacionesArticulo70> {
             child: Container(
               padding: const EdgeInsets.all(3),
               decoration: const BoxDecoration(
-                color: Colors.red,
+                color: AppColors.error,
                 shape: BoxShape.circle,
               ),
               constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
@@ -328,12 +329,16 @@ class _NotificacionesContratosState extends State<NotificacionesContratos> {
           onPressed: _abrirPanel,
           icon: const Icon(
             Icons.description_outlined,
-            color: Colors.white,
+            color: AppColors.navy,
             size: 20,
           ),
           label: const Text(
             'Contratos',
-            style: TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(
+              color: AppColors.navy,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         if (_count > 0)
@@ -343,7 +348,7 @@ class _NotificacionesContratosState extends State<NotificacionesContratos> {
             child: Container(
               padding: const EdgeInsets.all(3),
               decoration: const BoxDecoration(
-                color: Colors.red,
+                color: AppColors.error,
                 shape: BoxShape.circle,
               ),
               constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
@@ -682,10 +687,14 @@ class _NotificacionesVacacionesProgresivasState
       children: [
         TextButton.icon(
           onPressed: _abrirPanel,
-          icon: const Icon(Icons.trending_up, color: Colors.white, size: 20),
+          icon: const Icon(Icons.trending_up, color: AppColors.navy, size: 20),
           label: const Text(
             'Progresivas',
-            style: TextStyle(color: Colors.white, fontSize: 13),
+            style: TextStyle(
+              color: AppColors.navy,
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         if (_count > 0)
@@ -695,7 +704,7 @@ class _NotificacionesVacacionesProgresivasState
             child: Container(
               padding: const EdgeInsets.all(3),
               decoration: const BoxDecoration(
-                color: Colors.red,
+                color: AppColors.error,
                 shape: BoxShape.circle,
               ),
               constraints: const BoxConstraints(minWidth: 16, minHeight: 16),

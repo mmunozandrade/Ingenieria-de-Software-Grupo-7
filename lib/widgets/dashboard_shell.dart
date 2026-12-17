@@ -3,6 +3,8 @@ import 'package:aconcagua/auth/iniciosesion.dart';
 import 'package:aconcagua/auth/session_service.dart';
 import 'package:aconcagua/screens/Fichausuario.dart';
 import 'package:aconcagua/theme/app_colors.dart';
+import 'package:aconcagua/theme/app_theme.dart';
+import 'package:aconcagua/theme/preferencias.dart';
 import 'package:flutter/material.dart';
 
 /// Un módulo (tarjeta) de un panel.
@@ -189,54 +191,68 @@ class _DashboardShellState extends State<DashboardShell> {
   }
 
   PreferredSizeWidget _barraSuperior() {
+    final ancho = MediaQuery.sizeOf(context).width;
     return AppBar(
-      backgroundColor: AppColors.navy,
-      foregroundColor: Colors.white,
+      backgroundColor: AppColors.superficie,
+      foregroundColor: AppColors.navy,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      toolbarHeight: 72,
+      shape: const Border(bottom: BorderSide(color: AppColors.borde)),
       automaticallyImplyLeading: false,
-      titleSpacing: 16,
+      titleSpacing: 20,
       title: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Image.asset(
-              'assets/Logo.png',
-              height: 26,
-              semanticLabel: 'Clínica Aconcagua',
-              errorBuilder: (_, _, _) => const Icon(
-                Icons.local_hospital_outlined,
-                color: AppColors.navy,
-                size: 22,
-              ),
+          Image.asset(
+            'assets/marca/logo_aconcagua.png',
+            height: ancho < 600 ? 30 : 38,
+            semanticLabel: 'Centro Clínico Aconcagua',
+            errorBuilder: (_, _, _) => const Icon(
+              Icons.local_hospital_outlined,
+              color: AppColors.azul,
+              size: 26,
             ),
           ),
-          const SizedBox(width: 14),
-          Flexible(
-            child: Text(
-              widget.tituloPortal,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-                fontSize: 18,
+          if (ancho >= 600) ...[
+            Container(
+              width: 1,
+              height: 30,
+              margin: const EdgeInsets.symmetric(horizontal: 18),
+              color: AppColors.borde,
+            ),
+            Flexible(
+              child: Text(
+                widget.tituloPortal,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: AppColors.navy,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 18,
+                ),
               ),
             ),
-          ),
+          ],
         ],
       ),
       actions: [
         ...widget.acciones,
+        const SizedBox(width: 4),
         PopupMenuButton<String>(
           tooltip: 'Menú de usuario',
-          offset: const Offset(0, 48),
+          offset: const Offset(0, 60),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           onSelected: (v) {
             if (v == 'ficha') {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const FichaUsuario()),
+              );
+            } else if (v == 'texto') {
+              PreferenciasLectura.cambiar(
+                !PreferenciasLectura.textoGrande.value,
               );
             } else if (v == 'salir') {
               _cerrarSesion();
@@ -251,14 +267,15 @@ class _DashboardShellState extends State<DashboardShell> {
                   Text(
                     widget.nombreCompleto,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 16,
                       color: AppColors.texto,
                     ),
                   ),
                   Text(
-                    '${widget.cargo} · ${widget.etiquetaRol}',
+                    '${widget.cargo}, ${widget.etiquetaRol.toLowerCase()}',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       color: AppColors.textoSecundario,
                     ),
                   ),
@@ -270,41 +287,81 @@ class _DashboardShellState extends State<DashboardShell> {
               const PopupMenuItem<String>(
                 value: 'ficha',
                 child: ListTile(
-                  dense: true,
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.person_outline),
+                  leading: Icon(Icons.badge_outlined, color: AppColors.navy),
                   title: Text('Mi ficha'),
                 ),
               ),
-            const PopupMenuItem<String>(
-              value: 'salir',
+            PopupMenuItem<String>(
+              value: 'texto',
               child: ListTile(
-                dense: true,
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.logout),
-                title: Text('Cerrar sesión'),
-              ),
-            ),
-          ],
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(
-                  radius: 17,
-                  backgroundColor: AppColors.teal,
-                  child: Text(
-                    _iniciales,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
+                leading: const Icon(Icons.format_size, color: AppColors.navy),
+                title: const Text('Texto grande'),
+                trailing: ExcludeSemantics(
+                  child: IgnorePointer(
+                    child: Switch(
+                      value: PreferenciasLectura.textoGrande.value,
+                      onChanged: (_) {},
                     ),
                   ),
                 ),
-                const Icon(Icons.arrow_drop_down, color: Colors.white),
-              ],
+              ),
+            ),
+            const PopupMenuItem<String>(
+              value: 'salir',
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.logout, color: AppColors.error),
+                title: Text(
+                  'Cerrar sesión',
+                  style: TextStyle(color: AppColors.error),
+                ),
+              ),
+            ),
+          ],
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 16, 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.azul,
+                      borderRadius: AppTheme.formaMarca(14),
+                    ),
+                    child: Text(
+                      _iniciales,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                  if (ancho >= 900) ...[
+                    const SizedBox(width: 10),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 180),
+                      child: Text(
+                        widget.nombreCompleto,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.navy,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 15,
+                        ),
+                      ),
+                    ),
+                  ],
+                  const Icon(Icons.keyboard_arrow_down, color: AppColors.navy),
+                ],
+              ),
             ),
           ),
         ),
@@ -329,7 +386,7 @@ class _DashboardShellState extends State<DashboardShell> {
             children: [
               _Saludo(
                 saludo: _saludo,
-                detalle: '${widget.cargo} · ${widget.etiquetaRol}',
+                detalle: '${widget.cargo}, ${widget.etiquetaRol.toLowerCase()}',
                 fecha: _fechaHoy,
               ),
               if (widget.resumen != null) ...[
@@ -418,10 +475,9 @@ class _DashboardShellState extends State<DashboardShell> {
               child: Text(
                 s,
                 style: const TextStyle(
-                  fontSize: 15,
+                  fontSize: 19,
                   fontWeight: FontWeight.w800,
-                  color: AppColors.textoEtiqueta,
-                  letterSpacing: 0.3,
+                  color: AppColors.navy,
                 ),
               ),
             ),
@@ -429,11 +485,15 @@ class _DashboardShellState extends State<DashboardShell> {
           GridView(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 340,
-              mainAxisExtent: 112,
-              mainAxisSpacing: 14,
-              crossAxisSpacing: 14,
+            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+              // Con "Texto grande" las tarjetas son más anchas (menos columnas).
+              maxCrossAxisExtent:
+                  420 * MediaQuery.textScalerOf(context).scale(16) / 16,
+              // Alto según el tamaño de texto elegido ("Texto grande").
+              mainAxisExtent:
+                  46 + 86 * MediaQuery.textScalerOf(context).scale(16) / 16,
+              mainAxisSpacing: 16,
+              crossAxisSpacing: 16,
             ),
             children: [
               for (final m in visibles.where((x) => x.seccion == s))
@@ -447,6 +507,8 @@ class _DashboardShellState extends State<DashboardShell> {
   }
 }
 
+/// Saludo: el único bloque de color fuerte del panel, con el isotipo de la
+/// clínica como marca de agua.
 class _Saludo extends StatelessWidget {
   final String saludo;
   final String detalle;
@@ -459,42 +521,66 @@ class _Saludo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.navy, AppColors.navyClaro],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              saludo,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
+    return ClipRRect(
+      borderRadius: AppTheme.formaMarca(24),
+      child: Container(
+        width: double.infinity,
+        color: AppColors.navy,
+        child: Stack(
+          children: [
+            Positioned(
+              right: -36,
+              bottom: -60,
+              child: ExcludeSemantics(
+                child: Opacity(
+                  opacity: 0.16,
+                  child: Image.asset(
+                    'assets/marca/isotipo_aconcagua.png',
+                    width: 220,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            detalle,
-            style: const TextStyle(color: Color(0xFFD6E2F0), fontSize: 14),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            fecha,
-            style: const TextStyle(color: Color(0xFFB4C6DC), fontSize: 12.5),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(28, 26, 28, 26),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    fecha,
+                    style: const TextStyle(
+                      color: Color(0xFF9FD8F2),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      saludo,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 30,
+                        height: 1.15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    detalle,
+                    style: const TextStyle(
+                      color: Color(0xFFDCE8F3),
+                      fontSize: 16,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -519,72 +605,37 @@ class _MenuLateral extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = [todas, ...secciones];
     return Container(
-      width: 270,
+      width: 280,
       height: double.infinity,
       decoration: const BoxDecoration(
         color: AppColors.superficie,
         border: Border(right: BorderSide(color: AppColors.borde)),
       ),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(14, 22, 14, 22),
+        padding: const EdgeInsets.fromLTRB(16, 26, 16, 26),
         children: [
-          const Padding(
-            padding: EdgeInsets.only(left: 10, bottom: 10),
-            child: Text(
-              'SECCIONES',
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.4,
-                color: AppColors.textoSecundario,
+          Padding(
+            padding: const EdgeInsets.only(left: 12, bottom: 12),
+            child: Semantics(
+              header: true,
+              child: const Text(
+                'Secciones',
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textoSecundario,
+                ),
               ),
             ),
           ),
           for (final s in items)
             Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Material(
-                color: s == seleccionada
-                    ? AppColors.navy.withValues(alpha: 0.08)
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(10),
-                  onTap: () => onSeleccion(s),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 48),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              s,
-                              style: TextStyle(
-                                fontWeight: s == seleccionada
-                                    ? FontWeight.w800
-                                    : FontWeight.w500,
-                                color: s == seleccionada
-                                    ? AppColors.navy
-                                    : AppColors.textoEtiqueta,
-                              ),
-                            ),
-                          ),
-                          Text(
-                            '${cantidad(s)}',
-                            style: const TextStyle(
-                              color: AppColors.textoSecundario,
-                              fontSize: 12.5,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+              padding: const EdgeInsets.only(bottom: 6),
+              child: _ItemMenu(
+                texto: s,
+                cantidad: cantidad(s),
+                activo: s == seleccionada,
+                onTap: () => onSeleccion(s),
               ),
             ),
         ],
@@ -593,6 +644,86 @@ class _MenuLateral extends StatelessWidget {
   }
 }
 
+class _ItemMenu extends StatelessWidget {
+  final String texto;
+  final int cantidad;
+  final bool activo;
+  final VoidCallback onTap;
+
+  const _ItemMenu({
+    required this.texto,
+    required this.cantidad,
+    required this.activo,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: activo,
+      child: Material(
+        color: activo ? AppColors.azulSuave : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          hoverColor: AppColors.fondo,
+          onTap: onTap,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 50),
+            padding: const EdgeInsets.fromLTRB(0, 10, 12, 10),
+            child: Row(
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 160),
+                  width: 4,
+                  height: 24,
+                  margin: const EdgeInsets.only(right: 12),
+                  decoration: BoxDecoration(
+                    color: activo ? AppColors.azul : Colors.transparent,
+                    borderRadius: const BorderRadius.horizontal(
+                      right: Radius.circular(4),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    texto,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: activo ? FontWeight.w800 : FontWeight.w600,
+                      color: activo ? AppColors.navy : AppColors.textoEtiqueta,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: activo ? AppColors.azul : AppColors.fondo,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '$cantidad',
+                    style: TextStyle(
+                      color: activo ? Colors.white : AppColors.textoSecundario,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Tarjeta de un módulo. Al pasar el mouse se eleva y se marca en azul; con
+/// teclado muestra un borde aqua grueso para que el foco nunca se pierda.
 class _TarjetaModulo extends StatefulWidget {
   final ModuloPanel modulo;
   final VoidCallback onTap;
@@ -604,10 +735,12 @@ class _TarjetaModulo extends StatefulWidget {
 
 class _TarjetaModuloState extends State<_TarjetaModulo> {
   bool _sobre = false;
+  bool _foco = false;
 
   @override
   Widget build(BuildContext context) {
     final m = widget.modulo;
+    final activo = _sobre || _foco;
     return Semantics(
       button: true,
       label: '${m.titulo}. ${m.descripcion}',
@@ -616,43 +749,54 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
         onEnter: (_) => setState(() => _sobre = true),
         onExit: (_) => setState(() => _sobre = false),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 140),
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOut,
+          transform: Matrix4.translationValues(0, _sobre ? -2 : 0, 0),
           decoration: BoxDecoration(
             color: AppColors.superficie,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: _sobre ? AppColors.teal : AppColors.borde,
-              width: _sobre ? 1.6 : 1,
+              color: _foco
+                  ? AppColors.aqua
+                  : (_sobre ? AppColors.azul : AppColors.borde),
+              width: _foco ? 3 : (_sobre ? 1.5 : 1),
             ),
-            boxShadow: _sobre
-                ? [
-                    BoxShadow(
-                      color: AppColors.navy.withValues(alpha: 0.08),
-                      blurRadius: 14,
-                      offset: const Offset(0, 6),
-                    ),
-                  ]
-                : const [],
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.navy.withValues(alpha: _sobre ? 0.10 : 0.04),
+                blurRadius: _sobre ? 22 : 8,
+                offset: Offset(0, _sobre ? 10 : 2),
+              ),
+            ],
           ),
           child: Material(
             color: Colors.transparent,
             child: InkWell(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(16),
               onTap: widget.onTap,
+              onFocusChange: (f) => setState(() => _foco = f),
+              focusColor: Colors.transparent,
+              hoverColor: Colors.transparent,
+              splashColor: AppColors.azul.withValues(alpha: 0.08),
               child: Padding(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    Container(
-                      width: 48,
-                      height: 48,
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      width: 52,
+                      height: 52,
                       decoration: BoxDecoration(
-                        color: AppColors.teal.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(12),
+                        color: activo ? AppColors.azul : AppColors.azulSuave,
+                        borderRadius: AppTheme.formaMarca(16),
                       ),
-                      child: Icon(m.icono, color: AppColors.tealTexto),
+                      child: Icon(
+                        m.icono,
+                        size: 26,
+                        color: activo ? Colors.white : AppColors.azul,
+                      ),
                     ),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -663,9 +807,9 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 14.5,
-                              color: AppColors.texto,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 16,
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 3),
@@ -674,16 +818,23 @@ class _TarjetaModuloState extends State<_TarjetaModulo> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 12.5,
+                              fontSize: 14,
                               color: AppColors.textoSecundario,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(
-                      Icons.chevron_right,
-                      color: AppColors.textoSecundario,
+                    const SizedBox(width: 8),
+                    AnimatedSlide(
+                      duration: const Duration(milliseconds: 160),
+                      offset: Offset(activo ? 0.15 : 0, 0),
+                      child: Icon(
+                        Icons.chevron_right,
+                        color: activo
+                            ? AppColors.azul
+                            : AppColors.textoSecundario,
+                      ),
                     ),
                   ],
                 ),

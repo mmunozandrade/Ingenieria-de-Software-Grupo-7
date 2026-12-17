@@ -364,42 +364,57 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            runSpacing: 4,
             children: [
-              const Icon(
-                Icons.calendar_month_outlined,
-                color: AppColors.tealTexto,
-              ),
-              const SizedBox(width: 10),
-              const Expanded(
-                child: Text(
-                  'Calendario del equipo',
-                  style: TextStyle(
-                    fontSize: 16.5,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.texto,
+              const Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.calendar_month_outlined,
+                    color: AppColors.tealTexto,
                   ),
-                ),
-              ),
-              IconButton(
-                tooltip: 'Mes anterior',
-                onPressed: () => _cambiarMes(-1),
-                icon: const Icon(Icons.chevron_left),
-              ),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  '${_meses[_mes.month - 1]} ${_mes.year}',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.texto,
+                  SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      'Calendario del equipo',
+                      style: TextStyle(
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.texto,
+                      ),
+                    ),
                   ),
-                ),
+                ],
               ),
-              IconButton(
-                tooltip: 'Mes siguiente',
-                onPressed: () => _cambiarMes(1),
-                icon: const Icon(Icons.chevron_right),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: 'Mes anterior',
+                    onPressed: () => _cambiarMes(-1),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Flexible(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        '${_meses[_mes.month - 1]} ${_mes.year}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.texto,
+                        ),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Mes siguiente',
+                    onPressed: () => _cambiarMes(1),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
               ),
             ],
           ),
@@ -584,21 +599,22 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
                         ),
                       ),
                       Text(
-                        '${t['cargo']} · ingresó el ${t['fecha_ingreso']}',
+                        '${t['cargo']}, ingresó el ${t['fecha_ingreso']}',
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 14,
                           color: AppColors.textoSecundario,
                         ),
                       ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        'Ver saldo e historial',
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: AppColors.tealTexto,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ],
-                  ),
-                ),
-                const Text(
-                  'Ver saldo e historial',
-                  style: TextStyle(
-                    fontSize: 12.5,
-                    color: AppColors.tealTexto,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 const Icon(

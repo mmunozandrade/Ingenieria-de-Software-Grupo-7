@@ -281,7 +281,7 @@ class _IniciarSesionPageState extends State<IniciarSesionPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.superficie,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool esAncho = constraints.maxWidth >= 920;
@@ -358,32 +358,25 @@ class _PanelMarcaLogin extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      height: compacto ? 260 : double.infinity,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF001E42), Color(0xFF0B3B5C)],
-        ),
-      ),
+      height: compacto ? 170 : double.infinity,
+      color: AppColors.navy,
       child: Stack(
         children: [
+          // Isotipo de la clínica como marca de agua.
           Positioned(
-            right: -90,
-            top: -90,
-            child: _AroDecorativo(diametro: 320, grosor: 1.4, opacidad: 0.10),
+            right: compacto ? -50 : -110,
+            bottom: compacto ? -80 : -140,
+            child: ExcludeSemantics(
+              child: Opacity(
+                opacity: 0.13,
+                child: Image.asset(
+                  'assets/marca/isotipo_aconcagua.png',
+                  width: compacto ? 260 : 560,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
           ),
-          Positioned(
-            right: -40,
-            bottom: -120,
-            child: _AroDecorativo(diametro: 260, grosor: 1.4, opacidad: 0.08),
-          ),
-          Positioned(
-            left: -60,
-            bottom: 40,
-            child: _AroDecorativo(diametro: 140, grosor: 1.2, opacidad: 0.08),
-          ),
-
           Padding(
             padding: EdgeInsets.symmetric(
               horizontal: compacto ? 28 : 64,
@@ -391,120 +384,47 @@ class _PanelMarcaLogin extends StatelessWidget {
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                if (!compacto)
-                  Row(
-                    children: [
-                      Container(
-                        width: 34,
-                        height: 2,
-                        color: const Color(0xFF0F9F8F),
-                      ),
-                      const SizedBox(width: 12),
-                      const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'TE DA LA BIENVENIDA',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.8,
-                            ),
-                          ),
-                          SizedBox(height: 2),
-                          Text(
-                            'Sistema de Gestión de Personal',
-                            style: TextStyle(
-                              color: Colors.white60,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: 0.4,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                if (compacto) const Spacer() else const Spacer(flex: 3),
+                Text(
+                  'Portal de Recursos Humanos',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: compacto ? 28 : 46,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
                   ),
-                SizedBox(height: compacto ? 16 : 28),
-                if (!compacto) const Spacer(flex: 3),
-
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      'Aconcagua Centro Clínico',
+                ),
+                const SizedBox(height: 14),
+                if (!compacto)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 440),
+                    child: Text(
+                      'Tus vacaciones, liquidaciones, documentos y solicitudes '
+                      'en un solo lugar, para todo el equipo del centro clínico.',
                       style: TextStyle(
-                        color: Colors.white,
-                        fontSize: compacto ? 34 : 54,
-                        fontWeight: FontWeight.w800,
-                        height: 1.05,
-                        letterSpacing: -0.5,
+                        color: Colors.white.withValues(alpha: 0.82),
+                        fontSize: 18,
+                        height: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 20),
-                    if (!compacto)
-                      SizedBox(
-                        width: 360,
-                        child: Text(
-                          'Moderno centro de salud que brinda a la provincia de Los Andes acceso a más de 18 especialidades médicas, con un equipo de más de 45 especialistas altamente calificados.',
-                          textAlign: TextAlign.justify,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.75),
-                            fontSize: 15,
-                            height: 1.5,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-
-                if (!compacto) const Spacer(flex: 4),
-                if (!compacto)
-                  Row(
-                    children: const [
+                  ),
+                if (!compacto) ...[
+                  const Spacer(flex: 4),
+                  const Wrap(
+                    spacing: 26,
+                    runSpacing: 10,
+                    children: [
                       _MarcaPunto(texto: 'Seguridad'),
-                      SizedBox(width: 22),
                       _MarcaPunto(texto: 'Confianza'),
-                      SizedBox(width: 22),
                       _MarcaPunto(texto: 'Compromiso'),
                     ],
-                  )
-                else
-                  const SizedBox.shrink(),
+                  ),
+                ],
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _AroDecorativo extends StatelessWidget {
-  final double diametro;
-  final double grosor;
-  final double opacidad;
-  const _AroDecorativo({
-    required this.diametro,
-    required this.grosor,
-    required this.opacidad,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: diametro,
-      height: diametro,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: Colors.white.withValues(alpha: opacidad),
-          width: grosor,
-        ),
       ),
     );
   }
@@ -520,20 +440,20 @@ class _MarcaPunto extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 5,
-          height: 5,
+          width: 8,
+          height: 8,
           decoration: const BoxDecoration(
-            color: Color(0xFF0F9F8F),
+            color: AppColors.aqua,
             shape: BoxShape.circle,
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 10),
         Text(
           texto,
           style: const TextStyle(
-            color: Colors.white70,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w500,
+            color: Color(0xFFDCE8F3),
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
@@ -586,38 +506,43 @@ class _PanelFormularioLogin extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Image.asset(
+          'assets/marca/logo_aconcagua.png',
+          height: 64,
+          semanticLabel: 'Centro Clínico Aconcagua',
+          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+        ),
+        const SizedBox(height: 28),
         const Text(
-          'BIENVENIDO',
+          'Te damos la bienvenida',
           style: TextStyle(
             color: AppColors.tealTexto,
-            fontSize: 12,
+            fontSize: 16,
             fontWeight: FontWeight.w700,
-            letterSpacing: 2,
           ),
         ),
         const SizedBox(height: 8),
         const Text(
           'Iniciar sesión',
           style: TextStyle(
-            fontSize: 28,
+            fontSize: 32,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
-            letterSpacing: -0.5,
+            color: AppColors.navy,
           ),
         ),
         const SizedBox(height: 6),
         const Text(
           'Ingresa con tu correo institucional para continuar.',
-          style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+          style: TextStyle(fontSize: 16, color: AppColors.textoSecundario),
         ),
         const SizedBox(height: 36),
 
         const Text(
           'Correo institucional',
           style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 13,
-            color: Color(0xFF334155),
+            fontWeight: FontWeight.w700,
+            fontSize: 15,
+            color: AppColors.textoEtiqueta,
           ),
         ),
         const SizedBox(height: 8),
@@ -627,21 +552,18 @@ class _PanelFormularioLogin extends StatelessWidget {
           decoration: InputDecoration(
             hintText: 'usuario@accaconcagua.cl',
             filled: true,
-            fillColor: const Color(0xFFF8FAFC),
+            fillColor: AppColors.campo,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              borderSide: const BorderSide(color: AppColors.borde),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Color(0xFF0F9F8F),
-                width: 1.6,
-              ),
+              borderSide: const BorderSide(color: AppColors.azul, width: 1.6),
             ),
             prefixIcon: const Icon(
               Icons.mail_outline,
@@ -655,9 +577,9 @@ class _PanelFormularioLogin extends StatelessWidget {
         const Text(
           'Contraseña',
           style: TextStyle(
-            fontWeight: FontWeight.w600,
-            fontSize: 13,
-            color: Color(0xFF334155),
+            fontWeight: FontWeight.w700,
+            fontSize: 15,
+            color: AppColors.textoEtiqueta,
           ),
         ),
         const SizedBox(height: 8),
@@ -667,21 +589,18 @@ class _PanelFormularioLogin extends StatelessWidget {
           decoration: InputDecoration(
             hintText: 'Ingresa tu contraseña',
             filled: true,
-            fillColor: const Color(0xFFF8FAFC),
+            fillColor: AppColors.campo,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide.none,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+              borderSide: const BorderSide(color: AppColors.borde),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(
-                color: Color(0xFF0F9F8F),
-                width: 1.6,
-              ),
+              borderSide: const BorderSide(color: AppColors.azul, width: 1.6),
             ),
             prefixIcon: const Icon(
               Icons.lock_outline,
@@ -710,15 +629,15 @@ class _PanelFormularioLogin extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF2F2),
+              color: AppColors.errorFondo,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFFECACA)),
+              border: Border.all(color: AppColors.errorBorde),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.error_outline,
-                  color: Color(0xFFDC2626),
+                  color: AppColors.error,
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -726,7 +645,7 @@ class _PanelFormularioLogin extends StatelessWidget {
                   child: Text(
                     error,
                     style: const TextStyle(
-                      color: Color(0xFFB91C1C),
+                      color: AppColors.error,
                       fontSize: 13,
                     ),
                   ),
@@ -740,16 +659,19 @@ class _PanelFormularioLogin extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: AppColors.fondo,
                 borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: AppColors.borde),
               ),
               child: Column(
                 children: [
                   const Text(
                     'Tu código de solicitud (infórmalo al administrador)',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   SelectableText(
@@ -758,7 +680,7 @@ class _PanelFormularioLogin extends StatelessWidget {
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 6,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                 ],
@@ -785,8 +707,8 @@ class _PanelFormularioLogin extends StatelessWidget {
                   style: const TextStyle(fontSize: 13),
                 ),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF001E42),
-                  side: const BorderSide(color: Color(0xFFCBD5E1)),
+                  foregroundColor: AppColors.navy,
+                  side: const BorderSide(color: AppColors.borde),
                 ),
               ),
             ),
@@ -797,9 +719,7 @@ class _PanelFormularioLogin extends StatelessWidget {
               mensajeReenvio,
               style: TextStyle(
                 fontSize: 12,
-                color: exitoReenvio
-                    ? const Color(0xFF059669)
-                    : const Color(0xFFDC2626),
+                color: exitoReenvio ? AppColors.exito : AppColors.error,
               ),
             ),
           ],
@@ -808,16 +728,10 @@ class _PanelFormularioLogin extends StatelessWidget {
         const SizedBox(height: 28),
         SizedBox(
           width: double.infinity,
-          height: 50,
+          height: 54,
           child: ElevatedButton(
             onPressed: cargando ? null : onIngresar,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
+
             child: cargando
                 ? const SizedBox(
                     height: 20,
@@ -827,20 +741,9 @@ class _PanelFormularioLogin extends StatelessWidget {
                       strokeWidth: 2.4,
                     ),
                   )
-                : const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        'Ingresar',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Icon(Icons.arrow_forward, color: Colors.white, size: 18),
-                    ],
+                : const Text(
+                    'Ingresar',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
                   ),
           ),
         ),
