@@ -259,7 +259,7 @@ class DashboardScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(width: 8),
-              Image.asset('assets/Logo.png', height: 80),
+              Image.asset('assets/marca/logo_aconcagua.png', height: 80),
               const SizedBox(height: 20),
             ],
           ),

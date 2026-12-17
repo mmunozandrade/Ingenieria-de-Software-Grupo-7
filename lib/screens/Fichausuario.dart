@@ -183,7 +183,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                               ],
                             ),
                             child: Image.asset(
-                              'assets/Logo.png',
+                              'assets/marca/logo_aconcagua.png',
                               fit: BoxFit.contain,
                             ),
                           ),

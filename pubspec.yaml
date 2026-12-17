@@ -66,6 +66,21 @@ flutter:
 
   assets:
     - assets/Logo.png
+    - assets/marca/
+
+  # Tipografía de la plataforma: Nunito Sans (SIL Open Font License 1.1,
+  # ver assets/fuentes/OFL.txt). Incluida en la app para no depender de internet.
+  fonts:
+    - family: NunitoSans
+      fonts:
+        - asset: assets/fuentes/NunitoSans-400.ttf
+          weight: 400
+        - asset: assets/fuentes/NunitoSans-600.ttf
+          weight: 600
+        - asset: assets/fuentes/NunitoSans-700.ttf
+          weight: 700
+        - asset: assets/fuentes/NunitoSans-800.ttf
+          weight: 800
 
   # To add assets to your application, add an assets section, like this:
   # assets:

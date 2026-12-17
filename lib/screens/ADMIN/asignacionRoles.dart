@@ -249,7 +249,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Image.asset("assets/Logo.png", height: 60),
+                Image.asset("assets/marca/logo_aconcagua.png", height: 60),
                 const SizedBox(height: 15),
                 const Text(
                   "Gestión de Roles",

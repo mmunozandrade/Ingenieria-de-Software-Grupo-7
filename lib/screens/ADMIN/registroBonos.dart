@@ -33,7 +33,7 @@ class _RegistrarBonosState extends State<RegistrarBonos> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             //logo
-            Image.asset('assets/Logo.png', height: 80),
+            Image.asset('assets/marca/logo_aconcagua.png', height: 80),
             const SizedBox(height: 20),
             //titulo
             const Text(
