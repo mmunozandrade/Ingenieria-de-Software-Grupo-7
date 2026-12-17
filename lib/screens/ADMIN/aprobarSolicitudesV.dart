@@ -387,11 +387,7 @@ class _AprobarSolicitudesVState extends State<AprobarSolicitudesV> {
         AppColors.error,
         AppColors.errorFondo,
       ),
-      'Cancelada' => (
-        Icons.block,
-        AppColors.textoSecundario,
-        const Color(0xFFF1F5F9),
-      ),
+      'Cancelada' => (Icons.block, AppColors.textoSecundario, AppColors.fondo),
       _ => (Icons.hourglass_bottom, AppColors.alerta, AppColors.alertaFondo),
     };
     return Container(

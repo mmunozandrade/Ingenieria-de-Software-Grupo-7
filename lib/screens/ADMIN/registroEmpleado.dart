@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -151,7 +152,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
       builder: (ctx, child) => Theme(
         data: Theme.of(ctx).copyWith(
           colorScheme: const ColorScheme.light(
-            primary: Color(0xFF001E42),
+            primary: AppColors.navy,
             onPrimary: Colors.white,
           ),
         ),
@@ -297,9 +298,9 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           _esEdicion ? 'Editar Empleado' : 'Registrar Nuevo Empleado',
@@ -625,7 +626,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                         builder: (ctx, child) => Theme(
                           data: Theme.of(ctx).copyWith(
                             colorScheme: const ColorScheme.light(
-                              primary: Color(0xFF001E42),
+                              primary: AppColors.navy,
                               onPrimary: Colors.white,
                             ),
                           ),
@@ -674,14 +675,14 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           const Icon(
                             Icons.cake_outlined,
                             size: 16,
-                            color: Color(0xFF0D9488),
+                            color: AppColors.tealTexto,
                           ),
                           const SizedBox(width: 8),
                           Text(
                             'Edad calculada: ${_calcularEdad()} anos',
                             style: const TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.tealTexto,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -713,7 +714,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                     padding: const EdgeInsets.all(12),
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: AppColors.azulSuave,
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: const Color(0xFFBFDBFE)),
                     ),
@@ -725,24 +726,18 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 13,
-                            color: Color(0xFF1E3A8A),
+                            color: AppColors.navy,
                           ),
                         ),
                         SizedBox(height: 6),
                         Text(
                           '• Jefe: puede ver informacion de su area y tiene modulos de supervision.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF1E3A8A),
-                          ),
+                          style: TextStyle(fontSize: 12, color: AppColors.navy),
                         ),
                         SizedBox(height: 4),
                         Text(
                           '• Usuario: solo ve su propia informacion personal.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF1E3A8A),
-                          ),
+                          style: TextStyle(fontSize: 12, color: AppColors.navy),
                         ),
                       ],
                     ),
@@ -762,12 +757,12 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
-                        borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+                        borderSide: const BorderSide(color: AppColors.borde),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                           width: 1.8,
                         ),
                       ),
@@ -784,7 +779,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                             Icon(
                               Icons.person_outline,
                               size: 18,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.azul,
                             ),
                             SizedBox(width: 8),
                             Text('Usuario'),
@@ -880,7 +875,7 @@ class _RegistroEmpleadoState extends State<RegistroEmpleado> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF001E42),
+                        backgroundColor: AppColors.navy,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -920,7 +915,7 @@ class _SeccionTitulo extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: const BoxDecoration(
-            color: Color(0xFF001E42),
+            color: AppColors.navy,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -935,18 +930,18 @@ class _SeccionTitulo extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Icon(icono, color: const Color(0xFF001E42), size: 20),
+        Icon(icono, color: AppColors.navy, size: 20),
         const SizedBox(width: 8),
         Text(
           titulo,
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF001E42),
+            color: AppColors.navy,
           ),
         ),
         const SizedBox(width: 12),
-        const Expanded(child: Divider(color: Color(0xFFCBD5E1))),
+        const Expanded(child: Divider(color: AppColors.borde)),
       ],
     );
   }
@@ -986,15 +981,15 @@ class _Campo extends StatelessWidget {
         labelText: label,
         hintText: hint,
         filled: true,
-        fillColor: enabled ? Colors.white : const Color(0xFFF1F5F9),
+        fillColor: enabled ? Colors.white : AppColors.fondo,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+          borderSide: const BorderSide(color: AppColors.borde),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+          borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -1037,11 +1032,11 @@ class _Dropdown extends StatelessWidget {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+          borderSide: const BorderSide(color: AppColors.borde),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+          borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -1079,13 +1074,13 @@ class _SelectorFecha extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: const Color(0xFFCBD5E1)),
+          border: Border.all(color: AppColors.borde),
         ),
         child: Row(
           children: [
             const Icon(
               Icons.calendar_today_outlined,
-              color: Color(0xFF64748B),
+              color: AppColors.textoSecundario,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -1095,15 +1090,15 @@ class _SelectorFecha extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   color: fecha != null
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFF94A3B8),
+                      ? AppColors.texto
+                      : AppColors.placeholder,
                 ),
               ),
             ),
             if (fecha != null)
               const Icon(
                 Icons.check_circle_outline,
-                color: Color(0xFF0D9488),
+                color: AppColors.tealTexto,
                 size: 18,
               ),
           ],

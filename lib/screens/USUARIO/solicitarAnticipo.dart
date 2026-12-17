@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -108,11 +109,11 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
   Color _colorEstado(String estado) {
     switch (estado) {
       case 'aprobado':
-        return const Color(0xFF059669);
+        return AppColors.exito;
       case 'rechazado':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       default:
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
     }
   }
 
@@ -234,9 +235,9 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
   Widget build(BuildContext context) {
     final filtradas = _solicitudesFiltradas();
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF009A8D),
+        backgroundColor: AppColors.tealTexto,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Anticipo de Sueldo',
@@ -292,7 +293,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -302,7 +303,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -325,7 +326,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                           labelText: 'Monto del anticipo (CLP)',
                           prefixText: '\$ ',
                           filled: true,
-                          fillColor: const Color(0xFFF8FAFC),
+                          fillColor: AppColors.campo,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -373,7 +374,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                             _guardando ? 'Enviando...' : 'Solicitar Anticipo',
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF009A8D),
+                            backgroundColor: AppColors.tealTexto,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -393,7 +394,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -403,7 +404,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -420,7 +421,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                         const Text(
                           'Aún no tienes solicitudes de anticipo.',
                           style: TextStyle(
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                             fontSize: 13,
                           ),
                         )
@@ -428,7 +429,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                         const Text(
                           'No hay solicitudes para el período seleccionado.',
                           style: TextStyle(
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                             fontSize: 13,
                           ),
                         )
@@ -438,7 +439,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -459,7 +460,7 @@ class _SolicitarAnticipoScreenState extends State<SolicitarAnticipoScreen> {
                                         'Periodo: ${a['periodo']}',
                                         style: const TextStyle(
                                           fontSize: 12,
-                                          color: Color(0xFF64748B),
+                                          color: AppColors.textoSecundario,
                                         ),
                                       ),
                                     ],

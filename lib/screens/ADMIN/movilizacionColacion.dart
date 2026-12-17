@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -102,9 +103,9 @@ class _MovilizacionColacionScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Movilización y Colación',
@@ -139,19 +140,22 @@ class _MovilizacionColacionScreenState
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Montos fijos mensuales, no imponibles en su totalidad',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFBEB),
+                        color: AppColors.alertaFondo,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: const Color(0xFFFDE68A)),
                       ),
@@ -160,7 +164,7 @@ class _MovilizacionColacionScreenState
                           Icon(
                             Icons.info_outline,
                             size: 16,
-                            color: Color(0xFFD97706),
+                            color: AppColors.alerta,
                           ),
                           SizedBox(width: 8),
                           Expanded(
@@ -184,7 +188,7 @@ class _MovilizacionColacionScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Row(
                         children: [
@@ -196,7 +200,7 @@ class _MovilizacionColacionScreenState
                                   'Movilización',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -205,7 +209,7 @@ class _MovilizacionColacionScreenState
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                   ),
                                 ),
                               ],
@@ -214,7 +218,7 @@ class _MovilizacionColacionScreenState
                           Container(
                             width: 1,
                             height: 40,
-                            color: const Color(0xFFE2E8F0),
+                            color: AppColors.borde,
                           ),
                           const SizedBox(width: 20),
                           Expanded(
@@ -225,7 +229,7 @@ class _MovilizacionColacionScreenState
                                   'Colación',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -234,7 +238,7 @@ class _MovilizacionColacionScreenState
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                   ),
                                 ),
                               ],
@@ -255,7 +259,7 @@ class _MovilizacionColacionScreenState
                         border: Border.all(
                           color: _periodoConfirmado == false
                               ? const Color(0xFFFCA5A5)
-                              : const Color(0xFFE2E8F0),
+                              : AppColors.borde,
                           width: _periodoConfirmado == false ? 1.5 : 1,
                         ),
                       ),
@@ -267,7 +271,7 @@ class _MovilizacionColacionScreenState
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -275,7 +279,7 @@ class _MovilizacionColacionScreenState
                             'Una sola confirmación aplica los montos fijos automáticamente a todos los trabajadores en ese período, sin necesidad de registrarlos uno por uno.',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -363,7 +367,7 @@ class _MovilizacionColacionScreenState
                               width: double.infinity,
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFECFDF5),
+                                color: AppColors.exitoFondo,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -382,7 +386,7 @@ class _MovilizacionColacionScreenState
                               width: double.infinity,
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFEF2F2),
+                                color: AppColors.errorFondo,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Text(
@@ -414,7 +418,7 @@ class _MovilizacionColacionScreenState
                             child: ElevatedButton(
                               onPressed: _confirmandoMes ? null : _confirmarMes,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),

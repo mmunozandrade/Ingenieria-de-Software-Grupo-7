@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -74,9 +75,9 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           'Panel - $_departamento',
@@ -95,7 +96,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
       ),
       body: _cargando
           ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFF001E42)),
+              child: CircularProgressIndicator(color: AppColors.navy),
             )
           : _error.isNotEmpty
           ? Center(
@@ -104,7 +105,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                 children: [
                   const Icon(
                     Icons.group_off_outlined,
-                    color: Color(0xFFD97706),
+                    color: AppColors.alerta,
                     size: 64,
                   ),
                   const SizedBox(height: 16),
@@ -113,14 +114,17 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 8),
                   const Text(
                     'Su cuenta no tiene un área o equipo asignado.\nContacte al administrador.',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textoSecundario,
+                    ),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 32),
@@ -129,7 +133,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                     icon: const Icon(Icons.arrow_back),
                     label: const Text('Volver al Inicio'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF001E42),
+                      backgroundColor: AppColors.navy,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 24,
@@ -176,7 +180,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                               width: double.infinity,
                               padding: const EdgeInsets.all(20),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF001E42),
+                                color: AppColors.navy,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Column(
@@ -236,7 +240,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                                 Expanded(
                                   child: _TarjetaResumen(
                                     icono: Icons.beach_access_outlined,
-                                    color: const Color(0xFF0D9488),
+                                    color: AppColors.tealTexto,
                                     titulo: 'En\nVacaciones',
                                     valor: '${_enVacaciones.length}',
                                   ),
@@ -301,7 +305,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                             _SeccionTitulo(
                               icono: Icons.beach_access_outlined,
                               titulo: 'Actualmente de Vacaciones',
-                              color: const Color(0xFF0D9488),
+                              color: AppColors.tealTexto,
                             ),
                             const SizedBox(height: 12),
                             if (_enVacaciones.isEmpty)
@@ -357,7 +361,7 @@ class _PanelResumenJefeState extends State<PanelResumenJefe> {
                                   style: TextStyle(fontWeight: FontWeight.bold),
                                 ),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0D9488),
+                                  backgroundColor: AppColors.tealTexto,
                                   foregroundColor: Colors.white,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
@@ -458,7 +462,10 @@ class _TarjetaResumen extends StatelessWidget {
           Text(
             titulo,
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textoSecundario,
+            ),
           ),
         ],
       ),
@@ -487,17 +494,17 @@ class _TarjetaTrabajador extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Row(
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: const Color(0xFF001E42).withValues(alpha: 0.1),
+            backgroundColor: AppColors.navy.withValues(alpha: 0.1),
             child: Text(
               nombre[0].toUpperCase(),
               style: const TextStyle(
-                color: Color(0xFF001E42),
+                color: AppColors.navy,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -518,7 +525,7 @@ class _TarjetaTrabajador extends StatelessWidget {
                   cargo,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                   ),
                 ),
               ],
@@ -529,7 +536,10 @@ class _TarjetaTrabajador extends StatelessWidget {
             children: [
               Text(
                 fechaIngreso,
-                style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.placeholder,
+                ),
               ),
               Container(
                 margin: const EdgeInsets.only(top: 4),
@@ -545,7 +555,7 @@ class _TarjetaTrabajador extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 10,
                     color: tipoContrato == 'Indefinido'
-                        ? const Color(0xFF0D9488)
+                        ? AppColors.tealTexto
                         : const Color(0xFFF59E0B),
                     fontWeight: FontWeight.w500,
                   ),
@@ -580,7 +590,7 @@ class _TarjetaSolicitud extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFFFBEB),
+        color: AppColors.alertaFondo,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: const Color(0xFFFDE68A)),
       ),
@@ -660,7 +670,7 @@ class _TarjetaVacaciones extends StatelessWidget {
         children: [
           const Icon(
             Icons.beach_access_outlined,
-            color: Color(0xFF0D9488),
+            color: AppColors.tealTexto,
             size: 20,
           ),
           const SizedBox(width: 12),
@@ -679,7 +689,7 @@ class _TarjetaVacaciones extends StatelessWidget {
                   '$fechaInicio - $fechaFin',
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF0D9488),
+                    color: AppColors.tealTexto,
                   ),
                 ),
               ],
@@ -710,9 +720,9 @@ class _TarjetaContrato extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: AppColors.errorFondo,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFFECACA)),
+        border: Border.all(color: AppColors.errorBorde),
       ),
       child: Row(
         children: [
@@ -737,7 +747,7 @@ class _TarjetaContrato extends StatelessWidget {
                   cargo,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                   ),
                 ),
               ],
@@ -756,7 +766,10 @@ class _TarjetaContrato extends StatelessWidget {
               ),
               Text(
                 '$diasResta días',
-                style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.placeholder,
+                ),
               ),
             ],
           ),
@@ -777,14 +790,14 @@ class _MensajeVacio extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.campo,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Text(
         texto,
         textAlign: TextAlign.center,
-        style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+        style: const TextStyle(color: AppColors.placeholder, fontSize: 13),
       ),
     );
   }

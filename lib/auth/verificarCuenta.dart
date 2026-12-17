@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 460),
@@ -76,18 +77,19 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (_cargando) ...[
-                    const CircularProgressIndicator(color: Color(0xFF001E42)),
+                    const CircularProgressIndicator(color: AppColors.navy),
                     const SizedBox(height: 20),
                     const Text(
                       'Verificando tu cuenta...',
-                      style: TextStyle(fontSize: 15, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                   ] else ...[
                     Icon(
                       _exito ? Icons.check_circle_outline : Icons.error_outline,
-                      color: _exito
-                          ? const Color(0xFF059669)
-                          : const Color(0xFFDC2626),
+                      color: _exito ? AppColors.exito : AppColors.error,
                       size: 64,
                     ),
                     const SizedBox(height: 20),
@@ -96,7 +98,7 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 10),
@@ -105,7 +107,7 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textoSecundario,
                       ),
                     ),
                     const SizedBox(height: 28),
@@ -121,7 +123,7 @@ class _VerificarCuentaScreenState extends State<VerificarCuentaScreen> {
                           (route) => false,
                         ),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF001E42),
+                          backgroundColor: AppColors.navy,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),

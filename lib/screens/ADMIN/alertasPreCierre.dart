@@ -65,7 +65,7 @@ class _AlertasPreCierreScreenState extends State<AlertasPreCierreScreen> {
       case 'Sueldo bajo el mínimo legal':
         return AppColors.error;
       case 'Descuentos superan el total imponible':
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
       case 'Horas extra sin aprobación':
         return const Color(0xFF7C3AED);
       case 'Concepto sin clasificación':

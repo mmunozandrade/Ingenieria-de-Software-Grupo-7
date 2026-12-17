@@ -57,7 +57,7 @@ _Estado _estadoVista(String e) => switch (e) {
   'Cancelada' => const _Estado(
     Icons.block,
     AppColors.textoSecundario,
-    Color(0xFFF1F5F9),
+    AppColors.fondo,
   ),
   _ => const _Estado(
     Icons.hourglass_bottom,
@@ -335,7 +335,7 @@ class _VacacionesAreaJefeState extends State<VacacionesAreaJefe> {
               ? AppColors.exito
               : pe
               ? AppColors.alertaFondo
-              : (finde ? const Color(0xFFF1F5F9) : AppColors.campo),
+              : (finde ? AppColors.fondo : AppColors.campo),
           borderRadius: BorderRadius.circular(5),
           border: Border.all(
             color: esHoy

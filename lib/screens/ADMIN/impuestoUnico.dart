@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -139,7 +140,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                     'Se convertirá a UTM usando el valor de la UTM de ${_mesCalculadora.toString().padLeft(2, '0')}/$_anioCalculadora (\$${_valorUtmCalculadora!.toStringAsFixed(0)} CLP).',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textoSecundario,
                     ),
                   ),
                 const SizedBox(height: 10),
@@ -206,7 +207,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Sí'),
@@ -375,9 +376,9 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Impuesto Único',
@@ -412,13 +413,16 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Sobre la base tributable (imponible − AFP − salud − AFC trabajador), según tabla del SII',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 20),
 
@@ -429,7 +433,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -439,7 +443,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -447,7 +451,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                             'Toca cualquier celda resaltada para editarla. Los rangos se ingresan en CLP y se convierten a UTM automáticamente.',
                             style: TextStyle(
                               fontSize: 15,
-                              color: Color(0xFF475569),
+                              color: AppColors.textoEtiqueta,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -655,7 +659,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                                                   style: const TextStyle(
                                                     fontSize: 15,
                                                     fontWeight: FontWeight.w600,
-                                                    color: Color(0xFF1D4ED8),
+                                                    color: AppColors.azul,
                                                   ),
                                                 ),
                                               ),
@@ -689,7 +693,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                                                   style: const TextStyle(
                                                     fontSize: 15,
                                                     fontWeight: FontWeight.w600,
-                                                    color: Color(0xFF1D4ED8),
+                                                    color: AppColors.azul,
                                                   ),
                                                 ),
                                               ),
@@ -713,7 +717,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -756,9 +760,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                             Container(
                               margin: const EdgeInsets.only(top: 6),
                               decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               constraints: const BoxConstraints(maxHeight: 200),
@@ -785,14 +787,14 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                               margin: const EdgeInsets.only(top: 8),
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: AppColors.azulSuave,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Row(
                                 children: [
                                   const Icon(
                                     Icons.check_circle,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                     size: 16,
                                   ),
                                   const SizedBox(width: 8),
@@ -801,7 +803,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                                       'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                       style: const TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF1D4ED8),
+                                        color: AppColors.azul,
                                       ),
                                     ),
                                   ),
@@ -924,7 +926,7 @@ class _ImpuestoUnicoScreenState extends State<ImpuestoUnicoScreen> {
                                     ),
                               label: const Text('Calcular Impuesto Único'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -975,7 +977,7 @@ class _TarjetaResultado extends StatelessWidget {
             children: [
               const Icon(
                 Icons.receipt_long_outlined,
-                color: Color(0xFF1D4ED8),
+                color: AppColors.azul,
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -985,7 +987,7 @@ class _TarjetaResultado extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -993,7 +995,10 @@ class _TarjetaResultado extends StatelessWidget {
           ),
           Text(
             resultado['rut'] ?? '',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
           const Divider(height: 24),
 
@@ -1020,7 +1025,7 @@ class _TarjetaResultado extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -1031,24 +1036,18 @@ class _TarjetaResultado extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1D4ED8),
+                    color: AppColors.azul,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Factor: ${resultado['factor']} · Rebaja: ${resultado['rebaja_utm']} UTM',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF1D4ED8),
-                  ),
+                  style: const TextStyle(fontSize: 12, color: AppColors.azul),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Impuesto en UTM: ${resultado['impuesto_utm']}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF1D4ED8),
-                  ),
+                  style: const TextStyle(fontSize: 12, color: AppColors.azul),
                 ),
               ],
             ),
@@ -1063,7 +1062,7 @@ class _TarjetaResultado extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               Text(
@@ -1071,9 +1070,7 @@ class _TarjetaResultado extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: exento
-                      ? const Color(0xFF059669)
-                      : const Color(0xFFDC2626),
+                  color: exento ? AppColors.exito : AppColors.error,
                 ),
               ),
             ],
@@ -1093,7 +1090,7 @@ class _TarjetaResultado extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 13,
-              color: const Color(0xFF475569),
+              color: AppColors.textoEtiqueta,
               fontWeight: destacado ? FontWeight.w600 : FontWeight.normal,
             ),
           ),
@@ -1102,7 +1099,7 @@ class _TarjetaResultado extends StatelessWidget {
             style: TextStyle(
               fontSize: 13,
               fontWeight: destacado ? FontWeight.bold : FontWeight.w600,
-              color: const Color(0xFF0F172A),
+              color: AppColors.texto,
             ),
           ),
         ],

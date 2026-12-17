@@ -128,7 +128,7 @@ class _CalculoLiquidacionTotalNuevoScreenState
     _DefSeccion(
       'Cálculo Proporcional',
       Icons.calculate_outlined,
-      const Color(0xFF0D9488),
+      AppColors.tealTexto,
       'registro',
     ),
     _DefSeccion(
@@ -1329,7 +1329,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                               hintText: '—',
                               isDense: true,
                               filled: true,
-                              fillColor: const Color(0xFFF1F5F9),
+                              fillColor: AppColors.fondo,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -1451,7 +1451,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                             border: Border.all(
                               color: _subtipoPrestamo == 'Interno'
                                   ? AppColors.navy
-                                  : const Color(0xFFCBD5E1),
+                                  : AppColors.borde,
                             ),
                           ),
                           child: const Text(
@@ -1484,7 +1484,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                             border: Border.all(
                               color: _subtipoPrestamo == 'CajaCompensacion'
                                   ? AppColors.navy
-                                  : const Color(0xFFCBD5E1),
+                                  : AppColors.borde,
                             ),
                           ),
                           child: const Text(
@@ -1651,7 +1651,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -1849,7 +1849,7 @@ class _SeccionBonoImponibleState extends State<SeccionBonoImponible> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2075,7 +2075,7 @@ class _SeccionLicenciaMedicaState extends State<SeccionLicenciaMedica> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2291,7 +2291,7 @@ class _SeccionHorasExtrasState extends State<SeccionHorasExtras> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2413,7 +2413,7 @@ class _SeccionMovilizacionState extends State<SeccionMovilizacion> {
           ),
           child: const Row(
             children: [
-              Icon(Icons.info_outline, size: 16, color: Color(0xFFD97706)),
+              Icon(Icons.info_outline, size: 16, color: AppColors.alerta),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -2653,7 +2653,7 @@ class _SeccionBonoExcepcionalState extends State<SeccionBonoExcepcional> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2828,7 +2828,7 @@ class _SeccionAnticipoState extends State<SeccionAnticipo> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -3042,7 +3042,7 @@ class _SeccionCalculoProporcionalState
             ),
             child: const Text(
               'Los días trabajados se calculan automáticamente a partir de la fecha de ingreso registrada en el contrato del trabajador.',
-              style: TextStyle(fontSize: 12, color: Color(0xFF0D9488)),
+              style: TextStyle(fontSize: 12, color: AppColors.tealTexto),
             ),
           )
         else ...[
@@ -3057,7 +3057,7 @@ class _SeccionCalculoProporcionalState
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFFCBD5E1)),
+                border: Border.all(color: AppColors.borde),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -3122,7 +3122,7 @@ class _SeccionCalculoProporcionalState
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0D9488),
+                  backgroundColor: AppColors.tealTexto,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -3136,7 +3136,7 @@ class _SeccionCalculoProporcionalState
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -3379,7 +3379,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -3773,7 +3773,7 @@ class _SeccionValorUFState extends State<SeccionValorUF> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -4028,7 +4028,7 @@ class _SeccionTotalImponibleTopadoState
                     padding: EdgeInsets.only(top: 4),
                     child: Text(
                       '⚠ Se aplicó el tope (la base superó el tope configurado)',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFD97706)),
+                      style: TextStyle(fontSize: 11, color: AppColors.alerta),
                     ),
                   ),
                 const SizedBox(height: 14),
@@ -4051,7 +4051,7 @@ class _SeccionTotalImponibleTopadoState
                     padding: EdgeInsets.only(top: 4),
                     child: Text(
                       '⚠ Se aplicó el tope (la base superó el tope configurado)',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFD97706)),
+                      style: TextStyle(fontSize: 11, color: AppColors.alerta),
                     ),
                   ),
               ],
@@ -4081,7 +4081,7 @@ class _SeccionTotalImponibleTopadoState
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4261,7 +4261,7 @@ class _SeccionTotalTributableState extends State<SeccionTotalTributable> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4594,7 +4594,7 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4740,7 +4740,7 @@ class _SeccionImpuestoUnicoState extends State<SeccionImpuestoUnico> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -5002,7 +5002,7 @@ class _SeccionGratificacionState extends State<SeccionGratificacion> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -5347,7 +5347,7 @@ class _SeccionCotizacionesPrevisionalesState
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -5446,7 +5446,7 @@ class _SeccionDesgloseFinalState extends State<SeccionDesgloseFinal> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(

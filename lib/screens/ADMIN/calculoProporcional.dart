@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -182,7 +183,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
   }
 
   Color _colorMotivo(String motivo) =>
-      motivo == 'Ingreso' ? const Color(0xFF059669) : const Color(0xFFDC2626);
+      motivo == 'Ingreso' ? AppColors.exito : AppColors.error;
 
   @override
   Widget build(BuildContext context) {
@@ -190,9 +191,9 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cálculo Proporcional',
@@ -212,13 +213,16 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Art. 41 Código del Trabajo — para casos de ingreso o egreso durante el mes',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -228,7 +232,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -272,7 +276,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -297,14 +301,14 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -314,7 +318,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                   '${_sueldoBaseSeleccionado != null ? " · Sueldo base: \$${_sueldoBaseSeleccionado!.toStringAsFixed(0)}" : ""}',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -354,7 +358,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                     border: Border.all(
                                       color: seleccionado
                                           ? _colorMotivo(m)
-                                          : const Color(0xFFCBD5E1),
+                                          : AppColors.borde,
                                       width: seleccionado ? 1.6 : 1,
                                     ),
                                   ),
@@ -366,7 +370,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                       fontWeight: FontWeight.w600,
                                       color: seleccionado
                                           ? _colorMotivo(m)
-                                          : const Color(0xFF475569),
+                                          : AppColors.textoEtiqueta,
                                     ),
                                   ),
                                 ),
@@ -393,7 +397,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -403,7 +407,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                         min: 1,
                         max: 30,
                         divisions: 29,
-                        activeColor: const Color(0xFF001E42),
+                        activeColor: AppColors.navy,
                         label: '$_diasTrabajados',
                         onChanged: (v) =>
                             setState(() => _diasTrabajados = v.round()),
@@ -477,7 +481,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: const Color(0xFFBFDBFE)),
                           ),
@@ -488,7 +492,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                 'Sueldo diario: \$${_sueldoBaseSeleccionado!.toStringAsFixed(0)} ÷ 30 = \$${_sueldoDiario.toStringAsFixed(4)}',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -497,7 +501,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                 style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                             ],
@@ -559,7 +563,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                               : const Icon(Icons.calculate_outlined, size: 18),
                           label: const Text('Registrar Cálculo'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -577,7 +581,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -595,12 +599,12 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: const Center(
                       child: Text(
                         'No hay calculos registrados',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -612,7 +616,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Row(
                         children: [
@@ -652,7 +656,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                                   '${c['rut']} · ${c['dias_trabajados']} dias · Periodo: ${c['periodo']} · Registro: ${c['nombre_admin']}',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               ],
@@ -663,7 +667,7 @@ class _CalculoProporcionalScreenState extends State<CalculoProporcionalScreen> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                             ),
                           ),
                         ],

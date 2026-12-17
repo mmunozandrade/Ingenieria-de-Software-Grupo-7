@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -106,11 +107,11 @@ class _SolicitarHorasExtrasScreenState
   Color _colorEstado(String estado) {
     switch (estado) {
       case 'aprobada':
-        return const Color(0xFF059669);
+        return AppColors.exito;
       case 'rechazada':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       default:
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
     }
   }
 
@@ -221,9 +222,9 @@ class _SolicitarHorasExtrasScreenState
     final filtradas = _solicitudesFiltradas();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF009A8D),
+        backgroundColor: AppColors.tealTexto,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Horas Extras',
@@ -278,7 +279,7 @@ class _SolicitarHorasExtrasScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -288,7 +289,7 @@ class _SolicitarHorasExtrasScreenState
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -372,20 +373,20 @@ class _SolicitarHorasExtrasScreenState
                             selected: seleccionado,
                             onSelected: (_) =>
                                 setState(() => _horasSeleccionadas = valor),
-                            selectedColor: const Color(0xFF009A8D),
+                            selectedColor: AppColors.tealTexto,
                             labelStyle: TextStyle(
                               color: seleccionado
                                   ? Colors.white
-                                  : const Color(0xFF334155),
+                                  : AppColors.textoEtiqueta,
                               fontWeight: FontWeight.w600,
                             ),
-                            backgroundColor: const Color(0xFFF8FAFC),
+                            backgroundColor: AppColors.campo,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                               side: BorderSide(
                                 color: seleccionado
-                                    ? const Color(0xFF009A8D)
-                                    : const Color(0xFFE2E8F0),
+                                    ? AppColors.tealTexto
+                                    : AppColors.borde,
                               ),
                             ),
                           );
@@ -435,7 +436,7 @@ class _SolicitarHorasExtrasScreenState
                                 : 'Solicitar Horas Extras',
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF009A8D),
+                            backgroundColor: AppColors.tealTexto,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -455,7 +456,7 @@ class _SolicitarHorasExtrasScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -465,7 +466,7 @@ class _SolicitarHorasExtrasScreenState
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -482,7 +483,7 @@ class _SolicitarHorasExtrasScreenState
                         const Text(
                           'Aun no tienes solicitudes de horas extras.',
                           style: TextStyle(
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                             fontSize: 13,
                           ),
                         )
@@ -490,7 +491,7 @@ class _SolicitarHorasExtrasScreenState
                         const Text(
                           'No hay solicitudes para el período seleccionado.',
                           style: TextStyle(
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                             fontSize: 13,
                           ),
                         )
@@ -500,7 +501,7 @@ class _SolicitarHorasExtrasScreenState
                             margin: const EdgeInsets.only(bottom: 8),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -521,7 +522,7 @@ class _SolicitarHorasExtrasScreenState
                                         'Periodo: ${s['periodo']}',
                                         style: const TextStyle(
                                           fontSize: 12,
-                                          color: Color(0xFF64748B),
+                                          color: AppColors.textoSecundario,
                                         ),
                                       ),
                                       if ((s['observacion'] ?? '')
@@ -531,7 +532,7 @@ class _SolicitarHorasExtrasScreenState
                                           s['observacion'],
                                           style: const TextStyle(
                                             fontSize: 11.5,
-                                            color: Color(0xFF94A3B8),
+                                            color: AppColors.placeholder,
                                           ),
                                         ),
                                     ],

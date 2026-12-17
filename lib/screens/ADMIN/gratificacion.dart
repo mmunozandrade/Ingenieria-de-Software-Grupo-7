@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -312,9 +313,9 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Gratificación Legal',
@@ -334,13 +335,16 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Art. 50 (proporcional mensual) o Art. 47 (anual sobre utilidades)',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -351,7 +355,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: _cargandoConfig
                       ? const Center(child: CircularProgressIndicator())
@@ -459,7 +463,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                                     ? null
                                     : _guardarConfig,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF001E42),
+                                  backgroundColor: AppColors.navy,
                                   foregroundColor: Colors.white,
                                 ),
                                 child: Text(
@@ -481,7 +485,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -524,7 +528,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -549,14 +553,14 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -565,7 +569,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -675,9 +679,9 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                     padding: const EdgeInsets.all(20),
                     margin: const EdgeInsets.only(bottom: 16),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
+                      color: AppColors.campo,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: _cargandoDatosBase
                         ? const Center(
@@ -691,7 +695,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                             'No se pudieron cargar los datos base para este período.',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                             ),
                           )
                         : Column(
@@ -702,7 +706,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
-                                  color: Color(0xFF001E42),
+                                  color: AppColors.navy,
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -736,7 +740,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -831,7 +835,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -887,7 +891,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
                                 ),
                           label: const Text('Calcular Gratificación'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -927,7 +931,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
             style: TextStyle(
               fontSize: destacado ? 14 : 13,
               fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-              color: const Color(0xFF475569),
+              color: AppColors.textoEtiqueta,
             ),
           ),
           Text(
@@ -935,9 +939,7 @@ class _GratificacionScreenState extends State<GratificacionScreen> {
             style: TextStyle(
               fontSize: destacado ? 15 : 13,
               fontWeight: FontWeight.bold,
-              color: destacado
-                  ? const Color(0xFF1D4ED8)
-                  : const Color(0xFF0F172A),
+              color: destacado ? AppColors.azul : AppColors.texto,
             ),
           ),
         ],
@@ -969,7 +971,7 @@ class _TarjetaResultado extends StatelessWidget {
             children: [
               const Icon(
                 Icons.card_giftcard_outlined,
-                color: Color(0xFF1D4ED8),
+                color: AppColors.azul,
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -979,7 +981,7 @@ class _TarjetaResultado extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -987,7 +989,10 @@ class _TarjetaResultado extends StatelessWidget {
           ),
           Text(
             resultado['rut'] ?? '',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
           const Divider(height: 24),
           if (esProporcional) ...[
@@ -1006,7 +1011,7 @@ class _TarjetaResultado extends StatelessWidget {
                 padding: EdgeInsets.only(top: 4),
                 child: Text(
                   '⚠ Se aplicó el tope legal',
-                  style: TextStyle(fontSize: 12, color: Color(0xFFD97706)),
+                  style: TextStyle(fontSize: 12, color: AppColors.alerta),
                 ),
               ),
           ] else ...[
@@ -1031,7 +1036,7 @@ class _TarjetaResultado extends StatelessWidget {
               resultado['nota'] ?? '',
               style: const TextStyle(
                 fontSize: 11,
-                color: Color(0xFF94A3B8),
+                color: AppColors.placeholder,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -1045,7 +1050,7 @@ class _TarjetaResultado extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               Text(
@@ -1053,7 +1058,7 @@ class _TarjetaResultado extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1D4ED8),
+                  color: AppColors.azul,
                 ),
               ),
             ],
@@ -1072,7 +1077,10 @@ class _TarjetaResultado extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textoEtiqueta,
+              ),
             ),
           ),
           Text(
@@ -1080,7 +1088,7 @@ class _TarjetaResultado extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF0F172A),
+              color: AppColors.texto,
             ),
           ),
         ],

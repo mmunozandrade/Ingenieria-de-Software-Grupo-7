@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../Fichausuario.dart';
 import 'busquedaEmpleados.dart';
@@ -20,9 +21,9 @@ class GestionPersonalScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Gestión de Personal',
@@ -67,7 +68,7 @@ class GestionPersonalScreen extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.info_outline,
-                            color: Color(0xFF0D9488),
+                            color: AppColors.tealTexto,
                             size: 24,
                           ),
                           const SizedBox(width: 14),
@@ -110,7 +111,7 @@ class GestionPersonalScreen extends StatelessWidget {
                       children: [
                         _TarjetaGestion(
                           icono: Icons.person_outline,
-                          color: const Color(0xFF0D9488),
+                          color: AppColors.tealTexto,
                           titulo: 'Mi Ficha Personal',
                           descripcion:
                               'Ver y actualizar tu propia información personal, como trabajador del sistema.',
@@ -136,7 +137,7 @@ class GestionPersonalScreen extends StatelessWidget {
                         ),
                         _TarjetaGestion(
                           icono: Icons.person_add_alt_outlined,
-                          color: const Color(0xFFD97706),
+                          color: AppColors.alerta,
                           titulo: 'Cuentas Pendientes',
                           descripcion:
                               'Cuentas creadas por los trabajadores que aún no tienen sus datos personales completos.',
@@ -149,7 +150,7 @@ class GestionPersonalScreen extends StatelessWidget {
                         ),
                         _TarjetaGestion(
                           icono: Icons.check_circle_outline,
-                          color: const Color(0xFF059669),
+                          color: AppColors.exito,
                           titulo: 'Aprobar Solicitudes',
                           descripcion:
                               'Solicitudes de vacaciones que los trabajadores han enviado para tu revisión.',
@@ -189,7 +190,7 @@ class GestionPersonalScreen extends StatelessWidget {
                         ),
                         _TarjetaGestion(
                           icono: Icons.event_note_outlined,
-                          color: const Color(0xFF16A34A),
+                          color: AppColors.exito,
                           titulo: 'Registro de Asistencia',
                           descripcion:
                               'Registra manualmente el estado diario de cada trabajador (presente, ausente, licencia, vacaciones o feriado) y sus horas de entrada/salida.',
@@ -202,7 +203,7 @@ class GestionPersonalScreen extends StatelessWidget {
                         ),
                         _TarjetaGestion(
                           icono: Icons.payments_outlined,
-                          color: const Color(0xFFD97706),
+                          color: AppColors.alerta,
                           titulo: 'Aprobar Anticipos',
                           descripcion:
                               'Revisa y decide las solicitudes de anticipo de sueldo excepcional enviadas por los trabajadores.',
@@ -228,7 +229,7 @@ class GestionPersonalScreen extends StatelessWidget {
                         ),
                         _TarjetaGestion(
                           icono: Icons.assignment_late_outlined,
-                          color: const Color(0xFFDC2626),
+                          color: AppColors.error,
                           titulo: 'Finiquito',
                           descripcion:
                               'Registra la terminación de un trabajador y genera su finiquito con el desglose legal completo.',
@@ -279,7 +280,7 @@ class _TarjetaGestion extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: AppColors.borde),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
@@ -306,7 +307,7 @@ class _TarjetaGestion extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                 ),
               ),
               const SizedBox(height: 8),
@@ -315,7 +316,7 @@ class _TarjetaGestion extends StatelessWidget {
                   descripcion,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                     height: 1.4,
                   ),
                 ),

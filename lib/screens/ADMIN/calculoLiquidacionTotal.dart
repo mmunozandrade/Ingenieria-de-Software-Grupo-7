@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -89,31 +90,26 @@ class _CalculoLiquidacionTotalScreenState
     _DefSeccion(
       'Descuentos',
       Icons.remove_circle_outline,
-      const Color(0xFFDC2626),
+      AppColors.error,
       'registro',
     ),
     _DefSeccion(
       'Bonos Imponibles',
       Icons.add_circle_outline,
-      const Color(0xFF059669),
+      AppColors.exito,
       'registro',
     ),
     _DefSeccion(
       'Licencias Médicas',
       Icons.medical_services_outlined,
-      const Color(0xFF64748B),
+      AppColors.textoSecundario,
       'registro',
     ),
-    _DefSeccion(
-      'Horas Extras',
-      Icons.access_time,
-      const Color(0xFF1D4ED8),
-      'registro',
-    ),
+    _DefSeccion('Horas Extras', Icons.access_time, AppColors.azul, 'registro'),
     _DefSeccion(
       'Cálculo Proporcional',
       Icons.calculate_outlined,
-      const Color(0xFF0D9488),
+      AppColors.tealTexto,
       'registro',
     ),
     _DefSeccion(
@@ -128,12 +124,7 @@ class _CalculoLiquidacionTotalScreenState
       const Color(0xFFF59E0B),
       'registro',
     ),
-    _DefSeccion(
-      'Total Haberes',
-      Icons.functions,
-      const Color(0xFF1D4ED8),
-      'resumen',
-    ),
+    _DefSeccion('Total Haberes', Icons.functions, AppColors.azul, 'resumen'),
     _DefSeccion(
       'AFC, AFP/Salud, Tributable e Impuesto Único',
       Icons.health_and_safety_outlined,
@@ -161,13 +152,13 @@ class _CalculoLiquidacionTotalScreenState
     _DefSeccion(
       'Desglose de Liquidación',
       Icons.summarize_outlined,
-      const Color(0xFF059669),
+      AppColors.exito,
       'final',
     ),
     _DefSeccion(
       'Cerrar Liquidación',
       Icons.lock_outline,
-      const Color(0xFF001E42),
+      AppColors.navy,
       'final',
     ),
   ];
@@ -285,9 +276,9 @@ class _CalculoLiquidacionTotalScreenState
     final personaId = _empleadoSeleccionado?['id_empleado'] as int?;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cálculo de Liquidación Total',
@@ -307,13 +298,16 @@ class _CalculoLiquidacionTotalScreenState
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Elige el trabajador y el período una sola vez, y avanza paso a paso hasta el cierre',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -323,7 +317,7 @@ class _CalculoLiquidacionTotalScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -366,7 +360,7 @@ class _CalculoLiquidacionTotalScreenState
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -391,14 +385,14 @@ class _CalculoLiquidacionTotalScreenState
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF1D4ED8),
+                              color: AppColors.azul,
                             ),
                           ),
                         ),
@@ -471,7 +465,7 @@ class _CalculoLiquidacionTotalScreenState
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFFBEB),
+                      color: AppColors.alertaFondo,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: const Color(0xFFFDE68A)),
                     ),
@@ -500,7 +494,7 @@ class _CalculoLiquidacionTotalScreenState
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.placeholder,
                                 letterSpacing: 1,
                               ),
                             ),
@@ -511,9 +505,7 @@ class _CalculoLiquidacionTotalScreenState
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(
-                              color: abierta
-                                  ? def.color
-                                  : const Color(0xFFE2E8F0),
+                              color: abierta ? def.color : AppColors.borde,
                               width: abierta ? 1.4 : 1,
                             ),
                           ),
@@ -543,7 +535,7 @@ class _CalculoLiquidacionTotalScreenState
                                             fontSize: 14,
                                             color: abierta
                                                 ? def.color
-                                                : const Color(0xFF0F172A),
+                                                : AppColors.texto,
                                           ),
                                         ),
                                       ),
@@ -551,7 +543,7 @@ class _CalculoLiquidacionTotalScreenState
                                         abierta
                                             ? Icons.keyboard_arrow_up
                                             : Icons.keyboard_arrow_down,
-                                        color: const Color(0xFF94A3B8),
+                                        color: AppColors.placeholder,
                                       ),
                                     ],
                                   ),
@@ -670,7 +662,7 @@ class BannerYaRegistrado extends StatelessWidget {
               Icon(
                 Icons.check_circle_outline,
                 size: 16,
-                color: Color(0xFF059669),
+                color: AppColors.exito,
               ),
               SizedBox(width: 6),
               Text(
@@ -678,7 +670,7 @@ class BannerYaRegistrado extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF059669),
+                  color: AppColors.exito,
                 ),
               ),
             ],
@@ -1076,9 +1068,9 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.campo,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.borde),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1088,21 +1080,24 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF475569),
+                    color: AppColors.textoEtiqueta,
                   ),
                 ),
                 const SizedBox(height: 10),
                 if (widget.sueldoBase == null)
                   const Text(
                     'No se encontró el sueldo base del trabajador.',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.placeholder,
+                    ),
                   )
                 else
                   Text(
                     'Sueldo base: \$${widget.sueldoBase} CLP',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textoSecundario,
                     ),
                   ),
                 const SizedBox(height: 10),
@@ -1137,8 +1132,8 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: _montoInasistenciaCalculado != null
-                        ? const Color(0xFF059669)
-                        : const Color(0xFF94A3B8),
+                        ? AppColors.exito
+                        : AppColors.placeholder,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -1203,9 +1198,9 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.campo,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.borde),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1215,21 +1210,24 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF475569),
+                    color: AppColors.textoEtiqueta,
                   ),
                 ),
                 const SizedBox(height: 10),
                 if (widget.sueldoBase == null || widget.jornadaSemanal == null)
                   const Text(
                     'No se encontró sueldo base o jornada semanal del trabajador.',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.placeholder,
+                    ),
                   )
                 else
                   Text(
                     'Sueldo base: \$${widget.sueldoBase} CLP · Jornada: ${widget.jornadaSemanal} hrs/semana',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textoSecundario,
                     ),
                   ),
                 const SizedBox(height: 10),
@@ -1263,8 +1261,8 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
                     color: _montoRetrasoCalculado != null
-                        ? const Color(0xFF059669)
-                        : const Color(0xFF94A3B8),
+                        ? AppColors.exito
+                        : AppColors.placeholder,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -1352,9 +1350,9 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.campo,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.borde),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1382,8 +1380,8 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: _subtipoPrestamo == 'Interno'
-                                  ? const Color(0xFF001E42)
-                                  : const Color(0xFFCBD5E1),
+                                  ? AppColors.navy
+                                  : AppColors.borde,
                             ),
                           ),
                           child: const Text(
@@ -1415,8 +1413,8 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                               color: _subtipoPrestamo == 'CajaCompensacion'
-                                  ? const Color(0xFF001E42)
-                                  : const Color(0xFFCBD5E1),
+                                  ? AppColors.navy
+                                  : AppColors.borde,
                             ),
                           ),
                           child: const Text(
@@ -1470,7 +1468,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Text(
                         _montoCuotaCalculado != null
@@ -1480,8 +1478,8 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: _montoCuotaCalculado != null
-                              ? const Color(0xFF059669)
-                              : const Color(0xFF94A3B8),
+                              ? AppColors.exito
+                              : AppColors.placeholder,
                         ),
                       ),
                     )
@@ -1567,7 +1565,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFDC2626),
+                  backgroundColor: AppColors.error,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -1581,7 +1579,7 @@ class _SeccionDescuentoState extends State<SeccionDescuento> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -1766,7 +1764,7 @@ class _SeccionBonoImponibleState extends State<SeccionBonoImponible> {
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF059669),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(_enviando ? 'Guardando...' : 'Confirmar Bono'),
@@ -1778,7 +1776,7 @@ class _SeccionBonoImponibleState extends State<SeccionBonoImponible> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -1992,7 +1990,7 @@ class _SeccionLicenciaMedicaState extends State<SeccionLicenciaMedica> {
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF64748B),
+                  backgroundColor: AppColors.textoSecundario,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(_enviando ? 'Guardando...' : 'Confirmar Licencia'),
@@ -2004,7 +2002,7 @@ class _SeccionLicenciaMedicaState extends State<SeccionLicenciaMedica> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2150,7 +2148,7 @@ class _SeccionHorasExtrasState extends State<SeccionHorasExtras> {
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1D4ED8),
+                  backgroundColor: AppColors.azul,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -2164,7 +2162,7 @@ class _SeccionHorasExtrasState extends State<SeccionHorasExtras> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2280,13 +2278,13 @@ class _SeccionMovilizacionState extends State<SeccionMovilizacion> {
           padding: const EdgeInsets.all(10),
           margin: const EdgeInsets.only(bottom: 10),
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFBEB),
+            color: AppColors.alertaFondo,
             borderRadius: BorderRadius.circular(8),
             border: Border.all(color: const Color(0xFFFDE68A)),
           ),
           child: const Row(
             children: [
-              Icon(Icons.info_outline, size: 16, color: Color(0xFFD97706)),
+              Icon(Icons.info_outline, size: 16, color: AppColors.alerta),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -2305,14 +2303,17 @@ class _SeccionMovilizacionState extends State<SeccionMovilizacion> {
                 children: [
                   const Text(
                     'Movilización',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   Text(
                     '\$$_montoFijoMovilizacion CLP',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                 ],
@@ -2324,14 +2325,17 @@ class _SeccionMovilizacionState extends State<SeccionMovilizacion> {
                 children: [
                   const Text(
                     'Colación',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   Text(
                     '\$$_montoFijoColacion CLP',
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                 ],
@@ -2531,7 +2535,7 @@ class _SeccionBonoExcepcionalState extends State<SeccionBonoExcepcional> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2705,7 +2709,7 @@ class _SeccionAnticipoState extends State<SeccionAnticipo> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2798,7 +2802,7 @@ class _SeccionCalculoProporcionalState
       children: [
         const Text(
           'Solo aplica si hubo ingreso o egreso a mitad de mes. Si no aplica, toca "Siguiente sin registrar".',
-          style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+          style: TextStyle(fontSize: 11, color: AppColors.placeholder),
         ),
         const SizedBox(height: 10),
         Row(
@@ -2835,7 +2839,7 @@ class _SeccionCalculoProporcionalState
           min: 1,
           max: 30,
           divisions: 29,
-          activeColor: const Color(0xFF0D9488),
+          activeColor: AppColors.tealTexto,
           onChanged: (v) => setState(() => _dias = v.round()),
         ),
         const SizedBox(height: 10),
@@ -2847,7 +2851,7 @@ class _SeccionCalculoProporcionalState
               child: ElevatedButton(
                 onPressed: _enviando ? null : _enviar,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0D9488),
+                  backgroundColor: AppColors.tealTexto,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(_enviando ? 'Guardando...' : 'Confirmar'),
@@ -2859,7 +2863,7 @@ class _SeccionCalculoProporcionalState
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -2939,7 +2943,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
       children: [
         const Text(
           'Suma todo lo registrado arriba: sueldo (o proporcional), horas extras, bonos, excedente de movilización/colación y gratificación legal.',
-          style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+          style: TextStyle(fontSize: 11, color: AppColors.placeholder),
         ),
         const SizedBox(height: 10),
         if (_error.isNotEmpty) _MensajeResultado(mensaje: _error, exito: false),
@@ -2949,7 +2953,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -2996,7 +3000,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
-                        color: Color(0xFF1D4ED8),
+                        color: AppColors.azul,
                       ),
                     ),
                     Text(
@@ -3004,7 +3008,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
-                        color: Color(0xFF1D4ED8),
+                        color: AppColors.azul,
                       ),
                     ),
                   ],
@@ -3019,7 +3023,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
               child: ElevatedButton(
                 onPressed: _cargando ? null : _calcular,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1D4ED8),
+                  backgroundColor: AppColors.azul,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -3034,7 +3038,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -3060,7 +3064,10 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 12, color: Color(0xFF475569)),
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.textoEtiqueta,
+              ),
             ),
           ),
           Text(
@@ -3068,7 +3075,7 @@ class _SeccionTotalImponibleState extends State<SeccionTotalImponible> {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF0F172A),
+              color: AppColors.texto,
             ),
           ),
         ],
@@ -3257,9 +3264,7 @@ class _SeccionValorUFState extends State<SeccionValorUF> {
         style: TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.bold,
-          color: valor != null
-              ? const Color(0xFF059669)
-              : const Color(0xFF94A3B8),
+          color: valor != null ? AppColors.exito : AppColors.placeholder,
         ),
       ),
     );
@@ -3280,7 +3285,7 @@ class _SeccionValorUFState extends State<SeccionValorUF> {
       children: [
         const Text(
           'Ingresa el valor de la UF del período, y luego el multiplicador de cada tope; el sistema calcula el monto en CLP automáticamente.',
-          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+          style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
         ),
         const SizedBox(height: 18),
         const Text(
@@ -3357,7 +3362,7 @@ class _SeccionValorUFState extends State<SeccionValorUF> {
               child: ElevatedButton(
                 onPressed: widget.onDone,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF16A34A),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   textStyle: const TextStyle(
@@ -3447,7 +3452,7 @@ class _SeccionTotalImponibleTopadoState
               style: TextStyle(
                 fontSize: destacado ? 13 : 12,
                 fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-                color: const Color(0xFF475569),
+                color: AppColors.textoEtiqueta,
               ),
             ),
           ),
@@ -3457,10 +3462,8 @@ class _SeccionTotalImponibleTopadoState
               fontSize: destacado ? 14 : 12,
               fontWeight: FontWeight.bold,
               color: destacado
-                  ? const Color(0xFF1D4ED8)
-                  : (esDescuento
-                        ? const Color(0xFFDC2626)
-                        : const Color(0xFF0F172A)),
+                  ? AppColors.azul
+                  : (esDescuento ? AppColors.error : AppColors.texto),
             ),
           ),
         ],
@@ -3476,7 +3479,7 @@ class _SeccionTotalImponibleTopadoState
       children: [
         const Text(
           'Base sin tope: sueldo + horas extras + bonos imponibles + bono excepcional imponible + gratificación. Se limita al tope de AFP/Salud y al de AFC por separado (según los valores configurados).',
-          style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+          style: TextStyle(fontSize: 11, color: AppColors.placeholder),
         ),
         const SizedBox(height: 10),
         if (_error.isNotEmpty) _MensajeResultado(mensaje: _error, exito: false),
@@ -3486,7 +3489,7 @@ class _SeccionTotalImponibleTopadoState
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -3497,7 +3500,7 @@ class _SeccionTotalImponibleTopadoState
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
-                    color: Color(0xFF1D4ED8),
+                    color: AppColors.azul,
                   ),
                 ),
                 _fila('Sueldo base', desglose['sueldo_base_considerado']),
@@ -3520,7 +3523,7 @@ class _SeccionTotalImponibleTopadoState
                   'Valor UF: \$${_resultado!['valor_uf']} CLP',
                   style: const TextStyle(
                     fontSize: 11,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -3529,7 +3532,7 @@ class _SeccionTotalImponibleTopadoState
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
-                    color: Color(0xFF059669),
+                    color: AppColors.exito,
                   ),
                 ),
                 _fila('Tope AFP/Salud', _resultado!['tope_afp_salud']),
@@ -3543,7 +3546,7 @@ class _SeccionTotalImponibleTopadoState
                     padding: EdgeInsets.only(top: 4),
                     child: Text(
                       '⚠ Se aplicó el tope (la base superó el tope configurado)',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFD97706)),
+                      style: TextStyle(fontSize: 11, color: AppColors.alerta),
                     ),
                   ),
                 const SizedBox(height: 14),
@@ -3552,7 +3555,7 @@ class _SeccionTotalImponibleTopadoState
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 12,
-                    color: Color(0xFF059669),
+                    color: AppColors.exito,
                   ),
                 ),
                 _fila('Tope AFC', _resultado!['tope_afc']),
@@ -3566,7 +3569,7 @@ class _SeccionTotalImponibleTopadoState
                     padding: EdgeInsets.only(top: 4),
                     child: Text(
                       '⚠ Se aplicó el tope (la base superó el tope configurado)',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFD97706)),
+                      style: TextStyle(fontSize: 11, color: AppColors.alerta),
                     ),
                   ),
               ],
@@ -3579,7 +3582,7 @@ class _SeccionTotalImponibleTopadoState
               child: ElevatedButton(
                 onPressed: _cargando ? null : _calcular,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1D4ED8),
+                  backgroundColor: AppColors.azul,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -3596,7 +3599,7 @@ class _SeccionTotalImponibleTopadoState
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -3684,7 +3687,7 @@ class _SeccionTotalTributableState extends State<SeccionTotalTributable> {
               style: TextStyle(
                 fontSize: destacado ? 13 : 12,
                 fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-                color: const Color(0xFF475569),
+                color: AppColors.textoEtiqueta,
               ),
             ),
           ),
@@ -3694,10 +3697,8 @@ class _SeccionTotalTributableState extends State<SeccionTotalTributable> {
               fontSize: destacado ? 14 : 12,
               fontWeight: FontWeight.bold,
               color: destacado
-                  ? const Color(0xFF1D4ED8)
-                  : (esDescuento
-                        ? const Color(0xFFDC2626)
-                        : const Color(0xFF0F172A)),
+                  ? AppColors.azul
+                  : (esDescuento ? AppColors.error : AppColors.texto),
             ),
           ),
         ],
@@ -3712,7 +3713,7 @@ class _SeccionTotalTributableState extends State<SeccionTotalTributable> {
       children: [
         const Text(
           'Total imponible (sin tope) menos AFP, Salud y AFC del trabajador — es la base sobre la que se calcula el Impuesto Único.',
-          style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+          style: TextStyle(fontSize: 11, color: AppColors.placeholder),
         ),
         const SizedBox(height: 10),
         if (_error.isNotEmpty) _MensajeResultado(mensaje: _error, exito: false),
@@ -3722,7 +3723,7 @@ class _SeccionTotalTributableState extends State<SeccionTotalTributable> {
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -3778,7 +3779,7 @@ class _SeccionTotalTributableState extends State<SeccionTotalTributable> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -3934,7 +3935,7 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
               style: TextStyle(
                 fontSize: destacado ? 13 : 12,
                 fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-                color: const Color(0xFF475569),
+                color: AppColors.textoEtiqueta,
               ),
             ),
           ),
@@ -3944,10 +3945,8 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
               fontSize: destacado ? 14 : 12,
               fontWeight: FontWeight.bold,
               color: destacado
-                  ? const Color(0xFF1D4ED8)
-                  : (esDescuento
-                        ? const Color(0xFFDC2626)
-                        : const Color(0xFF0F172A)),
+                  ? AppColors.azul
+                  : (esDescuento ? AppColors.error : AppColors.texto),
             ),
           ),
         ],
@@ -3968,7 +3967,7 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 13,
-              color: Color(0xFF1D4ED8),
+              color: AppColors.azul,
             ),
           ),
           const SizedBox(height: 6),
@@ -3977,7 +3976,7 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
             padding: const EdgeInsets.all(12),
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -4053,13 +4052,13 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 13,
-              color: Color(0xFF1D4ED8),
+              color: AppColors.azul,
             ),
           ),
           const SizedBox(height: 4),
           const Text(
             'Total imponible (sin tope) menos AFP, Salud y AFC — es la base sobre la que se calcula el Impuesto Único.',
-            style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+            style: TextStyle(fontSize: 11, color: AppColors.placeholder),
           ),
           const SizedBox(height: 8),
           Container(
@@ -4067,7 +4066,7 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
             padding: const EdgeInsets.all(14),
             margin: const EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -4170,7 +4169,7 @@ class _SeccionAfcYAfpSaludState extends State<SeccionAfcYAfpSalud> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4294,7 +4293,7 @@ class _SeccionImpuestoUnicoState extends State<SeccionImpuestoUnico> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4466,7 +4465,10 @@ class _SeccionGratificacionState extends State<SeccionGratificacion> {
       children: [
         Text(
           'Modalidad configurada: $_modalidad',
-          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+          style: const TextStyle(
+            fontSize: 12,
+            color: AppColors.textoSecundario,
+          ),
         ),
         if (_modalidad == 'Proporcional') ...[
           const SizedBox(height: 12),
@@ -4552,7 +4554,7 @@ class _SeccionGratificacionState extends State<SeccionGratificacion> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4684,7 +4686,7 @@ class _SeccionCotizacionesPrevisionalesState
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.texto,
                   ),
                 ),
               ),
@@ -4693,7 +4695,7 @@ class _SeccionCotizacionesPrevisionalesState
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                 ),
               ),
             ],
@@ -4704,14 +4706,15 @@ class _SeccionCotizacionesPrevisionalesState
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
-              color: esAporteEmpresa
-                  ? const Color(0xFF1D4ED8)
-                  : const Color(0xFF15803D),
+              color: esAporteEmpresa ? AppColors.azul : const Color(0xFF15803D),
             ),
           ),
           Text(
             item['donde_pagar'],
-            style: const TextStyle(fontSize: 11, color: Color(0xFF475569)),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textoEtiqueta,
+            ),
           ),
         ],
       ),
@@ -4726,7 +4729,7 @@ class _SeccionCotizacionesPrevisionalesState
       children: [
         const Text(
           'Cuadro de referencia: todo lo que la Empresa debe pagar a terceros por este trabajador este período (lo descontado + los aportes propios de la Empresa). No modifica el Líquido a Pagar del trabajador.',
-          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+          style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
         ),
         const SizedBox(height: 14),
         if (_error.isNotEmpty) _MensajeResultado(mensaje: _error, exito: false),
@@ -4737,7 +4740,7 @@ class _SeccionCotizacionesPrevisionalesState
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 8),
@@ -4769,7 +4772,7 @@ class _SeccionCotizacionesPrevisionalesState
             width: double.infinity,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
+              color: AppColors.exitoFondo,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: const Color(0xFFA7F3D0)),
             ),
@@ -4784,7 +4787,7 @@ class _SeccionCotizacionesPrevisionalesState
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     Text(
@@ -4792,7 +4795,7 @@ class _SeccionCotizacionesPrevisionalesState
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF059669),
+                        color: AppColors.exito,
                       ),
                     ),
                   ],
@@ -4850,10 +4853,7 @@ class _SeccionCotizacionesPrevisionalesState
                 ),
                 Text(
                   'Sueldo líquido aproximado: \$${formatearMiles(_resultadoCostoEmpleador!['sueldo_liquido_aproximado'])} CLP',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF059669),
-                  ),
+                  style: const TextStyle(fontSize: 12, color: AppColors.exito),
                 ),
               ],
             ),
@@ -4868,7 +4868,7 @@ class _SeccionCotizacionesPrevisionalesState
               child: ElevatedButton(
                 onPressed: _cargando ? null : _calcular,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF001E42),
+                  backgroundColor: AppColors.navy,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -4886,7 +4886,7 @@ class _SeccionCotizacionesPrevisionalesState
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -4970,7 +4970,7 @@ class _SeccionDesgloseFinalState extends State<SeccionDesgloseFinal> {
               child: ElevatedButton(
                 onPressed: _cargando ? null : _calcular,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF059669),
+                  backgroundColor: AppColors.exito,
                   foregroundColor: Colors.white,
                 ),
                 child: Text(
@@ -4985,7 +4985,7 @@ class _SeccionDesgloseFinalState extends State<SeccionDesgloseFinal> {
                 child: ElevatedButton(
                   onPressed: widget.onDone,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF16A34A),
+                    backgroundColor: AppColors.exito,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     textStyle: const TextStyle(
@@ -5071,7 +5071,7 @@ class _SeccionCerrarLiquidacionState extends State<SeccionCerrarLiquidacion> {
       children: [
         const Text(
           'Esta acción consolida y bloquea la liquidación de este período. Ya no se podrán agregar más descuentos, bonos u otros conceptos.',
-          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+          style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
         ),
         const SizedBox(height: 12),
         _MensajeResultado(mensaje: _mensaje, exito: _exito),
@@ -5081,7 +5081,7 @@ class _SeccionCerrarLiquidacionState extends State<SeccionCerrarLiquidacion> {
             padding: const EdgeInsets.all(12),
             margin: const EdgeInsets.only(bottom: 10),
             decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
+              color: AppColors.exitoFondo,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -5089,7 +5089,7 @@ class _SeccionCerrarLiquidacionState extends State<SeccionCerrarLiquidacion> {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF059669),
+                color: AppColors.exito,
               ),
             ),
           ),
@@ -5099,7 +5099,7 @@ class _SeccionCerrarLiquidacionState extends State<SeccionCerrarLiquidacion> {
             onPressed: (_enviando || _exito) ? null : _cerrar,
             icon: const Icon(Icons.lock_outline, size: 18),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             label: Text(

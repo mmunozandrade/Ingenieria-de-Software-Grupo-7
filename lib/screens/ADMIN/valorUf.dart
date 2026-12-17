@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -159,9 +160,9 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Valor UF y Topes',
@@ -183,7 +184,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.borde),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,7 +192,10 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                 const Text(
                   'Ingresa el valor de la UF del período, y luego el multiplicador de cada tope; '
                   'el sistema calcula el monto en CLP automáticamente.',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
                 Row(
@@ -332,7 +336,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                   child: ElevatedButton(
                     onPressed: _enviando ? null : _registrarValorUf,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF001E42),
+                      backgroundColor: AppColors.navy,
                       foregroundColor: Colors.white,
                     ),
                     child: Text(
@@ -349,7 +353,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.borde),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -359,7 +363,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -373,7 +377,10 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                 else if (_valores.isEmpty)
                   const Text(
                     'Aún no hay valores de UF registrados.',
-                    style: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppColors.placeholder,
+                    ),
                   )
                 else
                   ..._valores.map(
@@ -381,7 +388,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF8FAFC),
+                        color: AppColors.campo,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Column(
@@ -402,7 +409,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
-                                  color: Color(0xFF0D9488),
+                                  color: AppColors.tealTexto,
                                 ),
                               ),
                             ],
@@ -412,14 +419,14 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                             'Tope AFP/Salud: \$${v['tope_afp_salud']} CLP',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           Text(
                             'Tope AFC: \$${v['tope_afc']} CLP',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -427,7 +434,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
                             'Ingresado por ${v['nombre_admin']} · ${v['fecha_ingreso']}',
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                             ),
                           ),
                         ],
@@ -493,9 +500,7 @@ class _ValorUfScreenState extends State<ValorUfScreen> {
         style: TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.bold,
-          color: valor != null
-              ? const Color(0xFF059669)
-              : const Color(0xFF94A3B8),
+          color: valor != null ? AppColors.exito : AppColors.placeholder,
         ),
       ),
     );

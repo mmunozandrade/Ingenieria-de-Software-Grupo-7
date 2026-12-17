@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -131,9 +132,9 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Valor UTM Mensual',
@@ -168,13 +169,16 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Necesario para calcular el Impuesto Único de Segunda Categoría. Se debe ingresar antes de cerrar las remuneraciones del periodo.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 24),
 
@@ -184,7 +188,7 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -334,7 +338,7 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                                     ),
                               label: const Text('Guardar Valor UTM'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -352,7 +356,7 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -370,12 +374,12 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: AppColors.borde),
                         ),
                         child: const Center(
                           child: Text(
                             'No hay valores UTM registrados',
-                            style: TextStyle(color: Color(0xFF64748B)),
+                            style: TextStyle(color: AppColors.textoSecundario),
                           ),
                         ),
                       )
@@ -387,7 +391,7 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                           ),
                           child: Row(
                             children: [
@@ -397,7 +401,7 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                                   vertical: 5,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEFF6FF),
+                                  color: AppColors.azulSuave,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
@@ -405,7 +409,7 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                                   style: const TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -419,14 +423,14 @@ class _ValorUtmScreenState extends State<ValorUtmScreen> {
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 14,
-                                        color: Color(0xFF0F172A),
+                                        color: AppColors.texto,
                                       ),
                                     ),
                                     Text(
                                       'Registrado por ${v['nombre_admin']} · ${v['fecha_ingreso']}',
                                       style: const TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                     ),
                                   ],

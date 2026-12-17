@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'registrarFiniquito.dart';
 
@@ -12,9 +13,9 @@ class FiniquitoHubScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Finiquito',
@@ -34,19 +35,22 @@ class FiniquitoHubScreen extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 6),
                 const Text(
                   'Registra la desvinculación de un trabajador y genera su finiquito con el desglose legal completo.',
-                  style: TextStyle(fontSize: 13.5, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
                 _TarjetaFiniquito(
                   icono: Icons.assignment_late_outlined,
-                  color: const Color(0xFFDC2626),
+                  color: AppColors.error,
                   titulo: 'Registrar Finiquito',
                   descripcion:
                       'Ingresa la fecha de término y la causal de desvinculación, revisa el desglose calculado automáticamente, y aprueba el finiquito.',
@@ -94,7 +98,7 @@ class _TarjetaFiniquito extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: AppColors.borde),
           ),
           child: Row(
             children: [
@@ -117,7 +121,7 @@ class _TarjetaFiniquito extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.texto,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -125,7 +129,7 @@ class _TarjetaFiniquito extends StatelessWidget {
                       descripcion,
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textoSecundario,
                         height: 1.4,
                       ),
                     ),

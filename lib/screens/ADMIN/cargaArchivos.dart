@@ -316,7 +316,7 @@ class _RequisitosArchivoCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.info_outline, color: Color(0xFF2563EB), size: 20),
+          const Icon(Icons.info_outline, color: AppColors.azul, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -327,7 +327,7 @@ class _RequisitosArchivoCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1E3A8A),
+                    color: AppColors.navy,
                   ),
                 ),
                 SizedBox(height: 8),
@@ -371,7 +371,7 @@ class _ZonaCargaArchivo extends StatelessWidget {
           color: const Color(0xFFFAFAFA),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: seleccionado ? AppColors.teal : const Color(0xFFCBD5E1),
+            color: seleccionado ? AppColors.teal : AppColors.borde,
             width: seleccionado ? 1.8 : 1.4,
           ),
         ),
@@ -641,7 +641,7 @@ class _BulletText extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 height: 1.3,
-                color: Color(0xFF1E3A8A),
+                color: AppColors.navy,
               ),
             ),
           ),
@@ -674,7 +674,7 @@ class _BulletTextConEtiqueta extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 13,
                   height: 1.3,
-                  color: Color(0xFF1E3A8A),
+                  color: AppColors.navy,
                 ),
                 children: [
                   TextSpan(

@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -415,22 +416,22 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
   Color _colorTipo(String tipo) {
     switch (tipo) {
       case 'Inasistencia':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       case 'Retraso':
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
       case 'Prestamo':
         return const Color(0xFF7C3AED);
       default:
-        return const Color(0xFF64748B);
+        return AppColors.textoSecundario;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registrar Descuentos',
@@ -450,13 +451,16 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Inasistencia, retraso o prestamo — se registra en la liquidacion del periodo',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -467,7 +471,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -511,7 +515,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -536,14 +540,14 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -552,7 +556,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -598,7 +602,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                     border: Border.all(
                                       color: seleccionado
                                           ? _colorTipo(t)
-                                          : const Color(0xFFCBD5E1),
+                                          : AppColors.borde,
                                       width: seleccionado ? 1.6 : 1,
                                     ),
                                   ),
@@ -612,7 +616,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                         size: 16,
                                         color: seleccionado
                                             ? _colorTipo(t)
-                                            : const Color(0xFF94A3B8),
+                                            : AppColors.placeholder,
                                       ),
                                       const SizedBox(width: 6),
                                       Flexible(
@@ -624,7 +628,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                             fontWeight: FontWeight.w600,
                                             color: seleccionado
                                                 ? _colorTipo(t)
-                                                : const Color(0xFF475569),
+                                                : AppColors.textoEtiqueta,
                                           ),
                                         ),
                                       ),
@@ -645,9 +649,9 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                           padding: const EdgeInsets.all(14),
                           margin: const EdgeInsets.only(bottom: 16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: AppColors.campo,
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -657,7 +661,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF475569),
+                                  color: AppColors.textoEtiqueta,
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -666,7 +670,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   'Selecciona un trabajador para ver su sueldo base.',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF94A3B8),
+                                    color: AppColors.placeholder,
                                   ),
                                 )
                               else
@@ -674,7 +678,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   'Sueldo base: \$$_sueldoBaseTrabajador CLP',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               const SizedBox(height: 10),
@@ -712,8 +716,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
                                   color: _montoInasistenciaCalculado != null
-                                      ? const Color(0xFF059669)
-                                      : const Color(0xFF94A3B8),
+                                      ? AppColors.exito
+                                      : AppColors.placeholder,
                                 ),
                               ),
                               const SizedBox(height: 16),
@@ -767,16 +771,14 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                      color: const Color(0xFFCBD5E1),
-                                    ),
+                                    border: Border.all(color: AppColors.borde),
                                   ),
                                   child: Row(
                                     children: [
                                       const Icon(
                                         Icons.date_range,
                                         size: 18,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                       const SizedBox(width: 10),
                                       Text(
@@ -786,8 +788,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                         style: TextStyle(
                                           fontSize: 13,
                                           color: _rangoInasistencia != null
-                                              ? const Color(0xFF0F172A)
-                                              : const Color(0xFF94A3B8),
+                                              ? AppColors.texto
+                                              : AppColors.placeholder,
                                         ),
                                       ),
                                     ],
@@ -806,9 +808,9 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                           padding: const EdgeInsets.all(14),
                           margin: const EdgeInsets.only(bottom: 16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: AppColors.campo,
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -818,7 +820,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF475569),
+                                  color: AppColors.textoEtiqueta,
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -828,7 +830,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   'Selecciona un trabajador con sueldo base y jornada semanal registrados.',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF94A3B8),
+                                    color: AppColors.placeholder,
                                   ),
                                 )
                               else
@@ -836,7 +838,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   'Sueldo base: \$$_sueldoBaseTrabajador CLP · Jornada: $_jornadaSemanalTrabajador hrs/semana',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               const SizedBox(height: 10),
@@ -873,8 +875,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
                                   color: _montoRetrasoCalculado != null
-                                      ? const Color(0xFF059669)
-                                      : const Color(0xFF94A3B8),
+                                      ? AppColors.exito
+                                      : AppColors.placeholder,
                                 ),
                               ),
                               const SizedBox(height: 16),
@@ -1002,8 +1004,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                     borderRadius: BorderRadius.circular(8),
                                     border: Border.all(
                                       color: _subtipoPrestamo == 'Interno'
-                                          ? const Color(0xFF001E42)
-                                          : const Color(0xFFCBD5E1),
+                                          ? AppColors.navy
+                                          : AppColors.borde,
                                     ),
                                   ),
                                   child: const Text(
@@ -1039,8 +1041,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                     border: Border.all(
                                       color:
                                           _subtipoPrestamo == 'CajaCompensacion'
-                                          ? const Color(0xFF001E42)
-                                          : const Color(0xFFCBD5E1),
+                                          ? AppColors.navy
+                                          : AppColors.borde,
                                     ),
                                   ),
                                   child: const Text(
@@ -1120,11 +1122,9 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                 vertical: 14,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF8FAFC),
+                                color: AppColors.campo,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                               ),
                               child: Text(
                                 _montoCuotaCalculado != null
@@ -1134,8 +1134,8 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
                                   color: _montoCuotaCalculado != null
-                                      ? const Color(0xFF059669)
-                                      : const Color(0xFF94A3B8),
+                                      ? AppColors.exito
+                                      : AppColors.placeholder,
                                 ),
                               ),
                             ),
@@ -1236,7 +1236,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                               'Termina en la liquidación de: $_periodoFinPrestamo',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                                 fontStyle: FontStyle.italic,
                               ),
                             ),
@@ -1299,7 +1299,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                               : const Icon(Icons.add_circle_outline, size: 18),
                           label: const Text('Registrar Descuento(s)'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -1318,7 +1318,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -1336,12 +1336,12 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: const Center(
                       child: Text(
                         'No hay descuentos registrados',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -1353,7 +1353,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Row(
                         children: [
@@ -1393,7 +1393,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                                   '${d['rut']} · ${d['fecha_evento']} · Registro: ${d['nombre_admin']}',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               ],
@@ -1404,7 +1404,7 @@ class _RegistrarDescuentosState extends State<RegistrarDescuentos> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                             ),
                           ),
                         ],

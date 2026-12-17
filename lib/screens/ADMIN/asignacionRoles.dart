@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../auth/inicial.dart';
 import 'cargaArchivos.dart';
@@ -115,7 +116,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
 
       // --- LA BARRA SUPERIOR AZUL ---
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
@@ -134,7 +135,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(color: Color(0xFF001E42)),
+              decoration: BoxDecoration(color: AppColors.navy),
               child: Text(
                 'Menú Principal',
                 style: TextStyle(color: Colors.white, fontSize: 24),
@@ -256,13 +257,16 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                   style: TextStyle(
                     fontSize: 25,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.texto,
                   ),
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   "Asignación de roles y permisos a trabajadores",
-                  style: TextStyle(fontSize: 15, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 28),
 
@@ -273,7 +277,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                     vertical: 18,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.azulSuave,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: const Color(0xFFBFDBFE),
@@ -285,7 +289,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                     children: [
                       const Icon(
                         Icons.info_outline,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.azul,
                         size: 20,
                       ),
                       const SizedBox(width: 12),
@@ -298,7 +302,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
-                                color: Color(0xFF1E3A8A),
+                                color: AppColors.navy,
                               ),
                             ),
                             SizedBox(height: 8),
@@ -327,7 +331,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                       'Buscar Trabajador',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF334155),
+                        color: AppColors.textoEtiqueta,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -344,11 +348,11 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                             'Buscar por nombre, apellido paterno, apellido materno o RUT...',
                         hintStyle: const TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.placeholder,
                         ),
                         prefixIcon: const Icon(
                           Icons.search,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.placeholder,
                         ),
                         filled: true,
                         fillColor: Colors.white,
@@ -359,7 +363,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
                           borderSide: const BorderSide(
-                            color: Color(0xFFCBD5E1),
+                            color: AppColors.borde,
                             width: 1.3,
                           ),
                         ),
@@ -382,7 +386,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.campo,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Column(
@@ -392,7 +396,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                         'Lista de Trabajadores (${listaTrabajadores.length})',
                         style: const TextStyle(
                           fontSize: 18,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.texto,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -405,7 +409,7 @@ class _AsignacionRolesState extends State<AsignacionRoles> {
                               'No se encontraron trabajadores.',
                               style: TextStyle(
                                 fontSize: 14,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                             ),
                           ),
@@ -468,7 +472,7 @@ class _TrabajadorCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE2E8F0), width: 1.2),
+        border: Border.all(color: AppColors.borde, width: 1.2),
       ),
       child: Row(
         children: [
@@ -489,7 +493,7 @@ class _TrabajadorCard extends StatelessWidget {
                             trabajador.nombreCompleto,
                             style: const TextStyle(
                               fontSize: 15,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -531,7 +535,7 @@ class _TrabajadorCard extends StatelessWidget {
             icon: const Icon(Icons.edit_outlined, size: 16),
             label: const Text('Asignar Rol'),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF0F9F8F),
+              backgroundColor: AppColors.tealTexto,
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
@@ -566,10 +570,10 @@ class _RolBadge extends StatelessWidget {
       texto = const Color(0xFF9333EA);
     } else if (rol == 'Usuario') {
       fondo = const Color(0xFFDBEAFE);
-      texto = const Color(0xFF2563EB);
+      texto = AppColors.azul;
     } else {
-      fondo = const Color(0xFFE2E8F0);
-      texto = const Color(0xFF475569);
+      fondo = AppColors.borde;
+      texto = AppColors.textoEtiqueta;
     }
 
     return Container(
@@ -601,12 +605,15 @@ class _DatoTrabajadorLista extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icono, size: 15, color: const Color(0xFF94A3B8)),
+        Icon(icono, size: 15, color: AppColors.placeholder),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
             texto,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textoEtiqueta,
+            ),
           ),
         ),
       ],
@@ -629,7 +636,7 @@ class _BulletText extends StatelessWidget {
         children: [
           const Text(
             '• ',
-            style: TextStyle(fontSize: 14, color: Color(0xFF1D4ED8)),
+            style: TextStyle(fontSize: 14, color: AppColors.azul),
           ),
           Expanded(
             child: Text(
@@ -637,7 +644,7 @@ class _BulletText extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 height: 1.3,
-                color: Color(0xFF1E3A8A),
+                color: AppColors.navy,
               ),
             ),
           ),

@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -111,9 +112,9 @@ class _ConfigRetencionHonorarioScreenState
     final anios = List<int>.generate(6, (i) => anioActual - i + 1);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           '% de Retención de Impuesto (Honorarios)',
@@ -133,13 +134,16 @@ class _ConfigRetencionHonorarioScreenState
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Se usa para calcular el Honorario Líquido de los trabajadores con contrato Honorario.',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -149,7 +153,7 @@ class _ConfigRetencionHonorarioScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,7 +190,7 @@ class _ConfigRetencionHonorarioScreenState
                         padding: const EdgeInsets.all(10),
                         margin: const EdgeInsets.only(bottom: 14),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFFFBEB),
+                          color: AppColors.alertaFondo,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: const Color(0xFFFDE68A)),
                         ),
@@ -195,7 +199,7 @@ class _ConfigRetencionHonorarioScreenState
                             Icon(
                               Icons.info_outline,
                               size: 16,
-                              color: Color(0xFFD97706),
+                              color: AppColors.alerta,
                             ),
                             SizedBox(width: 8),
                             Expanded(
@@ -232,7 +236,7 @@ class _ConfigRetencionHonorarioScreenState
                                 ? null
                                 : _guardarTasaRetencion,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF001E42),
+                              backgroundColor: AppColors.navy,
                               foregroundColor: Colors.white,
                             ),
                             child: Text(
@@ -267,8 +271,8 @@ class _ConfigRetencionHonorarioScreenState
                             style: TextStyle(
                               fontSize: 12,
                               color: _exitoTasa
-                                  ? const Color(0xFF059669)
-                                  : const Color(0xFFDC2626),
+                                  ? AppColors.exito
+                                  : AppColors.error,
                             ),
                           ),
                         ),
@@ -287,7 +291,7 @@ class _ConfigRetencionHonorarioScreenState
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -298,7 +302,7 @@ class _ConfigRetencionHonorarioScreenState
                               'Año ${t['anio']}: ${t['tasa_retencion']}% · ingresado por ${t['nombre_admin']} el ${t['fecha_ingreso']}',
                               style: const TextStyle(
                                 fontSize: 11.5,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.placeholder,
                               ),
                             ),
                           ),

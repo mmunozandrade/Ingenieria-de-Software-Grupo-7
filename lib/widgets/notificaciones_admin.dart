@@ -136,7 +136,7 @@ class _PanelAlertasArt70 extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               IconButton(
@@ -148,7 +148,7 @@ class _PanelAlertasArt70 extends StatelessWidget {
           const SizedBox(height: 4),
           const Text(
             'Trabajadores con 2 o mas periodos anuales de vacaciones sin usar.',
-            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
           ),
           const SizedBox(height: 16),
           Flexible(
@@ -165,7 +165,7 @@ class _PanelAlertasArt70 extends StatelessWidget {
                       padding: EdgeInsets.symmetric(vertical: 40),
                       child: Text(
                         'No hay alertas activas.',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -181,7 +181,7 @@ class _PanelAlertasArt70 extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: bloqueado
                               ? const Color(0xFFFEE2E2)
-                              : const Color(0xFFFFFBEB),
+                              : AppColors.alertaFondo,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: bloqueado
@@ -231,21 +231,21 @@ class _PanelAlertasArt70 extends StatelessWidget {
                               'Cargo: ${a['cargo'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             Text(
                               'Periodos acumulados sin usar: ${a['periodos_acumulados']}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             Text(
                               'Dias normales disponibles: ${a['dias_disponibles']}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                           ],
@@ -464,7 +464,7 @@ class _PanelAlertasContratosState extends State<_PanelAlertasContratos> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               IconButton(
@@ -476,7 +476,7 @@ class _PanelAlertasContratosState extends State<_PanelAlertasContratos> {
           const SizedBox(height: 4),
           const Text(
             'Trabajadores con contrato a Plazo Fijo dentro de los proximos 30 dias.',
-            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
           ),
           const SizedBox(height: 12),
           Align(
@@ -495,8 +495,8 @@ class _PanelAlertasContratosState extends State<_PanelAlertasContratos> {
                 style: TextStyle(fontSize: 12),
               ),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFFD97706)),
-                foregroundColor: const Color(0xFFD97706),
+                side: const BorderSide(color: AppColors.alerta),
+                foregroundColor: AppColors.alerta,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 8,
@@ -519,7 +519,7 @@ class _PanelAlertasContratosState extends State<_PanelAlertasContratos> {
                       padding: EdgeInsets.symmetric(vertical: 40),
                       child: Text(
                         'No hay alertas activas.',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -591,21 +591,21 @@ class _PanelAlertasContratosState extends State<_PanelAlertasContratos> {
                               'RUT: ${a['rut'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             Text(
                               'Tipo de contrato: ${a['tipo_contrato'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             Text(
                               'Vence el: ${a['fecha_vencimiento'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                           ],
@@ -819,7 +819,7 @@ class _PanelAlertasVacacionesProgresivasState
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               IconButton(
@@ -831,7 +831,7 @@ class _PanelAlertasVacacionesProgresivasState
           const SizedBox(height: 4),
           const Text(
             'Trabajadores que ya cumplen el derecho a vacaciones progresivas (Art. 68).',
-            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
           ),
           const SizedBox(height: 12),
           Align(
@@ -850,8 +850,8 @@ class _PanelAlertasVacacionesProgresivasState
                 style: TextStyle(fontSize: 12),
               ),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Color(0xFF059669)),
-                foregroundColor: const Color(0xFF059669),
+                side: const BorderSide(color: AppColors.exito),
+                foregroundColor: AppColors.exito,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 8,
@@ -874,7 +874,7 @@ class _PanelAlertasVacacionesProgresivasState
                       padding: EdgeInsets.symmetric(vertical: 40),
                       child: Text(
                         'No hay alertas activas.',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -887,7 +887,7 @@ class _PanelAlertasVacacionesProgresivasState
                         margin: const EdgeInsets.only(bottom: 12),
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFECFDF5),
+                          color: AppColors.exitoFondo,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: const Color(0xFFA7F3D0)),
                         ),
@@ -906,7 +906,7 @@ class _PanelAlertasVacacionesProgresivasState
                               'RUT: ${a['rut'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -922,7 +922,7 @@ class _PanelAlertasVacacionesProgresivasState
                               'Notificado el: ${a['fecha_envio'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 11,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.placeholder,
                               ),
                             ),
                           ],

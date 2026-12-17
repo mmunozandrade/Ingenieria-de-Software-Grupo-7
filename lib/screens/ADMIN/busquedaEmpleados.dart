@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -105,9 +106,9 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Busqueda de Empleados',
@@ -143,13 +144,16 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.texto,
                       ),
                     ),
                     const SizedBox(height: 8),
                     const Text(
                       'Busca por apellido (minimo 3 letras) o por RUT exacto (xx.xxx.xxx-x).',
-                      style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 24),
 
@@ -162,7 +166,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                       ),
                       decoration: BoxDecoration(
                         color: _tipoBusq == 'rut'
-                            ? const Color(0xFFEFF6FF)
+                            ? AppColors.azulSuave
                             : const Color(0xFFF0FDF4),
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(
@@ -179,8 +183,8 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                 : Icons.person_search_outlined,
                             size: 16,
                             color: _tipoBusq == 'rut'
-                                ? const Color(0xFF2563EB)
-                                : const Color(0xFF16A34A),
+                                ? AppColors.azul
+                                : AppColors.exito,
                           ),
                           const SizedBox(width: 8),
                           Text(
@@ -191,8 +195,8 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: _tipoBusq == 'rut'
-                                  ? const Color(0xFF2563EB)
-                                  : const Color(0xFF16A34A),
+                                  ? AppColors.azul
+                                  : AppColors.exito,
                             ),
                           ),
                         ],
@@ -212,26 +216,26 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                               hintText: 'Ej: Pérez o 12.345.678-5',
                               prefixIcon: const Icon(
                                 Icons.search,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                               filled: true,
                               fillColor: Colors.white,
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: const BorderSide(
-                                  color: Color(0xFFCBD5E1),
+                                  color: AppColors.borde,
                                 ),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: const BorderSide(
-                                  color: Color(0xFFCBD5E1),
+                                  color: AppColors.borde,
                                 ),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: const BorderSide(
-                                  color: Color(0xFF001E42),
+                                  color: AppColors.navy,
                                   width: 1.8,
                                 ),
                               ),
@@ -262,7 +266,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                               style: TextStyle(fontWeight: FontWeight.bold),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF001E42),
+                              backgroundColor: AppColors.navy,
                               foregroundColor: Colors.white,
                               elevation: 0,
                               padding: const EdgeInsets.symmetric(
@@ -280,7 +284,10 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
 
                     const Text(
                       'El modo se detecta automaticamente: escribe letras para buscar por apellido, o escribe con puntos/guion para buscar por RUT.',
-                      style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppColors.placeholder,
+                      ),
                     ),
                     const SizedBox(height: 24),
 
@@ -321,21 +328,21 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: AppColors.borde),
                         ),
                         child: const Column(
                           children: [
                             Icon(
                               Icons.person_search,
                               size: 48,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                             ),
                             SizedBox(height: 12),
                             Text(
                               'No se encontraron empleados',
                               style: TextStyle(
                                 fontSize: 15,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                             ),
                             SizedBox(height: 4),
@@ -343,7 +350,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                               'Intenta con otro apellido o RUT',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.placeholder,
                               ),
                             ),
                           ],
@@ -360,14 +367,14 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF475569),
+                              color: AppColors.textoEtiqueta,
                             ),
                           ),
                           const Text(
                             'Haz clic en un empleado para ver su ficha',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                             ),
                           ),
                         ],
@@ -377,7 +384,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                       // Encabezado
                       Container(
                         decoration: BoxDecoration(
-                          color: const Color(0xFF001E42),
+                          color: AppColors.navy,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Padding(
@@ -453,13 +460,9 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                             child: Container(
                               margin: const EdgeInsets.only(bottom: 4),
                               decoration: BoxDecoration(
-                                color: esPar
-                                    ? Colors.white
-                                    : const Color(0xFFF8FAFC),
+                                color: esPar ? Colors.white : AppColors.campo,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                               ),
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
@@ -482,7 +485,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                               (e['nombres'] ?? '?')[0]
                                                   .toUpperCase(),
                                               style: const TextStyle(
-                                                color: Color(0xFF001E42),
+                                                color: AppColors.navy,
                                                 fontWeight: FontWeight.bold,
                                                 fontSize: 14,
                                               ),
@@ -495,7 +498,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                               style: const TextStyle(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w600,
-                                                color: Color(0xFF0F172A),
+                                                color: AppColors.texto,
                                               ),
                                               overflow: TextOverflow.ellipsis,
                                             ),
@@ -510,7 +513,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                         e['rut'] ?? '—',
                                         style: const TextStyle(
                                           fontSize: 13,
-                                          color: Color(0xFF475569),
+                                          color: AppColors.textoEtiqueta,
                                         ),
                                       ),
                                     ),
@@ -521,7 +524,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                         e['cargo'] ?? '—',
                                         style: const TextStyle(
                                           fontSize: 13,
-                                          color: Color(0xFF475569),
+                                          color: AppColors.textoEtiqueta,
                                         ),
                                         overflow: TextOverflow.ellipsis,
                                       ),
@@ -533,14 +536,14 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                                         e['fecha_ingreso'] ?? '—',
                                         style: const TextStyle(
                                           fontSize: 13,
-                                          color: Color(0xFF475569),
+                                          color: AppColors.textoEtiqueta,
                                         ),
                                       ),
                                     ),
                                     // Icono
                                     const Icon(
                                       Icons.chevron_right,
-                                      color: Color(0xFF94A3B8),
+                                      color: AppColors.placeholder,
                                     ),
                                   ],
                                 ),

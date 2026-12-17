@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -138,9 +139,9 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
         .toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Mis Compensaciones',
@@ -156,7 +157,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
       ),
       body: _cargando
           ? const Center(
-              child: CircularProgressIndicator(color: Color(0xFF001E42)),
+              child: CircularProgressIndicator(color: AppColors.navy),
             )
           : _error.isNotEmpty
           ? Center(
@@ -191,7 +192,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -199,7 +200,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                             'Historial de solicitudes de compensación en efectivo por días progresivos',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(height: 24),
@@ -211,8 +212,8 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                                 child: _TarjetaResumen(
                                   titulo: 'Aprobadas',
                                   valor: '${aprobadas.length}',
-                                  color: const Color(0xFF059669),
-                                  bgColor: const Color(0xFFECFDF5),
+                                  color: AppColors.exito,
+                                  bgColor: AppColors.exitoFondo,
                                   icono: Icons.check_circle_outline,
                                 ),
                               ),
@@ -222,8 +223,8 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                                   titulo: 'Pendientes',
                                   valor:
                                       '${_compensaciones.where((c) => c['estado'] == 'Pendiente').length}',
-                                  color: const Color(0xFFD97706),
-                                  bgColor: const Color(0xFFFFFBEB),
+                                  color: AppColors.alerta,
+                                  bgColor: AppColors.alertaFondo,
                                   icono: Icons.hourglass_empty_outlined,
                                 ),
                               ),
@@ -249,7 +250,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -272,7 +273,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 12),
@@ -293,9 +294,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                               ),
                               child: Column(
                                 children: [
@@ -308,7 +307,7 @@ class _MisCompensacionesState extends State<MisCompensaciones> {
                                   const Text(
                                     'No tienes compensaciones registradas',
                                     style: TextStyle(
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                       fontSize: 14,
                                     ),
                                   ),
@@ -367,7 +366,10 @@ class _TarjetaResumen extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             titulo,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textoSecundario,
+            ),
           ),
         ],
       ),
@@ -398,18 +400,18 @@ class _TarjetaCompensacion extends StatelessWidget {
 
     switch (estado) {
       case 'Aprobado':
-        colorEstado = const Color(0xFF059669);
-        bgEstado = const Color(0xFFECFDF5);
+        colorEstado = AppColors.exito;
+        bgEstado = AppColors.exitoFondo;
         iconoEstado = Icons.check_circle_outline;
         break;
       case 'Rechazado':
         colorEstado = Colors.red;
-        bgEstado = const Color(0xFFFEF2F2);
+        bgEstado = AppColors.errorFondo;
         iconoEstado = Icons.cancel_outlined;
         break;
       default:
-        colorEstado = const Color(0xFFD97706);
-        bgEstado = const Color(0xFFFFFBEB);
+        colorEstado = AppColors.alerta;
+        bgEstado = AppColors.alertaFondo;
         iconoEstado = Icons.hourglass_empty_outlined;
     }
 
@@ -419,7 +421,7 @@ class _TarjetaCompensacion extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -447,14 +449,14 @@ class _TarjetaCompensacion extends StatelessWidget {
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.texto,
                         ),
                       ),
                       Text(
                         'Solicitado: ${comp['fecha_solicitud']}',
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                     ],
@@ -493,7 +495,7 @@ class _TarjetaCompensacion extends StatelessWidget {
                 valorStyle: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF059669),
+                  color: AppColors.exito,
                 ),
               ),
               if (comp['fecha_decision'] != null)
@@ -507,7 +509,7 @@ class _TarjetaCompensacion extends StatelessWidget {
               'Observación: ${comp['observacion']}',
               style: const TextStyle(
                 fontSize: 12,
-                color: Color(0xFF64748B),
+                color: AppColors.textoSecundario,
                 fontStyle: FontStyle.italic,
               ),
             ),
@@ -523,8 +525,8 @@ class _TarjetaCompensacion extends StatelessWidget {
                     icon: const Icon(Icons.visibility_outlined, size: 18),
                     label: const Text('Visualizar'),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF1D4ED8),
-                      side: const BorderSide(color: Color(0xFF1D4ED8)),
+                      foregroundColor: AppColors.azul,
+                      side: const BorderSide(color: AppColors.azul),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -539,7 +541,7 @@ class _TarjetaCompensacion extends StatelessWidget {
                     icon: const Icon(Icons.download_outlined, size: 18),
                     label: const Text('Descargar'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF001E42),
+                      backgroundColor: AppColors.navy,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -573,7 +575,7 @@ class _FilaInfo extends StatelessWidget {
           label,
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xFF475569),
+            color: AppColors.textoEtiqueta,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -585,7 +587,7 @@ class _FilaInfo extends StatelessWidget {
               const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppColors.texto,
               ),
         ),
       ],

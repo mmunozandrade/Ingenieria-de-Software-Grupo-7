@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -117,9 +118,9 @@ class _PanelLiquidacionCompletaScreenState
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Panel de Liquidación',
@@ -139,13 +140,16 @@ class _PanelLiquidacionCompletaScreenState
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Vista completa de un trabajador y período: resumen, costo empleador y detalle itemizado',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 20),
 
@@ -155,7 +159,7 @@ class _PanelLiquidacionCompletaScreenState
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +202,7 @@ class _PanelLiquidacionCompletaScreenState
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -223,14 +227,14 @@ class _PanelLiquidacionCompletaScreenState
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
                             'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF1D4ED8),
+                              color: AppColors.azul,
                             ),
                           ),
                         ),
@@ -332,7 +336,7 @@ class _PanelLiquidacionCompletaScreenState
                               : const Icon(Icons.dashboard_outlined, size: 18),
                           label: const Text('Cargar Panel Completo'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -373,8 +377,8 @@ class _PanelLiquidacionCompletaScreenState
                         icon: const Icon(Icons.lock_outline, size: 18),
                         label: const Text('Ir a Cerrar Liquidación'),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF001E42),
-                          side: const BorderSide(color: Color(0xFF001E42)),
+                          foregroundColor: AppColors.navy,
+                          side: const BorderSide(color: AppColors.navy),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -403,7 +407,7 @@ class _EstadoLiquidacionBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: cerrada ? const Color(0xFFEFF6FF) : const Color(0xFFFFFBEB),
+        color: cerrada ? AppColors.azulSuave : AppColors.alertaFondo,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: cerrada ? const Color(0xFFBFDBFE) : const Color(0xFFFDE68A),
@@ -413,7 +417,7 @@ class _EstadoLiquidacionBanner extends StatelessWidget {
         children: [
           Icon(
             cerrada ? Icons.lock : Icons.lock_open,
-            color: cerrada ? const Color(0xFF1D4ED8) : const Color(0xFFD97706),
+            color: cerrada ? AppColors.azul : AppColors.alerta,
             size: 20,
           ),
           const SizedBox(width: 10),
@@ -425,9 +429,7 @@ class _EstadoLiquidacionBanner extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: cerrada
-                    ? const Color(0xFF1D4ED8)
-                    : const Color(0xFFD97706),
+                color: cerrada ? AppColors.azul : AppColors.alerta,
               ),
             ),
           ),
@@ -449,7 +451,7 @@ class _TarjetaCostoEmpleador extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -459,7 +461,7 @@ class _TarjetaCostoEmpleador extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           const Divider(height: 20),
@@ -489,7 +491,7 @@ class _TarjetaCostoEmpleador extends StatelessWidget {
             style: TextStyle(
               fontSize: destacado ? 14 : 13,
               fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-              color: const Color(0xFF475569),
+              color: AppColors.textoEtiqueta,
             ),
           ),
           Text(
@@ -497,9 +499,7 @@ class _TarjetaCostoEmpleador extends StatelessWidget {
             style: TextStyle(
               fontSize: destacado ? 15 : 13,
               fontWeight: FontWeight.bold,
-              color: destacado
-                  ? const Color(0xFF1D4ED8)
-                  : const Color(0xFF0F172A),
+              color: destacado ? AppColors.azul : AppColors.texto,
             ),
           ),
         ],
@@ -539,7 +539,7 @@ class _SeccionItemizado extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -549,14 +549,14 @@ class _SeccionItemizado extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           const Divider(height: 20),
           if (vacio)
             const Text(
               'No hay conceptos adicionales registrados para este período.',
-              style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+              style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
             ),
           if (descuentos.isNotEmpty)
             _grupo(
@@ -566,7 +566,7 @@ class _SeccionItemizado extends StatelessWidget {
                     (d) => '${d['tipo']} · ${d['fecha']} · \$${d['monto']} CLP',
                   )
                   .toList(),
-              const Color(0xFFDC2626),
+              AppColors.error,
             ),
           if (bonosImp.isNotEmpty)
             _grupo(
@@ -574,7 +574,7 @@ class _SeccionItemizado extends StatelessWidget {
               bonosImp
                   .map((b) => '${b['tipo']} · \$${b['monto']} CLP')
                   .toList(),
-              const Color(0xFF059669),
+              AppColors.exito,
             ),
           if (bonosExc.isNotEmpty)
             _grupo(
@@ -585,7 +585,7 @@ class _SeccionItemizado extends StatelessWidget {
                         '${b['concepto']} (${b['clasificacion']}) · \$${b['monto']} CLP',
                   )
                   .toList(),
-              const Color(0xFFD97706),
+              AppColors.alerta,
             ),
           if (bonosCond.isNotEmpty)
             _grupo(
@@ -607,7 +607,7 @@ class _SeccionItemizado extends StatelessWidget {
                         '${l['tipo']} · ${l['inicio']} - ${l['fin']} · \$${l['monto']} CLP',
                   )
                   .toList(),
-              const Color(0xFF64748B),
+              AppColors.textoSecundario,
             ),
           if (horasExtras.isNotEmpty)
             _grupo(
@@ -618,7 +618,7 @@ class _SeccionItemizado extends StatelessWidget {
                         '${h['cantidad_horas']} hrs · valor hora extra \$${h['valor_hora_extra']}',
                   )
                   .toList(),
-              const Color(0xFF1D4ED8),
+              AppColors.azul,
             ),
           if (anticipos.isNotEmpty)
             _grupo(
@@ -667,7 +667,10 @@ class _SeccionItemizado extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 4, left: 8),
               child: Text(
                 '• $l',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF475569)),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textoEtiqueta,
+                ),
               ),
             ),
           ),

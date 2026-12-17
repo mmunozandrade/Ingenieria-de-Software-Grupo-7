@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:aconcagua/auth/iniciosesion.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
@@ -113,7 +114,7 @@ class _SessionGuardState extends State<SessionGuard> {
               children: [
                 const Icon(
                   Icons.access_time_outlined,
-                  color: Color(0xFFD97706),
+                  color: AppColors.alerta,
                   size: 24,
                 ),
                 const SizedBox(width: 10),
@@ -123,7 +124,7 @@ class _SessionGuardState extends State<SessionGuard> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                 ),
@@ -134,7 +135,10 @@ class _SessionGuardState extends State<SessionGuard> {
               children: [
                 const Text(
                   'Su sesión se cerrará en los próximos 2 minutos',
-                  style: TextStyle(fontSize: 14, color: Color(0xFF475569)),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textoEtiqueta,
+                  ),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 20),
@@ -146,7 +150,7 @@ class _SessionGuardState extends State<SessionGuard> {
                   decoration: BoxDecoration(
                     color: _segundosRestantes <= 30
                         ? const Color(0xFFFEE2E2)
-                        : const Color(0xFFFFFBEB),
+                        : AppColors.alertaFondo,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                       color: _segundosRestantes <= 30
@@ -161,7 +165,7 @@ class _SessionGuardState extends State<SessionGuard> {
                       fontWeight: FontWeight.bold,
                       color: _segundosRestantes <= 30
                           ? Colors.red
-                          : const Color(0xFFD97706),
+                          : AppColors.alerta,
                     ),
                   ),
                 ),
@@ -192,7 +196,7 @@ class _SessionGuardState extends State<SessionGuard> {
                   _resetTimer();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF001E42),
+                  backgroundColor: AppColors.navy,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),

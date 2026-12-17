@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -97,16 +98,16 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+        borderSide: const BorderSide(color: AppColors.borde),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+        borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
       ),
       suffixIcon: IconButton(
         icon: Icon(
           visible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-          color: const Color(0xFF94A3B8),
+          color: AppColors.placeholder,
           size: 20,
         ),
         onPressed: alternar,
@@ -117,9 +118,9 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cambiar contraseña',
@@ -141,13 +142,16 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.texto,
                     ),
                   ),
                   const SizedBox(height: 8),
                   const Text(
                     'Estás ingresando con una contraseña temporal. Por seguridad debes elegir una propia antes de continuar.',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   TextFormField(
@@ -156,7 +160,7 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                     decoration: InputDecoration(
                       labelText: 'Correo institucional',
                       filled: true,
-                      fillColor: const Color(0xFFF1F5F9),
+                      fillColor: AppColors.fondo,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -206,9 +210,9 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFEF2F2),
+                        color: AppColors.errorFondo,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFFFECACA)),
+                        border: Border.all(color: AppColors.errorBorde),
                       ),
                       child: Text(
                         _error,
@@ -226,7 +230,7 @@ class _CambiarContrasenaPageState extends State<CambiarContrasenaPage> {
                     child: ElevatedButton(
                       onPressed: _guardando ? null : _guardar,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF001E42),
+                        backgroundColor: AppColors.navy,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

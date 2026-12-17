@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -98,10 +99,10 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _abrirFormularioNuevo,
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.person_add_alt_1_outlined),
         label: const Text(
@@ -110,7 +111,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
         ),
       ),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cuentas Pendientes',
@@ -134,7 +135,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
 
           return _cargando
               ? const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF001E42)),
+                  child: CircularProgressIndicator(color: AppColors.navy),
                 )
               : _error.isNotEmpty
               ? Center(
@@ -152,12 +153,12 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                         horizontal: paddingHorizontal,
                         vertical: 16,
                       ),
-                      color: const Color(0xFFFFFBEB),
+                      color: AppColors.alertaFondo,
                       child: Row(
                         children: [
                           const Icon(
                             Icons.info_outline,
-                            color: Color(0xFFD97706),
+                            color: AppColors.alerta,
                             size: 20,
                           ),
                           const SizedBox(width: 10),
@@ -190,14 +191,14 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                   Icon(
                                     Icons.check_circle_outline,
                                     size: 56,
-                                    color: Color(0xFF0D9488),
+                                    color: AppColors.tealTexto,
                                   ),
                                   SizedBox(height: 12),
                                   Text(
                                     'No hay cuentas pendientes',
                                     style: TextStyle(
                                       fontSize: 16,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                     ),
                                   ),
                                   SizedBox(height: 4),
@@ -205,7 +206,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                     'No hay solicitudes de cuenta por revisar',
                                     style: TextStyle(
                                       fontSize: 13,
-                                      color: Color(0xFF94A3B8),
+                                      color: AppColors.placeholder,
                                     ),
                                   ),
                                 ],
@@ -222,9 +223,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color: const Color(0xFFE2E8F0),
-                                    ),
+                                    border: Border.all(color: AppColors.borde),
                                     boxShadow: [
                                       BoxShadow(
                                         color: Colors.black.withValues(
@@ -245,7 +244,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                         ),
                                         child: const Icon(
                                           Icons.person_outline,
-                                          color: Color(0xFFD97706),
+                                          color: AppColors.alerta,
                                           size: 22,
                                         ),
                                       ),
@@ -262,7 +261,7 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                               style: const TextStyle(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w600,
-                                                color: Color(0xFF0F172A),
+                                                color: AppColors.texto,
                                               ),
                                             ),
                                             const SizedBox(height: 4),
@@ -302,7 +301,8 @@ class _CuentasPendientesState extends State<CuentasPendientes> {
                                                       : 'Rol: ${c['rol'] ?? '—'}',
                                                   style: const TextStyle(
                                                     fontSize: 12,
-                                                    color: Color(0xFF64748B),
+                                                    color: AppColors
+                                                        .textoSecundario,
                                                   ),
                                                 ),
                                               ],
@@ -469,7 +469,7 @@ class _FormularioCompletarCuentaState
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
             child: const Text('Eliminar'),
@@ -636,7 +636,10 @@ class _FormularioCompletarCuentaState
                   const SizedBox(height: 12),
                   const Text(
                     'Correo institucional',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   SelectableText(
                     '${data['correo'] ?? _correoCtrl.text.trim()}',
@@ -645,7 +648,10 @@ class _FormularioCompletarCuentaState
                   const SizedBox(height: 8),
                   const Text(
                     'Contraseña inicial',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   SelectableText(
                     '${data['contrasena_inicial'] ?? ''}',
@@ -661,7 +667,7 @@ class _FormularioCompletarCuentaState
                 ElevatedButton(
                   onPressed: () => Navigator.pop(ctx),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF001E42),
+                    backgroundColor: AppColors.navy,
                     foregroundColor: Colors.white,
                   ),
                   child: const Text('Entendido'),
@@ -688,9 +694,9 @@ class _FormularioCompletarCuentaState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           _esNuevo
@@ -739,7 +745,7 @@ class _FormularioCompletarCuentaState
                       padding: const EdgeInsets.all(14),
                       margin: const EdgeInsets.only(bottom: 24),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.azulSuave,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: const Color(0xFFBFDBFE)),
                       ),
@@ -748,7 +754,7 @@ class _FormularioCompletarCuentaState
                         children: [
                           Icon(
                             Icons.lock_outline,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.azul,
                             size: 18,
                           ),
                           SizedBox(width: 10),
@@ -757,7 +763,7 @@ class _FormularioCompletarCuentaState
                               'El sistema generará una contraseña temporal aleatoria. Al terminar se te mostrará una sola vez para que se la entregues al trabajador, que deberá cambiarla en su primer ingreso.',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF1E3A8A),
+                                color: AppColors.navy,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -771,7 +777,7 @@ class _FormularioCompletarCuentaState
                       padding: const EdgeInsets.all(14),
                       margin: const EdgeInsets.only(bottom: 24),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.azulSuave,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: const Color(0xFFBFDBFE)),
                       ),
@@ -779,7 +785,7 @@ class _FormularioCompletarCuentaState
                         children: [
                           const Icon(
                             Icons.email_outlined,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.azul,
                             size: 18,
                           ),
                           const SizedBox(width: 10),
@@ -788,7 +794,7 @@ class _FormularioCompletarCuentaState
                               'Completando datos para: ${widget.cuenta['correo']}',
                               style: const TextStyle(
                                 fontSize: 13,
-                                color: Color(0xFF1E3A8A),
+                                color: AppColors.navy,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -803,7 +809,7 @@ class _FormularioCompletarCuentaState
                       padding: const EdgeInsets.all(16),
                       margin: const EdgeInsets.only(bottom: 24),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFBEB),
+                        color: AppColors.alertaFondo,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: const Color(0xFFFDE68A)),
                       ),
@@ -1003,7 +1009,7 @@ class _FormularioCompletarCuentaState
                             ? Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEFF6FF),
+                                  color: AppColors.azulSuave,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: const Color(0xFFBFDBFE),
@@ -1033,7 +1039,7 @@ class _FormularioCompletarCuentaState
                             ? Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEFF6FF),
+                                  color: AppColors.azulSuave,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: const Color(0xFFBFDBFE),
@@ -1075,7 +1081,7 @@ class _FormularioCompletarCuentaState
                       padding: const EdgeInsets.all(12),
                       margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.azulSuave,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: const Color(0xFFBFDBFE)),
                       ),
@@ -1084,7 +1090,7 @@ class _FormularioCompletarCuentaState
                         children: [
                           Icon(
                             Icons.info_outline,
-                            color: Color(0xFF1D4ED8),
+                            color: AppColors.azul,
                             size: 20,
                           ),
                           SizedBox(width: 10),
@@ -1142,7 +1148,7 @@ class _FormularioCompletarCuentaState
                         builder: (ctx, child) => Theme(
                           data: Theme.of(ctx).copyWith(
                             colorScheme: const ColorScheme.light(
-                              primary: Color(0xFF001E42),
+                              primary: AppColors.navy,
                               onPrimary: Colors.white,
                             ),
                           ),
@@ -1160,7 +1166,7 @@ class _FormularioCompletarCuentaState
                       padding: const EdgeInsets.all(12),
                       margin: const EdgeInsets.only(bottom: 12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.azulSuave,
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: const Color(0xFFBFDBFE)),
                       ),
@@ -1169,7 +1175,7 @@ class _FormularioCompletarCuentaState
                         children: [
                           Icon(
                             Icons.info_outline,
-                            color: Color(0xFF1D4ED8),
+                            color: AppColors.azul,
                             size: 20,
                           ),
                           SizedBox(width: 10),
@@ -1231,7 +1237,7 @@ class _FormularioCompletarCuentaState
                         builder: (ctx, child) => Theme(
                           data: Theme.of(ctx).copyWith(
                             colorScheme: const ColorScheme.light(
-                              primary: Color(0xFF001E42),
+                              primary: AppColors.navy,
                               onPrimary: Colors.white,
                             ),
                           ),
@@ -1247,7 +1253,7 @@ class _FormularioCompletarCuentaState
                       'Edad: ${_calcularEdad()} años',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF0D9488),
+                        color: AppColors.tealTexto,
                       ),
                     ),
                   ],
@@ -1329,7 +1335,7 @@ class _FormularioCompletarCuentaState
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF001E42),
+                        backgroundColor: AppColors.navy,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
@@ -1354,7 +1360,7 @@ class _FormularioCompletarCuentaState
                           ),
                         ),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFFDC2626),
+                          foregroundColor: AppColors.error,
                           side: const BorderSide(color: Color(0xFFFCA5A5)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
@@ -1393,7 +1399,7 @@ class _SecTitulo extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: const BoxDecoration(
-            color: Color(0xFF001E42),
+            color: AppColors.navy,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -1408,18 +1414,18 @@ class _SecTitulo extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        Icon(icono, color: const Color(0xFF001E42), size: 20),
+        Icon(icono, color: AppColors.navy, size: 20),
         const SizedBox(width: 8),
         Text(
           titulo,
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF001E42),
+            color: AppColors.navy,
           ),
         ),
         const SizedBox(width: 12),
-        const Expanded(child: Divider(color: Color(0xFFCBD5E1))),
+        const Expanded(child: Divider(color: AppColors.borde)),
       ],
     );
   }
@@ -1470,11 +1476,11 @@ class _Campo extends StatelessWidget {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+          borderSide: const BorderSide(color: AppColors.borde),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+          borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -1513,11 +1519,11 @@ class _DropDown extends StatelessWidget {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+          borderSide: const BorderSide(color: AppColors.borde),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+          borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -1555,13 +1561,13 @@ class _SelectorFecha extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: const Color(0xFFCBD5E1)),
+          border: Border.all(color: AppColors.borde),
         ),
         child: Row(
           children: [
             const Icon(
               Icons.calendar_today_outlined,
-              color: Color(0xFF64748B),
+              color: AppColors.textoSecundario,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -1571,15 +1577,15 @@ class _SelectorFecha extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   color: fecha != null
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFF94A3B8),
+                      ? AppColors.texto
+                      : AppColors.placeholder,
                 ),
               ),
             ),
             if (fecha != null)
               const Icon(
                 Icons.check_circle_outline,
-                color: Color(0xFF0D9488),
+                color: AppColors.tealTexto,
                 size: 18,
               ),
           ],

@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -84,9 +85,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
               accion == 'Aprobada'
                   ? Icons.check_circle_outline
                   : Icons.cancel_outlined,
-              color: accion == 'Aprobada'
-                  ? const Color(0xFF059669)
-                  : Colors.red,
+              color: accion == 'Aprobada' ? AppColors.exito : Colors.red,
             ),
             const SizedBox(width: 10),
             Text(
@@ -96,7 +95,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF001E42),
+                color: AppColors.navy,
               ),
             ),
           ],
@@ -111,9 +110,9 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.campo,
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.borde),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,21 +129,21 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                       'Días a compensar: ${comp['dias_compensados']}',
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF475569),
+                        color: AppColors.textoEtiqueta,
                       ),
                     ),
                     Text(
                       'Monto: \$${comp['monto_clp']} CLP',
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF475569),
+                        color: AppColors.textoEtiqueta,
                       ),
                     ),
                     Text(
                       'Solicitado: ${comp['fecha_solicitud']}',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textoSecundario,
                       ),
                     ),
                   ],
@@ -176,7 +175,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Color(0xFF001E42)),
+                    borderSide: const BorderSide(color: AppColors.navy),
                   ),
                 ),
               ),
@@ -188,13 +187,13 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
             onPressed: () => Navigator.pop(ctx),
             child: const Text(
               'Cancelar',
-              style: TextStyle(color: Color(0xFF64748B)),
+              style: TextStyle(color: AppColors.textoSecundario),
             ),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: accion == 'Aprobada'
-                  ? const Color(0xFF059669)
+                  ? AppColors.exito
                   : Colors.red,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
@@ -256,7 +255,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                   : 'Compensación rechazada',
             ),
             backgroundColor: estado == 'Aprobada'
-                ? const Color(0xFF059669)
+                ? AppColors.exito
                 : Colors.red,
           ),
         );
@@ -286,9 +285,9 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
     final lista = _compensacionesFiltradas;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Compensaciones Progresivas',
@@ -316,7 +315,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
 
           return _cargando
               ? const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF001E42)),
+                  child: CircularProgressIndicator(color: AppColors.navy),
                 )
               : _error.isNotEmpty
               ? Center(
@@ -343,7 +342,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -351,7 +350,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                             'Aprobación de solicitudes de compensación en efectivo por días progresivos',
                             style: TextStyle(
                               fontSize: 13,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           const SizedBox(height: 24),
@@ -364,7 +363,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF475569),
+                                  color: AppColors.textoEtiqueta,
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -374,11 +373,11 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                                   child: ChoiceChip(
                                     label: Text(e),
                                     selected: _filtroEstado == e,
-                                    selectedColor: const Color(0xFF001E42),
+                                    selectedColor: AppColors.navy,
                                     labelStyle: TextStyle(
                                       color: _filtroEstado == e
                                           ? Colors.white
-                                          : const Color(0xFF475569),
+                                          : AppColors.textoEtiqueta,
                                       fontSize: 12,
                                     ),
                                     onSelected: (_) =>
@@ -398,9 +397,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                               ),
                               child: Column(
                                 children: [
@@ -415,7 +412,7 @@ class _CompensacionesAdminState extends State<CompensacionesAdmin> {
                                         ? 'No hay solicitudes de compensación'
                                         : 'No hay solicitudes con estado "$_filtroEstado"',
                                     style: const TextStyle(
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                       fontSize: 14,
                                     ),
                                   ),
@@ -465,16 +462,16 @@ class _TarjetaCompensacionAdmin extends StatelessWidget {
 
     switch (estado) {
       case 'Aprobado':
-        colorEstado = const Color(0xFF059669);
-        bgEstado = const Color(0xFFECFDF5);
+        colorEstado = AppColors.exito;
+        bgEstado = AppColors.exitoFondo;
         break;
       case 'Rechazado':
         colorEstado = Colors.red;
-        bgEstado = const Color(0xFFFEF2F2);
+        bgEstado = AppColors.errorFondo;
         break;
       default:
-        colorEstado = const Color(0xFFD97706);
-        bgEstado = const Color(0xFFFFFBEB);
+        colorEstado = AppColors.alerta;
+        bgEstado = AppColors.alertaFondo;
     }
 
     return Container(
@@ -484,9 +481,7 @@ class _TarjetaCompensacionAdmin extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: isPendiente
-              ? const Color(0xFFFDE68A)
-              : const Color(0xFFE2E8F0),
+          color: isPendiente ? const Color(0xFFFDE68A) : AppColors.borde,
           width: isPendiente ? 1.5 : 1,
         ),
       ),
@@ -503,7 +498,7 @@ class _TarjetaCompensacionAdmin extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -547,7 +542,7 @@ class _TarjetaCompensacionAdmin extends StatelessWidget {
                       valorStyle: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF059669),
+                        color: AppColors.exito,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -602,7 +597,7 @@ class _TarjetaCompensacionAdmin extends StatelessWidget {
                     icon: const Icon(Icons.check_circle_outline, size: 18),
                     label: const Text('Aprobar'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF059669),
+                      backgroundColor: AppColors.exito,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -636,7 +631,7 @@ class _FilaInfo extends StatelessWidget {
           label,
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xFF475569),
+            color: AppColors.textoEtiqueta,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -648,7 +643,7 @@ class _FilaInfo extends StatelessWidget {
                 valorStyle ??
                 const TextStyle(
                   fontSize: 13,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                   fontWeight: FontWeight.w600,
                 ),
           ),

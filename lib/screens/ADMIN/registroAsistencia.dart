@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -285,7 +286,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFD97706),
+              backgroundColor: AppColors.alerta,
               foregroundColor: Colors.white,
             ),
             child: const Text('Reemplazar'),
@@ -298,9 +299,9 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registro de Asistencia',
@@ -341,7 +342,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -351,13 +352,13 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 4),
           const Text(
             'Por apellido (mínimo 3 letras) o RUT exacto.',
-            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 12, color: AppColors.textoSecundario),
           ),
           const SizedBox(height: 14),
           Row(
@@ -369,10 +370,10 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   decoration: InputDecoration(
                     hintText: 'Ej: Pérez o 12.345.678-5',
                     filled: true,
-                    fillColor: const Color(0xFFF8FAFC),
+                    fillColor: AppColors.campo,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+                      borderSide: const BorderSide(color: AppColors.borde),
                     ),
                   ),
                 ),
@@ -383,7 +384,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                 child: ElevatedButton(
                   onPressed: _buscando ? null : _buscarTrabajador,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF001E42),
+                    backgroundColor: AppColors.navy,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -419,9 +420,9 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.campo,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Row(
                     children: [
@@ -438,14 +439,14 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                         t['rut'] ?? '',
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                       const SizedBox(width: 8),
                       const Icon(
                         Icons.chevron_right,
                         size: 18,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.placeholder,
                       ),
                     ],
                   ),
@@ -470,7 +471,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.person_outline, color: Color(0xFF16A34A)),
+          const Icon(Icons.person_outline, color: AppColors.exito),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -487,7 +488,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   'RUT: ${t['rut'] ?? '—'}',
                   style: const TextStyle(
                     fontSize: 12,
-                    color: Color(0xFF475569),
+                    color: AppColors.textoEtiqueta,
                   ),
                 ),
               ],
@@ -514,7 +515,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Row(
         children: [
@@ -561,7 +562,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -571,7 +572,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
             style: const TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 12),
@@ -590,7 +591,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
           else if (_dias.isEmpty)
             const Text(
               'Aún no hay días registrados en este periodo.',
-              style: TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+              style: TextStyle(color: AppColors.placeholder, fontSize: 13),
             )
           else
             ..._dias.map(
@@ -601,7 +602,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
+                  color: AppColors.campo,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -630,7 +631,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                         '${d['hora_entrada']} - ${d['hora_salida']}',
                         style: const TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                   ],
@@ -649,7 +650,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -659,7 +660,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 14,
-              color: Color(0xFF001E42),
+              color: AppColors.navy,
             ),
           ),
           const SizedBox(height: 14),
@@ -687,7 +688,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFFCBD5E1)),
+                border: Border.all(color: AppColors.borde),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
@@ -695,7 +696,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   const Icon(
                     Icons.calendar_today_outlined,
                     size: 18,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                   ),
                   const SizedBox(width: 10),
                   Text(
@@ -705,7 +706,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                     style: TextStyle(
                       color: _fechaFormulario != null
                           ? Colors.black
-                          : const Color(0xFF94A3B8),
+                          : AppColors.placeholder,
                     ),
                   ),
                 ],
@@ -793,7 +794,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   : const Icon(Icons.save_outlined),
               label: Text(_guardando ? 'Guardando...' : 'Guardar Día'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF16A34A),
+                backgroundColor: AppColors.exito,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),

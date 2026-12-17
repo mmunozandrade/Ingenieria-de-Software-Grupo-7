@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -207,9 +208,9 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Gratificación Legal',
@@ -244,13 +245,16 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Una vez configurado, el cálculo se aplica automáticamente a todos los trabajadores — no requiere ningún paso adicional en el wizard de liquidación.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 20),
 
@@ -261,7 +265,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: _cargandoModalidad
                           ? const Center(
@@ -278,7 +282,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15,
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                   ),
                                 ),
                                 const SizedBox(height: 4),
@@ -286,7 +290,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                   'Última modificación: $_fechaModificacionModalidad',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF94A3B8),
+                                    color: AppColors.placeholder,
                                   ),
                                 ),
                                 const SizedBox(height: 14),
@@ -354,7 +358,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                         ? null
                                         : _guardarModalidad,
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFF001E42),
+                                      backgroundColor: AppColors.navy,
                                       foregroundColor: Colors.white,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(8),
@@ -385,7 +389,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                 !_cargandoHistorial &&
                                     !_immYaConfiguradoEstePeriodo
                                 ? const Color(0xFFFCA5A5)
-                                : const Color(0xFFE2E8F0),
+                                : AppColors.borde,
                             width:
                                 !_cargandoHistorial &&
                                     !_immYaConfiguradoEstePeriodo
@@ -401,7 +405,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -409,7 +413,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                               'Necesario para calcular el tope de la gratificación proporcional. Cámbialo cada vez que el IMM legal cambie.',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                             ),
                             const SizedBox(height: 14),
@@ -477,7 +481,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                 padding: const EdgeInsets.all(10),
                                 margin: const EdgeInsets.only(bottom: 12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFEF2F2),
+                                  color: AppColors.errorFondo,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Text(
@@ -522,7 +526,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                               child: ElevatedButton(
                                 onPressed: _guardandoImm ? null : _guardarImm,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF001E42),
+                                  backgroundColor: AppColors.navy,
                                   foregroundColor: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
@@ -564,7 +568,7 @@ class _ConfigGratificacionScreenState extends State<ConfigGratificacionScreen> {
                                         '${v['nombre_admin']} · ${v['fecha_ingreso']}',
                                         style: const TextStyle(
                                           fontSize: 11,
-                                          color: Color(0xFF94A3B8),
+                                          color: AppColors.placeholder,
                                         ),
                                       ),
                                     ],

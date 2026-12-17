@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -115,7 +116,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
       lastDate: DateTime.now().add(const Duration(days: 365)),
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(primary: Color(0xFF001E42)),
+          colorScheme: const ColorScheme.light(primary: AppColors.navy),
         ),
         child: child!,
       ),
@@ -145,7 +146,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
       lastDate: DateTime.now().add(const Duration(days: 365)),
       builder: (context, child) => Theme(
         data: Theme.of(context).copyWith(
-          colorScheme: const ColorScheme.light(primary: Color(0xFF001E42)),
+          colorScheme: const ColorScheme.light(primary: AppColors.navy),
         ),
         child: child!,
       ),
@@ -255,9 +256,9 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Licencias Médicas',
@@ -277,13 +278,16 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'El descuento proporcional se calcula automaticamente: (sueldo base ÷ 30) × dias de licencia',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -293,7 +297,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,7 +341,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -362,14 +366,14 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -379,7 +383,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                   '${_sueldoBaseSeleccionado != null ? " · Sueldo base: \$${_sueldoBaseSeleccionado!.toStringAsFixed(0)}" : ""}',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -456,7 +460,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: const Color(0xFFCBD5E1),
+                                        color: AppColors.borde,
                                       ),
                                     ),
                                     child: Row(
@@ -464,7 +468,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                         const Icon(
                                           Icons.calendar_month,
                                           size: 18,
-                                          color: Color(0xFF64748B),
+                                          color: AppColors.textoSecundario,
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
@@ -474,8 +478,8 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                           style: TextStyle(
                                             fontSize: 13,
                                             color: _fechaInicio == null
-                                                ? const Color(0xFF94A3B8)
-                                                : const Color(0xFF0F172A),
+                                                ? AppColors.placeholder
+                                                : AppColors.texto,
                                           ),
                                         ),
                                       ],
@@ -509,7 +513,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8),
                                       border: Border.all(
-                                        color: const Color(0xFFCBD5E1),
+                                        color: AppColors.borde,
                                       ),
                                     ),
                                     child: Row(
@@ -517,7 +521,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                         const Icon(
                                           Icons.calendar_month,
                                           size: 18,
-                                          color: Color(0xFF64748B),
+                                          color: AppColors.textoSecundario,
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
@@ -527,8 +531,8 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                           style: TextStyle(
                                             fontSize: 13,
                                             color: _fechaFin == null
-                                                ? const Color(0xFF94A3B8)
-                                                : const Color(0xFF0F172A),
+                                                ? AppColors.placeholder
+                                                : AppColors.texto,
                                           ),
                                         ),
                                       ],
@@ -642,7 +646,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                                 ),
                           label: const Text('Registrar Licencia'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -660,7 +664,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -678,12 +682,12 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: const Center(
                       child: Text(
                         'No hay licencias registradas',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -695,7 +699,7 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -725,21 +729,21 @@ class _RegistrarLicenciasMedicasState extends State<RegistrarLicenciasMedicas> {
                             '${l['rut']} · ${l['tipo_de_licencia']}',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF475569),
+                              color: AppColors.textoEtiqueta,
                             ),
                           ),
                           Text(
                             '${l['fecha_inicio']} - ${l['fecha_fin']} (${l['dias_licencia']} dias) · Periodo: ${l['periodo']}',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textoSecundario,
                             ),
                           ),
                           Text(
                             'Registrado por: ${l['nombre_admin']}',
                             style: const TextStyle(
                               fontSize: 11,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                             ),
                           ),
                         ],

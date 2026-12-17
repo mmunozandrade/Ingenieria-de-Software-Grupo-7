@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -125,9 +126,9 @@ class _SisAportesEmpleadorScreenState extends State<SisAportesEmpleadorScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'SIS y Aportes del Empleador',
@@ -164,14 +165,17 @@ class _SisAportesEmpleadorScreenState extends State<SisAportesEmpleadorScreen> {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 6),
                     const Text(
                       'Estos porcentajes se aplican sobre el Total Imponible para AFP y Salud, y alimentan '
                       'tanto la pantalla de "Costo Total Empleador" como la de "Cotizaciones Previsionales".',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 24),
                     ..._conceptos.entries.map(
@@ -212,7 +216,7 @@ class _TarjetaAporte extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -231,7 +235,7 @@ class _TarjetaAporte extends StatelessWidget {
           final boton = ElevatedButton(
             onPressed: onGuardar,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Guardar'),
@@ -246,7 +250,7 @@ class _TarjetaAporte extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.texto,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -266,7 +270,7 @@ class _TarjetaAporte extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.texto,
                   ),
                 ),
               ),

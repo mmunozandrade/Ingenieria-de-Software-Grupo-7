@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -137,7 +138,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
             child: const Text('Rechazar'),
@@ -177,9 +178,9 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
   Color _colorEstado(String estado) {
     switch (estado) {
       case 'aprobado':
-        return const Color(0xFF059669);
+        return AppColors.exito;
       case 'rechazado':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       default:
         return const Color(0xFFF59E0B);
     }
@@ -189,9 +190,9 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
   Widget build(BuildContext context) {
     final lista = _anticiposFiltrados();
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Aprobar Anticipos',
@@ -216,7 +217,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -251,7 +252,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                         'Filtrar por año:',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF475569),
+                          color: AppColors.textoEtiqueta,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -269,13 +270,13 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: const BorderSide(
-                                color: Color(0xFFCBD5E1),
+                                color: AppColors.borde,
                               ),
                             ),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(8),
                               borderSide: const BorderSide(
-                                color: Color(0xFFCBD5E1),
+                                color: AppColors.borde,
                               ),
                             ),
                           ),
@@ -302,7 +303,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Divider(color: Color(0xFFE2E8F0)),
+                  const Divider(color: AppColors.borde),
                   const SizedBox(height: 16),
                   if (_cargando)
                     const Center(
@@ -320,14 +321,16 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Center(
                         child: Text(
                           _filtro == 'Pendiente' && _anioFiltro == null
                               ? 'No hay solicitudes pendientes.'
                               : 'No hay solicitudes para el filtro seleccionado.',
-                          style: const TextStyle(color: Color(0xFF64748B)),
+                          style: const TextStyle(
+                            color: AppColors.textoSecundario,
+                          ),
                         ),
                       ),
                     )
@@ -343,7 +346,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                           border: Border.all(
                             color: a['estado'] == 'pendiente'
                                 ? const Color(0xFFFDE68A)
-                                : const Color(0xFFE2E8F0),
+                                : AppColors.borde,
                           ),
                         ),
                         child: Column(
@@ -385,14 +388,14 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                               'RUT: ${a['rut'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             Text(
                               'Periodo: ${a['periodo']}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             const SizedBox(height: 6),
@@ -401,7 +404,7 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             if (a['estado'] == 'pendiente') ...[
@@ -417,17 +420,17 @@ class _AprobarAnticiposScreenState extends State<AprobarAnticiposScreen> {
                                       icon: const Icon(
                                         Icons.close,
                                         size: 16,
-                                        color: Color(0xFFDC2626),
+                                        color: AppColors.error,
                                       ),
                                       label: const Text(
                                         'Rechazar',
                                         style: TextStyle(
-                                          color: Color(0xFFDC2626),
+                                          color: AppColors.error,
                                         ),
                                       ),
                                       style: OutlinedButton.styleFrom(
                                         side: const BorderSide(
-                                          color: Color(0xFFDC2626),
+                                          color: AppColors.error,
                                         ),
                                       ),
                                     ),
@@ -481,10 +484,8 @@ class _FiltroBtn extends StatelessWidget {
     return ElevatedButton(
       onPressed: onTap,
       style: ElevatedButton.styleFrom(
-        backgroundColor: activo
-            ? const Color(0xFF1D4ED8)
-            : const Color(0xFFF1F5F9),
-        foregroundColor: activo ? Colors.white : const Color(0xFF475569),
+        backgroundColor: activo ? AppColors.azul : AppColors.fondo,
+        foregroundColor: activo ? Colors.white : AppColors.textoEtiqueta,
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),

@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -211,9 +212,9 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Horas Extras',
@@ -233,13 +234,16 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Recargo 50% sobre la hora normal (Art. 32) · Fórmula por jornada semanal',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -249,7 +253,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -292,7 +296,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -317,7 +321,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -327,8 +331,8 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                             style: TextStyle(
                               fontSize: 12,
                               color: (_jornadaSemanalSeleccionada == null)
-                                  ? const Color(0xFFDC2626)
-                                  : const Color(0xFF1D4ED8),
+                                  ? AppColors.error
+                                  : AppColors.azul,
                             ),
                           ),
                         ),
@@ -425,7 +429,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: const Color(0xFFBFDBFE)),
                           ),
@@ -436,7 +440,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                                 'Valor 1 hora normal: (\$${_sueldoBaseSeleccionado!.toStringAsFixed(0)} ÷ 30 × 28) ÷ (${_jornadaSemanalSeleccionada!.toStringAsFixed(0)} × 4) = \$${_valorHoraNormal.toStringAsFixed(4)}',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -444,7 +448,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                                 'Recargo 50%: \$${_recargo50.toStringAsFixed(4)}',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -452,7 +456,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                                 'Valor 1 hora extra: \$${_valorHoraExtra.toStringAsFixed(4)}',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                               const SizedBox(height: 6),
@@ -461,7 +465,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                                 style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                             ],
@@ -523,7 +527,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                               : const Icon(Icons.access_time, size: 18),
                           label: const Text('Registrar Horas Extras'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -541,7 +545,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -559,12 +563,12 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: const Center(
                       child: Text(
                         'No hay horas extras registradas',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -576,7 +580,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Row(
                         children: [
@@ -586,7 +590,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                               vertical: 5,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFEFF6FF),
+                              color: AppColors.azulSuave,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
@@ -594,7 +598,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                               ),
                             ),
                           ),
@@ -614,7 +618,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                                   '${h['rut']} · Periodo: ${h['periodo']} · Registro: ${h['nombre_admin']}',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               ],
@@ -625,7 +629,7 @@ class _RegistrarHorasExtrasState extends State<RegistrarHorasExtras> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                             ),
                           ),
                         ],

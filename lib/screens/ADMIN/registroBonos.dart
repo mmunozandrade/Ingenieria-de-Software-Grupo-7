@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class RegistrarBonos extends StatefulWidget {
@@ -13,7 +14,7 @@ class _RegistrarBonosState extends State<RegistrarBonos> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
@@ -49,7 +50,7 @@ class _RegistrarBonosState extends State<RegistrarBonos> {
 
             const Text(
               "Administracion de bonificaciones que se suman a la base imponible",
-              style: TextStyle(fontSize: 14, color: Color(0xFF475569)),
+              style: TextStyle(fontSize: 14, color: AppColors.textoEtiqueta),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 30),
@@ -89,7 +90,7 @@ class _InfoTrabajadorCard extends StatelessWidget {
             'Información del Trabajador',
             style: TextStyle(
               fontSize: 16,
-              color: Color(0xFF334155),
+              color: AppColors.textoEtiqueta,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -145,14 +146,17 @@ class _DatoTrabajador extends StatelessWidget {
       children: [
         Text(
           titulo,
-          style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+          style: const TextStyle(
+            fontSize: 12,
+            color: AppColors.textoSecundario,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
           valor,
           style: const TextStyle(
             fontSize: 14,
-            color: Color(0xFF0F172A),
+            color: AppColors.texto,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -168,14 +172,14 @@ class _InfoImportanteCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFEFF6FF),
+        color: AppColors.azulSuave,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: const Color(0xFFBFDBFE), width: 1.4),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.info_outline, color: Color(0xFF2563EB), size: 22),
+          const Icon(Icons.info_outline, color: AppColors.azul, size: 22),
 
           const SizedBox(width: 14),
 
@@ -187,7 +191,7 @@ class _InfoImportanteCard extends StatelessWidget {
                   'Información Importante',
                   style: TextStyle(
                     fontSize: 16,
-                    color: Color(0xFF1D4ED8),
+                    color: AppColors.azul,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -197,7 +201,7 @@ class _InfoImportanteCard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     height: 1.5,
-                    color: Color(0xFF1D4ED8),
+                    color: AppColors.azul,
                   ),
                 ),
               ],
@@ -216,7 +220,7 @@ class _RegistrarBonoCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.campo,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -226,7 +230,7 @@ class _RegistrarBonoCard extends StatelessWidget {
             'Registrar Nuevo Bono',
             style: TextStyle(
               fontSize: 18,
-              color: Color(0xFF0F172A),
+              color: AppColors.texto,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -287,7 +291,7 @@ class _RegistrarBonoCard extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0F9F8F),
+                backgroundColor: AppColors.tealTexto,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
@@ -333,19 +337,22 @@ class _CampoTexto extends StatelessWidget {
         TextField(
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+            hintStyle: const TextStyle(
+              fontSize: 13,
+              color: AppColors.placeholder,
+            ),
             suffixIcon: suffixIcon == null
                 ? null
-                : Icon(suffixIcon, size: 16, color: const Color(0xFFCBD5E1)),
+                : Icon(suffixIcon, size: 16, color: AppColors.borde),
             filled: true,
-            fillColor: const Color(0xFFF8FAFC),
+            fillColor: AppColors.campo,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 13,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+              borderSide: const BorderSide(color: AppColors.borde),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
@@ -361,7 +368,10 @@ class _CampoTexto extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             textoAyuda!,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF475569)),
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textoEtiqueta,
+            ),
           ),
         ],
       ],
@@ -388,14 +398,14 @@ class _CampoSelect extends StatelessWidget {
           initialValue: null,
           decoration: InputDecoration(
             filled: true,
-            fillColor: const Color(0xFFF8FAFC),
+            fillColor: AppColors.campo,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 13,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+              borderSide: const BorderSide(color: AppColors.borde),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
@@ -407,7 +417,7 @@ class _CampoSelect extends StatelessWidget {
           ),
           hint: const Text(
             '-- Seleccione tipo --',
-            style: TextStyle(fontSize: 13, color: Color(0xFF0F172A)),
+            style: TextStyle(fontSize: 13, color: AppColors.texto),
           ),
           items: const [
             DropdownMenuItem(
@@ -440,7 +450,7 @@ class _LabelCampo extends StatelessWidget {
         text: texto,
         style: const TextStyle(
           fontSize: 13,
-          color: Color(0xFF334155),
+          color: AppColors.textoEtiqueta,
           fontWeight: FontWeight.w500,
         ),
         children: [
@@ -462,7 +472,7 @@ class _BonosRegistradosCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.campo,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -475,7 +485,7 @@ class _BonosRegistradosCard extends StatelessWidget {
                 'Bonos Registrados (1)',
                 style: TextStyle(
                   fontSize: 18,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -485,7 +495,10 @@ class _BonosRegistradosCard extends StatelessWidget {
                 children: const [
                   Text(
                     'Total Bonos',
-                    style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   SizedBox(height: 2),
                   Text(
@@ -510,7 +523,7 @@ class _BonosRegistradosCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.borde),
             ),
             child: Row(
               children: [
@@ -527,7 +540,7 @@ class _BonosRegistradosCard extends StatelessWidget {
                             'Gratificación',
                             style: TextStyle(
                               fontSize: 15,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -541,7 +554,7 @@ class _BonosRegistradosCard extends StatelessWidget {
                         'Gratificación mensual',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF334155),
+                          color: AppColors.textoEtiqueta,
                         ),
                       ),
 
@@ -552,13 +565,13 @@ class _BonosRegistradosCard extends StatelessWidget {
                           Icon(
                             Icons.attach_money,
                             size: 15,
-                            color: Color(0xFF475569),
+                            color: AppColors.textoEtiqueta,
                           ),
                           Text(
                             '\$150.000',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF334155),
+                              color: AppColors.textoEtiqueta,
                             ),
                           ),
 
@@ -567,14 +580,14 @@ class _BonosRegistradosCard extends StatelessWidget {
                           Icon(
                             Icons.calendar_month_outlined,
                             size: 15,
-                            color: Color(0xFF475569),
+                            color: AppColors.textoEtiqueta,
                           ),
                           SizedBox(width: 4),
                           Text(
                             'Registrado: 29-04-2026',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF334155),
+                              color: AppColors.textoEtiqueta,
                             ),
                           ),
                         ],
@@ -618,7 +631,7 @@ class _EtiquetaPeriodo extends StatelessWidget {
         texto,
         style: const TextStyle(
           fontSize: 11,
-          color: Color(0xFF1D4ED8),
+          color: AppColors.azul,
           fontWeight: FontWeight.w600,
         ),
       ),

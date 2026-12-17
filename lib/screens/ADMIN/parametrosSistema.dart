@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'valorUtm.dart';
 import 'valorUf.dart';
@@ -20,9 +21,9 @@ class ParametrosSistemaScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Parámetros del Sistema',
@@ -60,7 +61,7 @@ class ParametrosSistemaScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(20),
                       margin: const EdgeInsets.only(bottom: 28),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFFBEB),
+                        color: AppColors.alertaFondo,
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: const Color(0xFFFDE68A)),
                       ),
@@ -69,7 +70,7 @@ class ParametrosSistemaScreen extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.info_outline,
-                            color: Color(0xFFD97706),
+                            color: AppColors.alerta,
                             size: 24,
                           ),
                           const SizedBox(width: 14),
@@ -114,7 +115,7 @@ class ParametrosSistemaScreen extends StatelessWidget {
                       children: [
                         _TarjetaParametro(
                           icono: Icons.calendar_month_outlined,
-                          color: const Color(0xFF1D4ED8),
+                          color: AppColors.azul,
                           titulo: 'Valor UTM Mensual',
                           descripcion:
                               'Unidad Tributaria Mensual del período, usada para el Impuesto Único.',
@@ -127,7 +128,7 @@ class ParametrosSistemaScreen extends StatelessWidget {
                         ),
                         _TarjetaParametro(
                           icono: Icons.attach_money,
-                          color: const Color(0xFF0D9488),
+                          color: AppColors.tealTexto,
                           titulo: 'Valor UF y Topes',
                           descripcion:
                               'Valor UF del período y los multiplicadores de tope para AFP/Salud y Seguro de Cesantía.',
@@ -153,7 +154,7 @@ class ParametrosSistemaScreen extends StatelessWidget {
                         ),
                         _TarjetaParametro(
                           icono: Icons.account_balance_outlined,
-                          color: const Color(0xFF001E42),
+                          color: AppColors.navy,
                           titulo: 'SIS y Aportes del Empleador',
                           descripcion:
                               'SIS, Expectativa de Vida y Aporte Previsional de Capitalización Individual.',
@@ -259,7 +260,7 @@ class _TarjetaParametro extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: AppColors.borde),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
@@ -286,7 +287,7 @@ class _TarjetaParametro extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                 ),
               ),
               const SizedBox(height: 8),
@@ -295,7 +296,7 @@ class _TarjetaParametro extends StatelessWidget {
                   descripcion,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                     height: 1.4,
                   ),
                 ),

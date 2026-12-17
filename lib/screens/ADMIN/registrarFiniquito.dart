@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:aconcagua/utils/descargas.dart';
@@ -102,7 +103,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
       builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(primary: Color(0xFF001E42)),
+            colorScheme: const ColorScheme.light(primary: AppColors.navy),
           ),
           child: child!,
         );
@@ -160,7 +161,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
               Navigator.pop(ctx, {'concepto': concepto, 'monto': monto});
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Agregar'),
@@ -309,9 +310,9 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registrar Finiquito',
@@ -332,7 +333,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -375,7 +376,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -429,7 +430,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                             vertical: 14,
                           ),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFCBD5E1)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
@@ -437,7 +438,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                               const Icon(
                                 Icons.calendar_month,
                                 size: 18,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                               const SizedBox(width: 10),
                               Text(
@@ -446,8 +447,8 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                     : '${_fechaTermino!.day.toString().padLeft(2, '0')}/${_fechaTermino!.month.toString().padLeft(2, '0')}/${_fechaTermino!.year}',
                                 style: TextStyle(
                                   color: _fechaTermino == null
-                                      ? const Color(0xFF94A3B8)
-                                      : const Color(0xFF0F172A),
+                                      ? AppColors.placeholder
+                                      : AppColors.texto,
                                 ),
                               ),
                             ],
@@ -494,7 +495,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                         Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFFBEB),
+                            color: AppColors.alertaFondo,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: const Color(0xFFFDE68A)),
                           ),
@@ -623,7 +624,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                             'Sin descuentos agregados.',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.placeholder,
                             ),
                           ),
                         )
@@ -638,7 +639,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                               vertical: 8,
                             ),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFEF2F2),
+                              color: AppColors.errorFondo,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Row(
@@ -654,7 +655,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                   style: const TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFFDC2626),
+                                    color: AppColors.error,
                                   ),
                                 ),
                                 IconButton(
@@ -691,7 +692,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                               : const Icon(Icons.calculate_outlined, size: 18),
                           label: const Text('Calcular Desglose'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -727,7 +728,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -743,7 +744,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                           '${_desglose!['cargo'] ?? '—'}',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -751,14 +752,14 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                           'Ingreso: ${_desglose!['fecha_ingreso']}  →  Término: ${_desglose!['fecha_termino']}',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         Text(
                           'Causal: ${_desglose!['causal_texto']}',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         const Divider(height: 28),
@@ -767,7 +768,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                             letterSpacing: 1,
                           ),
                         ),
@@ -793,11 +794,9 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                               width: double.infinity,
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFF8FAFC),
+                                color: AppColors.campo,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -807,7 +806,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                     ),
                                   ),
                                   const SizedBox(height: 6),
@@ -846,7 +845,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                         'Se aplicó el tope legal de 90 UF (Art. 172)',
                                         style: TextStyle(
                                           fontSize: 11,
-                                          color: Color(0xFFD97706),
+                                          color: AppColors.alerta,
                                           fontStyle: FontStyle.italic,
                                         ),
                                       ),
@@ -862,7 +861,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                         'No se pudo verificar el tope de 90 UF: falta cargar el valor de la UF de este período.',
                                         style: TextStyle(
                                           fontSize: 11,
-                                          color: Color(0xFFDC2626),
+                                          color: AppColors.error,
                                           fontStyle: FontStyle.italic,
                                         ),
                                       ),
@@ -901,7 +900,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFDC2626),
+                              color: AppColors.error,
                               letterSpacing: 1,
                             ),
                           ),
@@ -917,7 +916,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                       '- ${d['concepto']}',
                                       style: const TextStyle(
                                         fontSize: 13,
-                                        color: Color(0xFF475569),
+                                        color: AppColors.textoEtiqueta,
                                       ),
                                     ),
                                   ),
@@ -926,7 +925,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                     style: const TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFFDC2626),
+                                      color: AppColors.error,
                                     ),
                                   ),
                                 ],
@@ -961,7 +960,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
                                   ),
                             label: const Text('Aprobar Finiquito'),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF059669),
+                              backgroundColor: AppColors.exito,
                               foregroundColor: Colors.white,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -997,9 +996,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: destacado ? FontWeight.bold : FontWeight.normal,
-              color: destacado
-                  ? const Color(0xFF001E42)
-                  : const Color(0xFF64748B),
+              color: destacado ? AppColors.navy : AppColors.textoSecundario,
             ),
           ),
           Text(
@@ -1007,9 +1004,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
-              color: destacado
-                  ? const Color(0xFF001E42)
-                  : const Color(0xFF334155),
+              color: destacado ? AppColors.navy : AppColors.textoEtiqueta,
             ),
           ),
         ],
@@ -1029,9 +1024,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
               style: TextStyle(
                 fontSize: destacado ? 15 : 13,
                 fontWeight: destacado ? FontWeight.bold : FontWeight.w500,
-                color: destacado
-                    ? const Color(0xFF001E42)
-                    : const Color(0xFF475569),
+                color: destacado ? AppColors.navy : AppColors.textoEtiqueta,
               ),
             ),
           ),
@@ -1040,9 +1033,7 @@ class _RegistrarFiniquitoScreenState extends State<RegistrarFiniquitoScreen> {
             style: TextStyle(
               fontSize: destacado ? 16 : 13,
               fontWeight: FontWeight.bold,
-              color: destacado
-                  ? const Color(0xFF059669)
-                  : const Color(0xFF0F172A),
+              color: destacado ? AppColors.exito : AppColors.texto,
             ),
           ),
         ],

@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -136,7 +137,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: AppColors.error,
               foregroundColor: Colors.white,
             ),
             child: const Text('Rechazar'),
@@ -149,11 +150,11 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
   Color _colorEstado(String estado) {
     switch (estado) {
       case 'aprobada':
-        return const Color(0xFF059669);
+        return AppColors.exito;
       case 'rechazada':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       default:
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
     }
   }
 
@@ -166,7 +167,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.borde),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,9 +267,9 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Solicitudes de Horas Extras',
@@ -291,13 +292,16 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                   const SizedBox(height: 4),
                   const Text(
                     'La decisión es de referencia. El monto real se ingresa aparte, en Cálculo Liquidación Total.',
-                    style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.textoSecundario,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   _filtros(),
@@ -317,12 +321,12 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: const Center(
                         child: Text(
                           'No hay solicitudes para los filtros seleccionados.',
-                          style: TextStyle(color: Color(0xFF64748B)),
+                          style: TextStyle(color: AppColors.textoSecundario),
                         ),
                       ),
                     )
@@ -340,7 +344,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                           border: Border.all(
                             color: esPendiente
                                 ? const Color(0xFFFDE68A)
-                                : const Color(0xFFE2E8F0),
+                                : AppColors.borde,
                           ),
                         ),
                         child: Column(
@@ -383,14 +387,14 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                               'RUT: ${s['rut'] ?? '—'}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             Text(
                               'Periodo: ${s['periodo']}',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF475569),
+                                color: AppColors.textoEtiqueta,
                               ),
                             ),
                             const SizedBox(height: 6),
@@ -399,7 +403,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             if ((s['observacion'] ?? '')
@@ -410,7 +414,7 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                                 'Observación: ${s['observacion']}',
                                 style: const TextStyle(
                                   fontSize: 11.5,
-                                  color: Color(0xFF94A3B8),
+                                  color: AppColors.placeholder,
                                 ),
                               ),
                             ],
@@ -427,17 +431,17 @@ class _AprobarHorasExtrasScreenState extends State<AprobarHorasExtrasScreen> {
                                       icon: const Icon(
                                         Icons.close,
                                         size: 16,
-                                        color: Color(0xFFDC2626),
+                                        color: AppColors.error,
                                       ),
                                       label: const Text(
                                         'Rechazar',
                                         style: TextStyle(
-                                          color: Color(0xFFDC2626),
+                                          color: AppColors.error,
                                         ),
                                       ),
                                       style: OutlinedButton.styleFrom(
                                         side: const BorderSide(
-                                          color: Color(0xFFDC2626),
+                                          color: AppColors.error,
                                         ),
                                       ),
                                     ),

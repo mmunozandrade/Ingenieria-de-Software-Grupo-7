@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'parametrizacionConceptos.dart';
 import 'bonosCondicionales.dart';
@@ -15,9 +16,9 @@ class ConceptosYBonosScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Conceptos y Bonos Especiales',
@@ -184,7 +185,7 @@ class _TarjetaConcepto extends StatelessWidget {
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            border: Border.all(color: AppColors.borde),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
@@ -211,7 +212,7 @@ class _TarjetaConcepto extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.texto,
                 ),
               ),
               const SizedBox(height: 8),
@@ -220,7 +221,7 @@ class _TarjetaConcepto extends StatelessWidget {
                   descripcion,
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textoSecundario,
                     height: 1.4,
                   ),
                 ),

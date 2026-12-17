@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -237,9 +238,9 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
     );
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Cierre de Liquidación',
@@ -259,13 +260,16 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Consolida todos los cálculos del periodo y bloquea futuras modificaciones',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -275,7 +279,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -318,7 +322,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -343,14 +347,14 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -359,7 +363,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -513,7 +517,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: yaEstaCerrada
                                 ? Colors.grey
-                                : const Color(0xFF001E42),
+                                : AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -537,7 +541,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF001E42),
+                      color: AppColors.navy,
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -553,7 +557,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                         border: Border.all(
                           color: l['tipo_liquidacion'] == 'complementaria'
                               ? const Color(0xFFFED7AA)
-                              : const Color(0xFFE2E8F0),
+                              : AppColors.borde,
                         ),
                       ),
                       child: Column(
@@ -585,7 +589,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF059669),
+                                    color: AppColors.exito,
                                   ),
                                 ),
                               ),
@@ -596,7 +600,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                               l['observacion_complementaria'],
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                             ),
                           const SizedBox(height: 4),
@@ -604,7 +608,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                             'Líquido: \$${l['liquido_a_pagar']?.toStringAsFixed(0) ?? '—'} CLP · Cerrada: ${l['fecha_cierre']}',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF475569),
+                              color: AppColors.textoEtiqueta,
                             ),
                           ),
                         ],
@@ -619,7 +623,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -629,7 +633,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -664,7 +668,7 @@ class _CierreLiquidacionScreenState extends State<CierreLiquidacionScreen> {
                             child: ElevatedButton(
                               onPressed: _registrarComplementaria,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFD97706),
+                                backgroundColor: AppColors.alerta,
                                 foregroundColor: Colors.white,
                               ),
                               child: const Text('Registrar Complementaria'),
@@ -706,7 +710,7 @@ class _TarjetaCierre extends StatelessWidget {
             children: [
               const Icon(
                 Icons.check_circle_outline,
-                color: Color(0xFF059669),
+                color: AppColors.exito,
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -716,7 +720,7 @@ class _TarjetaCierre extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF059669),
+                    color: AppColors.exito,
                   ),
                 ),
               ),
@@ -746,7 +750,7 @@ class _TarjetaCierre extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               Text(
@@ -754,7 +758,7 @@ class _TarjetaCierre extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF059669),
+                  color: AppColors.exito,
                 ),
               ),
             ],
@@ -762,7 +766,10 @@ class _TarjetaCierre extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Costo total empleador: \$${resultado['costo_total_empleador']} CLP',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
         ],
       ),
@@ -779,7 +786,7 @@ class _TarjetaCierre extends StatelessWidget {
             label,
             style: TextStyle(
               fontSize: 13,
-              color: const Color(0xFF475569),
+              color: AppColors.textoEtiqueta,
               fontWeight: destacado ? FontWeight.w600 : FontWeight.normal,
             ),
           ),

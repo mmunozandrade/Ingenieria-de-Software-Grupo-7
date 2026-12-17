@@ -40,7 +40,7 @@ class _CalculoLiquidacionWizardNuevoScreenState
     _DefPaso(
       'Cálculo Proporcional',
       Icons.calculate_outlined,
-      Color(0xFF0D9488),
+      AppColors.tealTexto,
     ),
     _DefPaso(
       'Registrar Descuentos',

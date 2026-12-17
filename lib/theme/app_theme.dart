@@ -253,6 +253,21 @@ abstract final class AppTheme {
         selectedColor: AppColors.navy,
         checkmarkColor: Colors.white,
       ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.azul,
+        foregroundColor: Colors.white,
+        hoverColor: AppColors.azulHover,
+        elevation: 2,
+        focusElevation: 3,
+        hoverElevation: 4,
+        highlightElevation: 2,
+        extendedTextStyle: const TextStyle(
+          fontFamily: fuente,
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
       cardTheme: CardThemeData(
         color: AppColors.superficie,
         elevation: 0,

@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/services.dart';
@@ -61,11 +62,11 @@ class _RegistroPageState extends State<RegistroPage> {
   Color get _colorSeguridad {
     switch (_nivelSeguridad) {
       case 'Débil':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       case 'Media':
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
       default:
-        return const Color(0xFF059669);
+        return AppColors.exito;
     }
   }
 
@@ -166,7 +167,7 @@ class _RegistroPageState extends State<RegistroPage> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(
           children: [
-            Icon(Icons.check_circle, color: Color(0xFF059669)),
+            Icon(Icons.check_circle, color: AppColors.exito),
             SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -194,15 +195,15 @@ class _RegistroPageState extends State<RegistroPage> {
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: AppColors.fondo,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  border: Border.all(color: AppColors.borde),
                 ),
                 child: Column(
                   children: [
                     const Text(
                       'Tu código',
-                      style: TextStyle(color: Color(0xFF64748B)),
+                      style: TextStyle(color: AppColors.textoSecundario),
                     ),
                     const SizedBox(height: 4),
                     SelectableText(
@@ -211,7 +212,7 @@ class _RegistroPageState extends State<RegistroPage> {
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 8,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                   ],
@@ -222,7 +223,10 @@ class _RegistroPageState extends State<RegistroPage> {
                 'Anótalo: lo necesitarás para que el administrador habilite '
                 'tu cuenta. La solicitud vence en 3 días. Si lo pierdes, '
                 'puedes verlo de nuevo al intentar iniciar sesión.',
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textoSecundario,
+                ),
               ),
             ],
           ),
@@ -236,7 +240,7 @@ class _RegistroPageState extends State<RegistroPage> {
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Entendido'),
@@ -257,7 +261,7 @@ class _RegistroPageState extends State<RegistroPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       body: LayoutBuilder(
         builder: (context, constraints) {
           final bool esAncho = constraints.maxWidth >= 920;
@@ -344,7 +348,7 @@ class _PanelMarcaRegistro extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF001E42), Color(0xFF0B3B5C)],
+          colors: [AppColors.navy, Color(0xFF0B3B5C)],
         ),
       ),
       child: Stack(
@@ -392,7 +396,7 @@ class _PanelMarcaRegistro extends StatelessWidget {
                       Container(
                         width: 34,
                         height: 2,
-                        color: const Color(0xFF0F9F8F),
+                        color: AppColors.tealTexto,
                       ),
                       const SizedBox(width: 12),
                       const Text(
@@ -501,7 +505,7 @@ class _MarcaPuntoRegistro extends StatelessWidget {
           width: 5,
           height: 5,
           decoration: const BoxDecoration(
-            color: Color(0xFF0F9F8F),
+            color: AppColors.tealTexto,
             shape: BoxShape.circle,
           ),
         ),
@@ -576,20 +580,20 @@ class _PanelFormularioRegistro extends StatelessWidget {
     return InputDecoration(
       hintText: hint,
       filled: true,
-      fillColor: const Color(0xFFF8FAFC),
+      fillColor: AppColors.campo,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: colorBorde ?? const Color(0xFFE2E8F0)),
+        borderSide: BorderSide(color: colorBorde ?? AppColors.borde),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF0F9F8F), width: 1.6),
+        borderSide: const BorderSide(color: AppColors.tealTexto, width: 1.6),
       ),
-      prefixIcon: Icon(icono, color: const Color(0xFF94A3B8), size: 20),
+      prefixIcon: Icon(icono, color: AppColors.placeholder, size: 20),
       suffixIcon: suffix,
     );
   }
@@ -606,7 +610,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
         const Text(
           'CREAR CUENTA',
           style: TextStyle(
-            color: Color(0xFF0F9F8F),
+            color: AppColors.tealTexto,
             fontSize: 12,
             fontWeight: FontWeight.w700,
             letterSpacing: 2,
@@ -618,14 +622,14 @@ class _PanelFormularioRegistro extends StatelessWidget {
           style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F172A),
+            color: AppColors.texto,
             letterSpacing: -0.5,
           ),
         ),
         const SizedBox(height: 6),
         const Text(
           'Crea tu cuenta con tu correo institucional.',
-          style: TextStyle(fontSize: 14, color: Color(0xFF64748B)),
+          style: TextStyle(fontSize: 14, color: AppColors.textoSecundario),
         ),
         const SizedBox(height: 32),
 
@@ -634,7 +638,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 13,
-            color: Color(0xFF334155),
+            color: AppColors.textoEtiqueta,
           ),
         ),
         const SizedBox(height: 8),
@@ -651,7 +655,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
           padding: EdgeInsets.only(top: 6),
           child: Text(
             'Debe usar su correo institucional @accaconcagua.cl',
-            style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8)),
+            style: TextStyle(fontSize: 11.5, color: AppColors.placeholder),
           ),
         ),
         const SizedBox(height: 18),
@@ -661,7 +665,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 13,
-            color: Color(0xFF334155),
+            color: AppColors.textoEtiqueta,
           ),
         ),
         const SizedBox(height: 8),
@@ -677,7 +681,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
                 obscureText
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: const Color(0xFF94A3B8),
+                color: AppColors.placeholder,
                 size: 20,
               ),
               onPressed: onToggleObscure,
@@ -691,7 +695,10 @@ class _PanelFormularioRegistro extends StatelessWidget {
             children: [
               const Text(
                 'Seguridad: ',
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.textoSecundario,
+                ),
               ),
               Text(
                 nivelSeguridad,
@@ -721,7 +728,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
           style: TextStyle(
             fontWeight: FontWeight.w600,
             fontSize: 13,
-            color: Color(0xFF334155),
+            color: AppColors.textoEtiqueta,
           ),
         ),
         const SizedBox(height: 8),
@@ -732,15 +739,13 @@ class _PanelFormularioRegistro extends StatelessWidget {
           decoration: _decoracion(
             hint: 'Confirma tu contraseña',
             icono: Icons.lock_outline,
-            colorBorde: confirmarNoCoincide
-                ? const Color(0xFFDC2626)
-                : const Color(0xFFE2E8F0),
+            colorBorde: confirmarNoCoincide ? AppColors.error : AppColors.borde,
             suffix: IconButton(
               icon: Icon(
                 obscureConfirmar
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                color: const Color(0xFF94A3B8),
+                color: AppColors.placeholder,
                 size: 20,
               ),
               onPressed: onToggleObscureConfirmar,
@@ -752,7 +757,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
             padding: EdgeInsets.only(top: 6),
             child: Text(
               'Las contraseñas no coinciden',
-              style: TextStyle(color: Color(0xFFDC2626), fontSize: 12),
+              style: TextStyle(color: AppColors.error, fontSize: 12),
             ),
           ),
 
@@ -762,15 +767,15 @@ class _PanelFormularioRegistro extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF2F2),
+              color: AppColors.errorFondo,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: const Color(0xFFFECACA)),
+              border: Border.all(color: AppColors.errorBorde),
             ),
             child: Row(
               children: [
                 const Icon(
                   Icons.error_outline,
-                  color: Color(0xFFDC2626),
+                  color: AppColors.error,
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -794,7 +799,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
+              color: AppColors.exitoFondo,
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: const Color(0xFFA7F3D0)),
             ),
@@ -802,7 +807,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.check_circle_outline,
-                  color: Color(0xFF059669),
+                  color: AppColors.exito,
                   size: 18,
                 ),
                 const SizedBox(width: 8),
@@ -827,7 +832,7 @@ class _PanelFormularioRegistro extends StatelessWidget {
           child: ElevatedButton(
             onPressed: cargando ? null : onRegistrar,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF001E42),
+              backgroundColor: AppColors.navy,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -865,14 +870,17 @@ class _PanelFormularioRegistro extends StatelessWidget {
           children: [
             const Text(
               '¿Ya tienes una cuenta? ',
-              style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5),
+              style: TextStyle(
+                color: AppColors.textoSecundario,
+                fontSize: 13.5,
+              ),
             ),
             InkWell(
               onTap: onIrALogin,
               child: const Text(
                 'Iniciar sesión',
                 style: TextStyle(
-                  color: Color(0xFF0F9F8F),
+                  color: AppColors.tealTexto,
                   fontWeight: FontWeight.w700,
                   fontSize: 13.5,
                 ),
@@ -892,14 +900,14 @@ class _PanelFormularioRegistro extends StatelessWidget {
           Icon(
             cumple ? Icons.check_circle : Icons.radio_button_unchecked,
             size: 14,
-            color: cumple ? const Color(0xFF059669) : const Color(0xFFCBD5E1),
+            color: cumple ? AppColors.exito : AppColors.borde,
           ),
           const SizedBox(width: 7),
           Text(
             texto,
             style: TextStyle(
               fontSize: 12,
-              color: cumple ? const Color(0xFF059669) : const Color(0xFF94A3B8),
+              color: cumple ? AppColors.exito : AppColors.placeholder,
             ),
           ),
         ],

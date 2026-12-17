@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -189,9 +190,9 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Bono Excepcional',
@@ -227,13 +228,16 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Se registra automáticamente en el log de auditoría (administrador, RUT del trabajador, monto y fecha)',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 24),
 
@@ -243,7 +247,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -286,9 +290,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                             Container(
                               margin: const EdgeInsets.only(top: 6),
                               decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: const Color(0xFFE2E8F0),
-                                ),
+                                border: Border.all(color: AppColors.borde),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               constraints: const BoxConstraints(maxHeight: 200),
@@ -315,14 +317,14 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                               margin: const EdgeInsets.only(top: 8),
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: AppColors.azulSuave,
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
                                 'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                 style: const TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF1D4ED8),
+                                  color: AppColors.azul,
                                 ),
                               ),
                             ),
@@ -486,7 +488,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                                   : const Icon(Icons.star_outline, size: 18),
                               label: const Text('Registrar Bono Excepcional'),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 foregroundColor: Colors.white,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -504,7 +506,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -522,12 +524,12 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                          border: Border.all(color: AppColors.borde),
                         ),
                         child: const Center(
                           child: Text(
                             'No hay bonos excepcionales registrados',
-                            style: TextStyle(color: Color(0xFF64748B)),
+                            style: TextStyle(color: AppColors.textoSecundario),
                           ),
                         ),
                       )
@@ -539,7 +541,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                           ),
                           child: Row(
                             children: [
@@ -550,8 +552,8 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: b['clasificacion'] == 'Imponible'
-                                      ? const Color(0xFFEFF6FF)
-                                      : const Color(0xFFF1F5F9),
+                                      ? AppColors.azulSuave
+                                      : AppColors.fondo,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
@@ -560,8 +562,8 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                     color: b['clasificacion'] == 'Imponible'
-                                        ? const Color(0xFF1D4ED8)
-                                        : const Color(0xFF64748B),
+                                        ? AppColors.azul
+                                        : AppColors.textoSecundario,
                                   ),
                                 ),
                               ),
@@ -581,14 +583,14 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                                       '${b['nombre_trabajador']} (${b['rut']}) · Periodo: ${b['periodo']}',
                                       style: const TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textoSecundario,
                                       ),
                                     ),
                                     Text(
                                       'Registrado por ${b['nombre_admin']} el ${b['fecha_registro']}',
                                       style: const TextStyle(
                                         fontSize: 10,
-                                        color: Color(0xFF94A3B8),
+                                        color: AppColors.placeholder,
                                       ),
                                     ),
                                   ],
@@ -599,7 +601,7 @@ class _BonoExcepcionalScreenState extends State<BonoExcepcionalScreen> {
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
-                                  color: Color(0xFF0F172A),
+                                  color: AppColors.texto,
                                 ),
                               ),
                             ],

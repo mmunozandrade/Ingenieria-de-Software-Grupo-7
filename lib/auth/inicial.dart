@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'registro.dart';
 import 'iniciosesion.dart';
@@ -24,7 +25,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         scaffoldBackgroundColor: const Color(0xFFF4F7FB),
         fontFamily: 'Roboto',
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF009A8D)),
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.tealTexto),
       ),
       home: const IniciarSesionPage(),
     );
@@ -275,7 +276,7 @@ class DashboardScreen extends StatelessWidget {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF009A8D),
+              backgroundColor: AppColors.tealTexto,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               shape: RoundedRectangleBorder(
@@ -315,7 +316,7 @@ class DashboardScreen extends StatelessWidget {
             children: [
               const Icon(
                 Icons.person_add_alt_1_outlined,
-                color: Color(0xFF009A8D),
+                color: AppColors.tealTexto,
               ),
               const SizedBox(width: 10),
               const Text(
@@ -351,7 +352,7 @@ class DashboardScreen extends StatelessWidget {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF009A8D),
+                  backgroundColor: AppColors.tealTexto,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 24,

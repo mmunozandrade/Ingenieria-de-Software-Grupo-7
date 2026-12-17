@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../auth/inicial.dart';
 import 'cargaArchivos.dart';
@@ -73,7 +74,7 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
       backgroundColor: Colors.white,
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
@@ -91,7 +92,7 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
-              decoration: BoxDecoration(color: Color(0xFF001E42)),
+              decoration: BoxDecoration(color: AppColors.navy),
               child: Text(
                 'Menú Principal',
                 style: TextStyle(color: Colors.white, fontSize: 24),
@@ -267,7 +268,7 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF009A8D),
+                      backgroundColor: AppColors.tealTexto,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 32,
@@ -515,13 +516,13 @@ class _CalculoHoraExtraState extends State<CalculoHextra> {
                                     content: Text(
                                       'Guardado: $horas hrs el $fecha para ${trabajador['nombre']}',
                                     ),
-                                    backgroundColor: const Color(0xFF009A8D),
+                                    backgroundColor: AppColors.tealTexto,
                                   ),
                                 );
                               },
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFFE0F2F1),
-                                foregroundColor: const Color(0xFF009A8D),
+                                foregroundColor: AppColors.tealTexto,
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(8),

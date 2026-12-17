@@ -47,7 +47,7 @@ const Map<String, _EstadoVista> _estados = {
   'Cancelada': _EstadoVista(
     Icons.block,
     AppColors.textoSecundario,
-    Color(0xFFF1F5F9),
+    AppColors.fondo,
   ),
 };
 

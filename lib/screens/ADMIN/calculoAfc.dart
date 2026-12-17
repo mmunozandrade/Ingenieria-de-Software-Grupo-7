@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -116,9 +117,9 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Seguro de Cesantía (AFC)',
@@ -138,13 +139,16 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Indefinido: 0,6% trabajador + 2,4% empleador · Plazo fijo/Por obra: 3,0% empleador',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -154,7 +158,7 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,7 +201,7 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -224,14 +228,14 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -241,7 +245,7 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                                   '${_empleadoSeleccionado!['tipo_contrato'] != null ? " · Contrato: ${_empleadoSeleccionado!['tipo_contrato']}" : ""}',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -358,7 +362,7 @@ class _CalculoAfcScreenState extends State<CalculoAfcScreen> {
                               : const Icon(Icons.shield_outlined, size: 18),
                           label: const Text('Calcular AFC'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -407,7 +411,7 @@ class _TarjetaResultadoAfc extends StatelessWidget {
             children: [
               const Icon(
                 Icons.shield_outlined,
-                color: Color(0xFF1D4ED8),
+                color: AppColors.azul,
                 size: 20,
               ),
               const SizedBox(width: 8),
@@ -417,7 +421,7 @@ class _TarjetaResultadoAfc extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -425,7 +429,10 @@ class _TarjetaResultadoAfc extends StatelessWidget {
           ),
           Text(
             resultado['rut'] ?? '',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
           const Divider(height: 24),
 
@@ -446,8 +453,8 @@ class _TarjetaResultadoAfc extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: sinDescuento
-                  ? const Color(0xFFECFDF5)
-                  : const Color(0xFFFFFBEB),
+                  ? AppColors.exitoFondo
+                  : AppColors.alertaFondo,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
@@ -464,9 +471,7 @@ class _TarjetaResultadoAfc extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: sinDescuento
-                        ? const Color(0xFF059669)
-                        : const Color(0xFFD97706),
+                    color: sinDescuento ? AppColors.exito : AppColors.alerta,
                   ),
                 ),
               ],
@@ -476,7 +481,7 @@ class _TarjetaResultadoAfc extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.azulSuave,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
@@ -491,7 +496,7 @@ class _TarjetaResultadoAfc extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1D4ED8),
+                    color: AppColors.azul,
                   ),
                 ),
               ],
@@ -510,14 +515,17 @@ class _TarjetaResultadoAfc extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
+            style: const TextStyle(
+              fontSize: 13,
+              color: AppColors.textoEtiqueta,
+            ),
           ),
           Text(
             '$valor',
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF0F172A),
+              color: AppColors.texto,
             ),
           ),
         ],

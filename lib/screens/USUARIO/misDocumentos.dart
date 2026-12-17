@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:aconcagua/utils/descargas.dart';
@@ -139,9 +140,9 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF009A8D),
+        backgroundColor: AppColors.tealTexto,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Mis Documentos',
@@ -162,7 +163,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +172,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                         children: [
                           Icon(
                             Icons.verified_outlined,
-                            color: Color(0xFF009A8D),
+                            color: AppColors.tealTexto,
                             size: 20,
                           ),
                           SizedBox(width: 8),
@@ -180,7 +181,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -190,7 +191,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                         'Genera un certificado en PDF que acredita tu paso por la Clínica Aconcagua, con un código de verificación único. Se descarga automáticamente al generarlo.',
                         style: TextStyle(
                           fontSize: 12.5,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                           height: 1.4,
                         ),
                       ),
@@ -243,7 +244,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                                 : 'Generar Certificado de Antigüedad',
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF009A8D),
+                            backgroundColor: AppColors.tealTexto,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -261,7 +262,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +272,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const Divider(height: 20),
@@ -287,7 +288,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                           'Aún no tienes documentos guardados.',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                           ),
                         )
                       else
@@ -298,17 +299,15 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                             margin: const EdgeInsets.only(bottom: 10),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Row(
                               children: [
                                 const Icon(
                                   Icons.picture_as_pdf_outlined,
-                                  color: Color(0xFFDC2626),
+                                  color: AppColors.error,
                                   size: 22,
                                 ),
                                 const SizedBox(width: 12),
@@ -328,7 +327,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                                         'Generado el ${d['fecha_carga']}',
                                         style: const TextStyle(
                                           fontSize: 11.5,
-                                          color: Color(0xFF64748B),
+                                          color: AppColors.textoSecundario,
                                         ),
                                       ),
                                       if (d['codigo_verificacion'] != null)
@@ -336,7 +335,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                                           'Código: ${d['codigo_verificacion']}',
                                           style: const TextStyle(
                                             fontSize: 11,
-                                            color: Color(0xFF94A3B8),
+                                            color: AppColors.placeholder,
                                           ),
                                         ),
                                     ],
@@ -353,7 +352,7 @@ class _MisDocumentosScreenState extends State<MisDocumentosScreen> {
                                         )
                                       : const Icon(
                                           Icons.download_outlined,
-                                          color: Color(0xFF001E42),
+                                          color: AppColors.navy,
                                         ),
                                   onPressed: descargando
                                       ? null

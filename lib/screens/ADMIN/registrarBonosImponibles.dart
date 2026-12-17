@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -215,13 +216,13 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
   Color _colorTipo(String tipo) {
     switch (tipo) {
       case 'Bonificacion':
-        return const Color(0xFF059669);
+        return AppColors.exito;
       case 'Bonificacion de Produccion':
-        return const Color(0xFF1D4ED8);
+        return AppColors.azul;
       case 'Bonificacion por Turno':
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
       default:
-        return const Color(0xFF64748B);
+        return AppColors.textoSecundario;
     }
   }
 
@@ -234,9 +235,9 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
     ); // 2000..anioActual seria mucho, limitamos a ultimos 11
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Registrar Bonos Imponibles',
@@ -256,13 +257,16 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Se agrega automaticamente a la base imponible del periodo indicado',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -272,7 +276,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,7 +320,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -341,14 +345,14 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -357,7 +361,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -396,7 +400,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                                 border: Border.all(
                                   color: seleccionado
                                       ? _colorTipo(t)
-                                      : const Color(0xFFCBD5E1),
+                                      : AppColors.borde,
                                   width: seleccionado ? 1.6 : 1,
                                 ),
                               ),
@@ -407,7 +411,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                                   fontWeight: FontWeight.w600,
                                   color: seleccionado
                                       ? _colorTipo(t)
-                                      : const Color(0xFF475569),
+                                      : AppColors.textoEtiqueta,
                                 ),
                               ),
                             ),
@@ -574,7 +578,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                               : const Icon(Icons.add_circle_outline, size: 18),
                           label: const Text('Registrar Bono'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -592,7 +596,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -610,12 +614,12 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: const Center(
                       child: Text(
                         'No hay bonos registrados',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -627,7 +631,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Row(
                         children: [
@@ -667,7 +671,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                                   '${b['rut']} · Periodo: ${b['periodo']} · Registro: ${b['nombre_admin']}',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               ],
@@ -678,7 +682,7 @@ class _RegistrarBonosImponiblesState extends State<RegistrarBonosImponibles> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                             ),
                           ),
                         ],

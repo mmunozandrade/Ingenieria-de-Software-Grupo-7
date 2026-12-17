@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -253,14 +254,14 @@ class _ParametrizacionConceptosScreenState
   }
 
   Color _colorClasificacion(String c) =>
-      c == 'Imponible' ? const Color(0xFF1D4ED8) : const Color(0xFF64748B);
+      c == 'Imponible' ? AppColors.azul : AppColors.textoSecundario;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Parametrización de Conceptos',
@@ -296,13 +297,16 @@ class _ParametrizacionConceptosScreenState
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 4),
                     const Text(
                       'Los conceptos base (Sueldo base, Horas extras, AFP, Institución de salud) no se pueden eliminar ni desactivar',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textoSecundario,
+                      ),
                     ),
                     const SizedBox(height: 24),
 
@@ -313,7 +317,7 @@ class _ParametrizacionConceptosScreenState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -325,7 +329,7 @@ class _ParametrizacionConceptosScreenState
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                           const SizedBox(height: 14),
@@ -493,7 +497,7 @@ class _ParametrizacionConceptosScreenState
                                           : 'Guardar Cambios',
                                     ),
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: const Color(0xFF001E42),
+                                      backgroundColor: AppColors.navy,
                                       foregroundColor: Colors.white,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(8),
@@ -521,7 +525,7 @@ class _ParametrizacionConceptosScreenState
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF001E42),
+                        color: AppColors.navy,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -540,9 +544,9 @@ class _ParametrizacionConceptosScreenState
                           decoration: BoxDecoration(
                             color: c['activo'] == true
                                 ? Colors.white
-                                : const Color(0xFFF8FAFC),
+                                : AppColors.campo,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -567,7 +571,7 @@ class _ParametrizacionConceptosScreenState
                                               vertical: 2,
                                             ),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFFF1F5F9),
+                                              color: AppColors.fondo,
                                               borderRadius:
                                                   BorderRadius.circular(10),
                                             ),
@@ -576,7 +580,8 @@ class _ParametrizacionConceptosScreenState
                                               style: TextStyle(
                                                 fontSize: 9,
                                                 fontWeight: FontWeight.bold,
-                                                color: Color(0xFF64748B),
+                                                color:
+                                                    AppColors.textoSecundario,
                                               ),
                                             ),
                                           ),
@@ -598,7 +603,7 @@ class _ParametrizacionConceptosScreenState
                                               style: TextStyle(
                                                 fontSize: 9,
                                                 fontWeight: FontWeight.bold,
-                                                color: Color(0xFFDC2626),
+                                                color: AppColors.error,
                                               ),
                                             ),
                                           ),
@@ -613,13 +618,13 @@ class _ParametrizacionConceptosScreenState
                                             c['activo'] == true
                                         ? null
                                         : (_) => _cambiarEstado(c),
-                                    activeThumbColor: const Color(0xFF059669),
+                                    activeThumbColor: AppColors.exito,
                                   ),
                                   IconButton(
                                     icon: const Icon(
                                       Icons.edit_outlined,
                                       size: 18,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                     ),
                                     onPressed: () => _iniciarEdicion(c),
                                   ),
@@ -628,8 +633,8 @@ class _ParametrizacionConceptosScreenState
                                       Icons.delete_outline,
                                       size: 18,
                                       color: c['es_base'] == true
-                                          ? const Color(0xFFCBD5E1)
-                                          : const Color(0xFFDC2626),
+                                          ? AppColors.borde
+                                          : AppColors.error,
                                     ),
                                     tooltip: c['es_base'] == true
                                         ? 'No se puede eliminar.'
@@ -659,7 +664,7 @@ class _ParametrizacionConceptosScreenState
                                     c['descripcion'],
                                     style: const TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textoSecundario,
                                     ),
                                   ),
                                 ),

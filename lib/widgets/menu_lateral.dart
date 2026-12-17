@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 // Imports hacia tus carpetas de auth y screens
@@ -26,7 +27,7 @@ class MenuLateral extends StatelessWidget {
         padding: EdgeInsets.zero,
         children: [
           const DrawerHeader(
-            decoration: BoxDecoration(color: Color(0xFF001E42)),
+            decoration: BoxDecoration(color: AppColors.navy),
             child: Text(
               'Menú Principal',
               style: TextStyle(color: Colors.white, fontSize: 24),

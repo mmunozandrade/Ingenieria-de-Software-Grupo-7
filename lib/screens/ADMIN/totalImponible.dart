@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -117,9 +118,9 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Total Haberes',
@@ -139,13 +140,16 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Sueldo base + horas extras + bonos imponibles + excedente de movilización/colación',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -155,7 +159,7 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +202,7 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -223,14 +227,14 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -239,7 +243,7 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -356,7 +360,7 @@ class _TotalImponibleScreenState extends State<TotalImponibleScreen> {
                               : const Icon(Icons.functions, size: 18),
                           label: const Text('Calcular Total Haberes'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -404,7 +408,7 @@ class _TarjetaResultado extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.functions, color: Color(0xFF1D4ED8), size: 20),
+              const Icon(Icons.functions, color: AppColors.azul, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -412,7 +416,7 @@ class _TarjetaResultado extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
               ),
@@ -420,7 +424,10 @@ class _TarjetaResultado extends StatelessWidget {
           ),
           Text(
             resultado['rut'] ?? '',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textoSecundario,
+            ),
           ),
           const Divider(height: 24),
 
@@ -435,7 +442,10 @@ class _TarjetaResultado extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2, bottom: 6),
               child: Text(
                 'Sueldo base contractual: \$${desglose['sueldo_base_original']} CLP',
-                style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppColors.placeholder,
+                ),
               ),
             ),
           _filaDesglose(
@@ -468,7 +478,7 @@ class _TarjetaResultado extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF001E42),
+                  color: AppColors.navy,
                 ),
               ),
               Text(
@@ -476,7 +486,7 @@ class _TarjetaResultado extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF1D4ED8),
+                  color: AppColors.azul,
                 ),
               ),
             ],
@@ -495,7 +505,10 @@ class _TarjetaResultado extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF475569)),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textoEtiqueta,
+              ),
             ),
           ),
           Text(
@@ -503,7 +516,7 @@ class _TarjetaResultado extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF0F172A),
+              color: AppColors.texto,
             ),
           ),
         ],

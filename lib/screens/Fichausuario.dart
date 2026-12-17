@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:aconcagua/config.dart';
 import 'dart:convert';
@@ -127,7 +128,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Mi Ficha Personal',
@@ -148,7 +149,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
 
           return _cargando
               ? const Center(
-                  child: CircularProgressIndicator(color: Color(0xFF001E42)),
+                  child: CircularProgressIndicator(color: AppColors.navy),
                 )
               : SizedBox(
                   width: double.infinity,
@@ -171,7 +172,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: const Color(0xFFE2E8F0),
+                                color: AppColors.borde,
                                 width: 1.5,
                               ),
                               boxShadow: [
@@ -194,11 +195,9 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +207,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15,
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                   ),
                                 ),
                                 const Divider(height: 20),
@@ -239,11 +238,9 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +250,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15,
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                   ),
                                 ),
                                 const Divider(height: 20),
@@ -297,7 +294,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                             ? Icons.check_circle_outline
                                             : Icons.info_outline,
                                         color: _cumpleProgresivos
-                                            ? const Color(0xFF0D9488)
+                                            ? AppColors.tealTexto
                                             : const Color(0xFFF59E0B),
                                         size: 18,
                                       ),
@@ -310,7 +307,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                           style: TextStyle(
                                             fontSize: 12,
                                             color: _cumpleProgresivos
-                                                ? const Color(0xFF0D9488)
+                                                ? AppColors.tealTexto
                                                 : const Color(0xFFF59E0B),
                                           ),
                                         ),
@@ -329,11 +326,9 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                             width: double.infinity,
                             padding: const EdgeInsets.all(20),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF8FAFC),
+                              color: AppColors.campo,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFE2E8F0),
-                              ),
+                              border: Border.all(color: AppColors.borde),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -343,7 +338,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15,
-                                    color: Color(0xFF001E42),
+                                    color: AppColors.navy,
                                   ),
                                 ),
                                 const Divider(height: 20),
@@ -354,7 +349,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13,
-                                    color: Color(0xFF475569),
+                                    color: AppColors.textoEtiqueta,
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -380,7 +375,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13,
-                                    color: Color(0xFF475569),
+                                    color: AppColors.textoEtiqueta,
                                   ),
                                 ),
                                 const SizedBox(height: 6),
@@ -454,7 +449,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
                             child: ElevatedButton(
                               onPressed: _guardando ? null : _guardarCambios,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFF001E42),
+                                backgroundColor: AppColors.navy,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(10),
                                 ),
@@ -497,7 +492,7 @@ class _FichaUsuarioState extends State<FichaUsuario> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icono, size: 20, color: const Color(0xFF009A8D)),
+        Icon(icono, size: 20, color: AppColors.tealTexto),
         const SizedBox(width: 12),
         Expanded(
           child: Column(

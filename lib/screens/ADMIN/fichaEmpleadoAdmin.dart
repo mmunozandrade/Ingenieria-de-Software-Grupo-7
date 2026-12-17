@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:aconcagua/utils/descargas.dart';
@@ -541,7 +542,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
   }
 
   Widget _buildBloqueCertificado() {
-    const azul = Color(0xFF001E42);
+    const azul = AppColors.navy;
     // Archivo nuevo elegido, pendiente de guardar
     if (_certificadoBytes != null) {
       return Container(
@@ -554,7 +555,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
         ),
         child: Row(
           children: [
-            const Icon(Icons.picture_as_pdf, color: Color(0xFF0D9488)),
+            const Icon(Icons.picture_as_pdf, color: AppColors.tealTexto),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -565,7 +566,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0D9488),
+                      color: AppColors.tealTexto,
                     ),
                   ),
                   Text(
@@ -574,7 +575,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         : 'Se guardará al presionar Guardar',
                     style: const TextStyle(
                       fontSize: 11.5,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textoSecundario,
                     ),
                   ),
                 ],
@@ -599,16 +600,16 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
         width: double.infinity,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8FAFC),
+          color: AppColors.campo,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: const Color(0xFFCBD5E1)),
+          border: Border.all(color: AppColors.borde),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                const Icon(Icons.picture_as_pdf, color: Color(0xFFDC2626)),
+                const Icon(Icons.picture_as_pdf, color: AppColors.error),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -625,7 +626,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         'Subido el ${_fmtFechaCertificado(c['fecha_subida'])} · por ${c['subido_por'] ?? '—'}',
                         style: const TextStyle(
                           fontSize: 11.5,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                     ],
@@ -680,20 +681,26 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8FAFC),
+          color: AppColors.campo,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: const Color(0xFFCBD5E1)),
+          border: Border.all(color: AppColors.borde),
         ),
         child: Row(
           children: [
-            const Icon(Icons.upload_file_outlined, color: Color(0xFF64748B)),
+            const Icon(
+              Icons.upload_file_outlined,
+              color: AppColors.textoSecundario,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
                 _cargandoCertificado
                     ? 'Buscando certificado guardado…'
                     : 'Subir documento (certificado AFP en PDF)',
-                style: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.placeholder,
+                ),
               ),
             ),
           ],
@@ -1208,9 +1215,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
   Widget build(BuildContext context) {
     final e = _empleadoActual;
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: Text(
           '${e['nombres'] ?? ''} ${e['apellidos'] ?? ''}',
@@ -1242,7 +1249,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1252,7 +1259,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF001E42),
+                          color: AppColors.navy,
                         ),
                       ),
                       const Divider(height: 20),
@@ -1308,8 +1315,8 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               style: TextStyle(fontWeight: FontWeight.w600),
                             ),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xFF001E42),
-                              side: const BorderSide(color: Color(0xFF001E42)),
+                              foregroundColor: AppColors.navy,
+                              side: const BorderSide(color: AppColors.navy),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
                               ),
@@ -1330,13 +1337,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                             IconButton(
                               icon: const Icon(
                                 Icons.keyboard_arrow_up,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textoSecundario,
                               ),
                               onPressed: _cerrarFormulario,
                               tooltip: 'Cerrar formulario',
@@ -1496,7 +1503,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               builder: (ctx, child) => Theme(
                                 data: Theme.of(ctx).copyWith(
                                   colorScheme: const ColorScheme.light(
-                                    primary: Color(0xFF001E42),
+                                    primary: AppColors.navy,
                                     onPrimary: Colors.white,
                                   ),
                                 ),
@@ -1529,7 +1536,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               builder: (ctx, child) => Theme(
                                 data: Theme.of(ctx).copyWith(
                                   colorScheme: const ColorScheme.light(
-                                    primary: Color(0xFF001E42),
+                                    primary: AppColors.navy,
                                     onPrimary: Colors.white,
                                   ),
                                 ),
@@ -1547,7 +1554,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             'Edad: ${_calcularEdad()} años',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.tealTexto,
                             ),
                           ),
                         ],
@@ -1635,7 +1642,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                     ),
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF001E42),
+                                    backgroundColor: AppColors.navy,
                                     foregroundColor: Colors.white,
                                     elevation: 0,
                                     shape: RoundedRectangleBorder(
@@ -1651,9 +1658,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               child: OutlinedButton(
                                 onPressed: _cerrarFormulario,
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: const Color(0xFF64748B),
+                                  foregroundColor: AppColors.textoSecundario,
                                   side: const BorderSide(
-                                    color: Color(0xFFCBD5E1),
+                                    color: AppColors.borde,
                                   ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
@@ -1678,7 +1685,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1687,7 +1694,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         children: [
                           Icon(
                             Icons.folder_outlined,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                             size: 20,
                           ),
                           SizedBox(width: 8),
@@ -1696,7 +1703,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -1728,13 +1735,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                     onSelected: (_) => setState(
                                       () => _filtroTipoDocumento = null,
                                     ),
-                                    selectedColor: const Color(0xFF001E42),
+                                    selectedColor: AppColors.navy,
                                     labelStyle: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       color: _filtroTipoDocumento == null
                                           ? Colors.white
-                                          : const Color(0xFF334155),
+                                          : AppColors.textoEtiqueta,
                                     ),
                                   ),
                                   ...tipos.map(
@@ -1744,13 +1751,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                       onSelected: (_) => setState(
                                         () => _filtroTipoDocumento = t,
                                       ),
-                                      selectedColor: const Color(0xFF001E42),
+                                      selectedColor: AppColors.navy,
                                       labelStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                         color: _filtroTipoDocumento == t
                                             ? Colors.white
-                                            : const Color(0xFF334155),
+                                            : AppColors.textoEtiqueta,
                                       ),
                                     ),
                                   ),
@@ -1797,13 +1804,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                     onSelected: (_) => setState(
                                       () => _filtroPeriodoDocumento = null,
                                     ),
-                                    selectedColor: const Color(0xFF0D9488),
+                                    selectedColor: AppColors.tealTexto,
                                     labelStyle: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                       color: _filtroPeriodoDocumento == null
                                           ? Colors.white
-                                          : const Color(0xFF334155),
+                                          : AppColors.textoEtiqueta,
                                     ),
                                   ),
                                   ...periodos.map(
@@ -1813,13 +1820,13 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                       onSelected: (_) => setState(
                                         () => _filtroPeriodoDocumento = pe,
                                       ),
-                                      selectedColor: const Color(0xFF0D9488),
+                                      selectedColor: AppColors.tealTexto,
                                       labelStyle: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                         color: _filtroPeriodoDocumento == pe
                                             ? Colors.white
-                                            : const Color(0xFF334155),
+                                            : AppColors.textoEtiqueta,
                                       ),
                                     ),
                                   ),
@@ -1841,7 +1848,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           'Este trabajador aún no tiene documentos guardados.',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                           ),
                         )
                       else if (_documentos
@@ -1859,7 +1866,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           'No hay documentos de este tipo para este trabajador.',
                           style: TextStyle(
                             fontSize: 13,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.placeholder,
                           ),
                         )
                       else
@@ -1883,17 +1890,15 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 margin: const EdgeInsets.only(bottom: 10),
                                 padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFF8FAFC),
+                                  color: AppColors.campo,
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: const Color(0xFFE2E8F0),
-                                  ),
+                                  border: Border.all(color: AppColors.borde),
                                 ),
                                 child: Row(
                                   children: [
                                     const Icon(
                                       Icons.picture_as_pdf_outlined,
-                                      color: Color(0xFFDC2626),
+                                      color: AppColors.error,
                                       size: 22,
                                     ),
                                     const SizedBox(width: 12),
@@ -1913,7 +1918,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                             'Cargado el ${d['fecha_carga']} · por ${d['cargado_por']}',
                                             style: const TextStyle(
                                               fontSize: 11.5,
-                                              color: Color(0xFF64748B),
+                                              color: AppColors.textoSecundario,
                                             ),
                                           ),
                                         ],
@@ -1930,7 +1935,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                             )
                                           : const Icon(
                                               Icons.download_outlined,
-                                              color: Color(0xFF001E42),
+                                              color: AppColors.navy,
                                             ),
                                       onPressed: descargando
                                           ? null
@@ -1957,7 +1962,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1966,7 +1971,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         children: [
                           Icon(
                             Icons.schedule_outlined,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                             size: 20,
                           ),
                           SizedBox(width: 8),
@@ -1975,7 +1980,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -1985,7 +1990,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         'Asigna el turno de este trabajador. Si no tiene un turno rotativo, queda como Turno Fijo.',
                         style: TextStyle(
                           fontSize: 12.5,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                           height: 1.4,
                         ),
                       ),
@@ -2060,7 +2065,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -2091,7 +2096,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           children: [
                             Icon(
                               Icons.event_busy_outlined,
-                              color: Color(0xFFD97706),
+                              color: AppColors.alerta,
                               size: 20,
                             ),
                             SizedBox(width: 8),
@@ -2100,7 +2105,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF001E42),
+                                color: AppColors.navy,
                               ),
                             ),
                           ],
@@ -2110,7 +2115,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           'Este trabajador tiene contrato a Plazo Fijo. Registra la fecha de vencimiento para que el sistema genere alertas automáticas a 30 y 15 días del vencimiento.',
                           style: TextStyle(
                             fontSize: 12.5,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                             height: 1.4,
                           ),
                         ),
@@ -2121,7 +2126,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             padding: const EdgeInsets.all(10),
                             margin: const EdgeInsets.only(bottom: 12),
                             decoration: BoxDecoration(
-                              color: const Color(0xFFFFFBEB),
+                              color: AppColors.alertaFondo,
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -2165,7 +2170,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               builder: (ctx, child) => Theme(
                                 data: Theme.of(ctx).copyWith(
                                   colorScheme: const ColorScheme.light(
-                                    primary: Color(0xFF001E42),
+                                    primary: AppColors.navy,
                                     onPrimary: Colors.white,
                                   ),
                                 ),
@@ -2249,7 +2254,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               ),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFD97706),
+                              backgroundColor: AppColors.alerta,
                               foregroundColor: Colors.white,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
@@ -2269,7 +2274,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -2278,7 +2283,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         children: [
                           Icon(
                             Icons.history_edu_outlined,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                             size: 20,
                           ),
                           SizedBox(width: 8),
@@ -2287,7 +2292,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -2297,7 +2302,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         'Ingresa los meses cotizados antes de ingresar a la clínica, según certificado AFP.',
                         style: TextStyle(
                           fontSize: 13,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textoSecundario,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -2313,20 +2318,20 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           hintText: 'Ej: 48 (equivale a 4 años)',
                           helperText: 'Número entero entre 0 y 600',
                           filled: true,
-                          fillColor: const Color(0xFFF8FAFC),
+                          fillColor: AppColors.campo,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFFCBD5E1),
+                              color: AppColors.borde,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                               width: 1.8,
                             ),
                           ),
@@ -2347,7 +2352,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               builder: (ctx, child) => Theme(
                                 data: Theme.of(ctx).copyWith(
                                   colorScheme: const ColorScheme.light(
-                                    primary: Color(0xFF001E42),
+                                    primary: AppColors.navy,
                                     onPrimary: Colors.white,
                                   ),
                                 ),
@@ -2364,7 +2369,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           'Los días progresivos se devengan desde el aniversario de contrato posterior o igual a esta fecha.',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textoSecundario,
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -2444,7 +2449,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                       ? Icons.check_circle_outline
                                       : Icons.info_outline,
                                   color: _cumpleProgresivos
-                                      ? const Color(0xFF0D9488)
+                                      ? AppColors.tealTexto
                                       : const Color(0xFFF59E0B),
                                   size: 18,
                                 ),
@@ -2457,7 +2462,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: _cumpleProgresivos
-                                          ? const Color(0xFF0D9488)
+                                          ? AppColors.tealTexto
                                           : const Color(0xFFF59E0B),
                                     ),
                                   ),
@@ -2473,7 +2478,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
-                          color: Color(0xFF475569),
+                          color: AppColors.textoEtiqueta,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -2490,7 +2495,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -2499,7 +2504,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         children: [
                           Icon(
                             Icons.account_balance_outlined,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                             size: 20,
                           ),
                           SizedBox(width: 8),
@@ -2508,7 +2513,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -2519,20 +2524,20 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         decoration: InputDecoration(
                           labelText: 'AFP *',
                           filled: true,
-                          fillColor: const Color(0xFFF8FAFC),
+                          fillColor: AppColors.campo,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFFCBD5E1),
+                              color: AppColors.borde,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                               width: 1.8,
                             ),
                           ),
@@ -2611,7 +2616,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF001E42),
+                      backgroundColor: AppColors.navy,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
@@ -2629,7 +2634,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -2638,7 +2643,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         children: [
                           Icon(
                             Icons.manage_accounts_outlined,
-                            color: Color(0xFF001E42),
+                            color: AppColors.navy,
                             size: 20,
                           ),
                           SizedBox(width: 8),
@@ -2647,7 +2652,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                             ),
                           ),
                         ],
@@ -2657,7 +2662,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         width: double.infinity,
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
+                          color: AppColors.azulSuave,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: const Color(0xFFBFDBFE)),
                         ),
@@ -2669,7 +2674,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
-                                color: Color(0xFF1E3A8A),
+                                color: AppColors.navy,
                               ),
                             ),
                             SizedBox(height: 6),
@@ -2677,7 +2682,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               '• Jefe: puede ver información de su área.',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF1E3A8A),
+                                color: AppColors.navy,
                               ),
                             ),
                             SizedBox(height: 4),
@@ -2685,7 +2690,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                               '• Usuario: solo ve su propia información.',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF1E3A8A),
+                                color: AppColors.navy,
                               ),
                             ),
                           ],
@@ -2697,20 +2702,20 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                         decoration: InputDecoration(
                           labelText: 'Rol del trabajador *',
                           filled: true,
-                          fillColor: const Color(0xFFF8FAFC),
+                          fillColor: AppColors.campo,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFFCBD5E1),
+                              color: AppColors.borde,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: const BorderSide(
-                              color: Color(0xFF001E42),
+                              color: AppColors.navy,
                               width: 1.8,
                             ),
                           ),
@@ -2723,7 +2728,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 Icon(
                                   Icons.person_outline,
                                   size: 18,
-                                  color: Color(0xFF2563EB),
+                                  color: AppColors.azul,
                                 ),
                                 SizedBox(width: 8),
                                 Text('Usuario'),
@@ -2761,9 +2766,9 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                           padding: const EdgeInsets.all(14),
                           margin: const EdgeInsets.only(bottom: 16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
+                            color: AppColors.campo,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -2773,7 +2778,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
-                                  color: Color(0xFF001E42),
+                                  color: AppColors.navy,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -2781,7 +2786,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                 'Selecciona los trabajadores que quedarán bajo este Jefe. Quedarán asignados al mismo departamento que él.',
                                 style: TextStyle(
                                   fontSize: 11.5,
-                                  color: Color(0xFF64748B),
+                                  color: AppColors.textoSecundario,
                                 ),
                               ),
                               const SizedBox(height: 10),
@@ -2799,7 +2804,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                   'No hay trabajadores disponibles.',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF94A3B8),
+                                    color: AppColors.placeholder,
                                   ),
                                 )
                               else
@@ -2810,9 +2815,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                      color: const Color(0xFFE2E8F0),
-                                    ),
+                                    border: Border.all(color: AppColors.borde),
                                   ),
                                   child: ListView.separated(
                                     shrinkWrap: true,
@@ -2866,7 +2869,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                                   style: const TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
-                                    color: Color(0xFF059669),
+                                    color: AppColors.exito,
                                   ),
                                 ),
                               ],
@@ -2938,7 +2941,7 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
                             ),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF1D4ED8),
+                            backgroundColor: AppColors.azul,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -2966,11 +2969,11 @@ class _FichaEmpleadoAdminState extends State<FichaEmpleadoAdmin> {
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+      borderSide: const BorderSide(color: AppColors.borde),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(10),
-      borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+      borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
     ),
     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
   );
@@ -2994,7 +2997,10 @@ class _FilaDato extends StatelessWidget {
             width: 160,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+              style: const TextStyle(
+                fontSize: 13,
+                color: AppColors.textoSecundario,
+              ),
             ),
           ),
           Expanded(
@@ -3003,7 +3009,7 @@ class _FilaDato extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF0F172A),
+                color: AppColors.texto,
               ),
             ),
           ),
@@ -3080,11 +3086,11 @@ class _CampoEdicion extends StatelessWidget {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+          borderSide: const BorderSide(color: AppColors.borde),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide: const BorderSide(color: Color(0xFF001E42), width: 1.8),
+          borderSide: const BorderSide(color: AppColors.navy, width: 1.8),
         ),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
@@ -3119,13 +3125,13 @@ class _SelectorFechaEdicion extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: const Color(0xFFCBD5E1)),
+          border: Border.all(color: AppColors.borde),
         ),
         child: Row(
           children: [
             const Icon(
               Icons.calendar_today_outlined,
-              color: Color(0xFF64748B),
+              color: AppColors.textoSecundario,
               size: 20,
             ),
             const SizedBox(width: 12),
@@ -3135,15 +3141,15 @@ class _SelectorFechaEdicion extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 15,
                   color: fecha != null
-                      ? const Color(0xFF0F172A)
-                      : const Color(0xFF94A3B8),
+                      ? AppColors.texto
+                      : AppColors.placeholder,
                 ),
               ),
             ),
             if (fecha != null)
               const Icon(
                 Icons.check_circle_outline,
-                color: Color(0xFF0D9488),
+                color: AppColors.tealTexto,
                 size: 18,
               ),
           ],

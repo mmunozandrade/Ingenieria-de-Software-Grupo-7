@@ -1,3 +1,4 @@
+import 'package:aconcagua/theme/app_colors.dart';
 import 'dart:convert';
 import 'package:aconcagua/config.dart';
 import 'package:flutter/material.dart';
@@ -180,11 +181,11 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
   Color _colorEstado(String estado) {
     switch (estado) {
       case 'aprobado':
-        return const Color(0xFF059669);
+        return AppColors.exito;
       case 'rechazado':
-        return const Color(0xFFDC2626);
+        return AppColors.error;
       default:
-        return const Color(0xFFD97706);
+        return AppColors.alerta;
     }
   }
 
@@ -194,9 +195,9 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
     final anios = List<int>.generate(11, (i) => anioActual - i);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.campo,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF001E42),
+        backgroundColor: AppColors.navy,
         iconTheme: const IconThemeData(color: Colors.white),
         title: const Text(
           'Anticipos de Sueldo',
@@ -216,13 +217,16 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Art. 58 — las deducciones totales no pueden superar el 15% del sueldo líquido mensual',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: AppColors.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -232,7 +236,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.borde),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -275,7 +279,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                         Container(
                           margin: const EdgeInsets.only(top: 6),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
+                            border: Border.all(color: AppColors.borde),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           constraints: const BoxConstraints(maxHeight: 200),
@@ -300,14 +304,14 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                           margin: const EdgeInsets.only(top: 8),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.azulSuave,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.check_circle,
-                                color: Color(0xFF1D4ED8),
+                                color: AppColors.azul,
                                 size: 16,
                               ),
                               const SizedBox(width: 8),
@@ -316,7 +320,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                                   'Seleccionado: ${_empleadoSeleccionado!['nombres']} ${_empleadoSeleccionado!['apellidos']} (${_empleadoSeleccionado!['rut']})',
                                   style: const TextStyle(
                                     fontSize: 12,
-                                    color: Color(0xFF1D4ED8),
+                                    color: AppColors.azul,
                                   ),
                                 ),
                               ),
@@ -483,7 +487,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                                 ),
                           label: const Text('Registrar Anticipo'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF001E42),
+                            backgroundColor: AppColors.navy,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -501,7 +505,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF001E42),
+                    color: AppColors.navy,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -519,12 +523,12 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.borde),
                     ),
                     child: const Center(
                       child: Text(
                         'No hay anticipos registrados',
-                        style: TextStyle(color: Color(0xFF64748B)),
+                        style: TextStyle(color: AppColors.textoSecundario),
                       ),
                     ),
                   )
@@ -536,7 +540,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        border: Border.all(color: AppColors.borde),
                       ),
                       child: Row(
                         children: [
@@ -576,7 +580,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                                   '${a['rut']} · Folio: ${a['folio_autorizacion']} · Periodo: ${a['periodo']} · Registró: ${a['nombre_admin']}',
                                   style: const TextStyle(
                                     fontSize: 11,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textoSecundario,
                                   ),
                                 ),
                               ],
@@ -587,7 +591,7 @@ class _AnticiposSueldoScreenState extends State<AnticiposSueldoScreen> {
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: Color(0xFF0F172A),
+                              color: AppColors.texto,
                             ),
                           ),
                         ],
