@@ -367,7 +367,7 @@ class _RegistroAsistenciaScreenState extends State<RegistroAsistenciaScreen> {
                   controller: _busquedaCtrl,
                   onSubmitted: (_) => _buscarTrabajador(),
                   decoration: InputDecoration(
-                    hintText: 'Ej: Guerra o 18.679.609-8',
+                    hintText: 'Ej: Pérez o 12.345.678-5',
                     filled: true,
                     fillColor: const Color(0xFFF8FAFC),
                     border: OutlineInputBorder(

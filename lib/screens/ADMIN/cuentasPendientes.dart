@@ -871,7 +871,7 @@ class _FormularioCompletarCuentaState
 
                   _Campo(
                     label: 'RUT *',
-                    hint: 'Ej: 18.679.609-8',
+                    hint: 'Ej: 12.345.678-5',
                     controller: _rutCtrl,
                     inputFormatters: [_RutMayusculaFormatter()],
                     validator: (v) {

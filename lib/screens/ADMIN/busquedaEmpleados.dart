@@ -209,7 +209,7 @@ class _BusquedaEmpleadosState extends State<BusquedaEmpleados> {
                             onChanged: _onTextChanged,
                             onSubmitted: (_) => _buscar(),
                             decoration: InputDecoration(
-                              hintText: 'Ej: Guerra   o   18.679.609-8',
+                              hintText: 'Ej: Pérez o 12.345.678-5',
                               prefixIcon: const Icon(
                                 Icons.search,
                                 color: Color(0xFF64748B),
