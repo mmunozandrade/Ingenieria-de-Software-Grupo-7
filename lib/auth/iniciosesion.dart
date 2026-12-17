@@ -747,6 +747,17 @@ class _PanelFormularioLogin extends StatelessWidget {
                   ),
           ),
         ),
+        if (modoDemo) ...[
+          const SizedBox(height: 20),
+          _CuentasDemo(
+            habilitado: !cargando,
+            onElegir: (correo) {
+              correoController.text = correo;
+              contrasenaController.text = claveDemo;
+              onIngresar();
+            },
+          ),
+        ],
         const SizedBox(height: 12),
         Align(
           alignment: Alignment.center,
@@ -776,6 +787,69 @@ class _PanelFormularioLogin extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// Accesos rápidos de la versión de demostración (solo con DEMO_CLAVE).
+class _CuentasDemo extends StatelessWidget {
+  final bool habilitado;
+  final ValueChanged<String> onElegir;
+
+  const _CuentasDemo({required this.habilitado, required this.onElegir});
+
+  static const _cuentas = [
+    ('Administración RR. HH.', 'demo.admin@accaconcagua.cl', Icons.admin_panel_settings_outlined),
+    ('Jefatura', 'demo.jefe@accaconcagua.cl', Icons.groups_outlined),
+    ('Trabajador', 'demo.trabajador@accaconcagua.cl', Icons.person_outline),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      decoration: BoxDecoration(
+        color: AppColors.azulSuave,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.borde),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Versión de demostración',
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+              color: AppColors.navy,
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Todas las personas son ficticias. Elige un perfil para entrar:',
+            style: TextStyle(fontSize: 13.5, color: AppColors.textoSecundario),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (titulo, correo, icono) in _cuentas)
+                OutlinedButton.icon(
+                  onPressed: habilitado ? () => onElegir(correo) : null,
+                  icon: Icon(icono, size: 18),
+                  label: Text(titulo),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: AppColors.azul,
+                    backgroundColor: AppColors.superficie,
+                    side: const BorderSide(color: AppColors.borde),
+                    minimumSize: const Size(0, 44),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

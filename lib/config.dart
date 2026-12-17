@@ -7,3 +7,9 @@ const String apiBaseUrl = String.fromEnvironment(
   'API_URL',
   defaultValue: 'http://127.0.0.1:8000',
 );
+
+// Modo demostración: si se compila con --dart-define=DEMO_CLAVE=<clave>, el
+// login muestra las cuentas ficticias de prueba (base de demostración, sin
+// datos reales). En la versión de la clínica no se define y no aparece nada.
+const String claveDemo = String.fromEnvironment('DEMO_CLAVE');
+const bool modoDemo = claveDemo != '';
