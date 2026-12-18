@@ -1,4 +1,5 @@
 import 'package:aconcagua/theme/app_colors.dart';
+import 'package:aconcagua/widgets/panel_parametros_automaticos.dart';
 import 'package:flutter/material.dart';
 import 'valorUtm.dart';
 import 'valorUf.dart';
@@ -54,54 +55,24 @@ class ParametrosSistemaScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(20),
-                      margin: const EdgeInsets.only(bottom: 28),
-                      decoration: BoxDecoration(
-                        color: AppColors.alertaFondo,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFFDE68A)),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(
-                            Icons.info_outline,
-                            color: AppColors.alerta,
-                            size: 24,
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Text(
-                                  'Antes de comenzar a desarrollar las liquidaciones del período',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF92400E),
-                                  ),
-                                ),
-                                const SizedBox(height: 6),
-                                const Text(
-                                  'Verifica que todos los parámetros de este mes estén actualizados '
-                                  '(UTM, UF y sus topes, tasas de AFP y Salud, aportes del empleador, y la '
-                                  'tabla de tramos del Impuesto Único). Si alguno falta o quedó desactualizado, '
-                                  'los cálculos de la liquidación pueden verse afectados.',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: Color(0xFF92400E),
-                                    height: 1.4,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                    // Estado de la actualización automática (SII y Previred)
+                    const PanelParametrosAutomaticos(),
+
+                    const Text(
+                      'Revisar o corregir a mano',
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.navy,
                       ),
                     ),
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Si un valor falta o necesitas corregirlo, ábrelo aquí. '
+                      'Un valor ingresado a mano no se reemplaza automáticamente.',
+                      style: TextStyle(color: AppColors.textoSecundario),
+                    ),
+                    const SizedBox(height: 16),
 
                     GridView.count(
                       crossAxisCount: columnas,
