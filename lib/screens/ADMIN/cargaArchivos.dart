@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../auth/session_service.dart';
 import 'package:aconcagua/theme/app_colors.dart';
+import 'liquidacionesSubidas.dart';
 
 const String _apiUrl = apiBaseUrl;
 
@@ -29,6 +30,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
   List<String> _detalleErrores = [];
   bool? _exito;
   String _mensaje = '';
+  int _versionLista = 0; // sube tras cada carga para refrescar la lista
 
   // ── Seleccionar archivo ZIP ─────────────────────────────── // ── Seleccionar archivo ZIP ───────────────────────────────// ── Seleccionar archivo ZIP ───────────────────────────────
   Future<void> _seleccionarArchivoZip() async {
@@ -159,6 +161,7 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
           data['detalle_procesados'] ?? [],
         );
         _detalleErrores = List<String>.from(data['detalle_errores'] ?? []);
+        _versionLista++;
       });
     } catch (e) {
       setState(() {
@@ -286,6 +289,10 @@ class _CargaMasivaArchivosPageState extends State<CargaMasivaArchivosPage> {
                         detalleProcessados: _detalleProcessados,
                         detalleErrores: _detalleErrores,
                       ),
+                    const SizedBox(height: 32),
+
+                    // Liquidaciones ya subidas (permite eliminar)
+                    LiquidacionesSubidasPanel(recargar: _versionLista),
                   ],
                 ),
               ),
