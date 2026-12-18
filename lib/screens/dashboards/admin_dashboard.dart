@@ -2,6 +2,7 @@ import 'package:aconcagua/screens/ADMIN/CompensacionesAdmin.dart';
 import 'package:aconcagua/screens/ADMIN/aprobarAnticipos.dart';
 import 'package:aconcagua/screens/ADMIN/aprobarHorasExtras.dart';
 import 'package:aconcagua/screens/ADMIN/aprobarSolicitudesV.dart';
+import 'package:aconcagua/screens/ADMIN/auditoriaPlataforma.dart';
 import 'package:aconcagua/screens/ADMIN/conceptosYBonos.dart';
 import 'package:aconcagua/screens/ADMIN/cuentasPendientes.dart';
 import 'package:aconcagua/screens/ADMIN/gestionPersonal.dart';
@@ -114,6 +115,14 @@ class AdminDashboard extends StatelessWidget {
               'UTM, UF, topes, tasas de AFP y salud, aportes e Impuesto Único',
           icono: Icons.settings_outlined,
           destino: (_) => const ParametrosSistemaScreen(),
+        ),
+        ModuloPanel(
+          seccion: 'Configuración',
+          titulo: 'Auditoría de la plataforma',
+          descripcion:
+              'Quién cambió qué dato y cuándo, e inicios de sesión. Solo lectura',
+          icono: Icons.manage_search_outlined,
+          destino: (_) => const AuditoriaPlataformaScreen(),
         ),
       ],
     );
